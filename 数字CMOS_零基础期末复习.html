@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数字 CMOS · 零基础精讲与期末复习</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #1e293b;
+      --muted: #475569;
+      --light: #64748b;
+      --primary: #5b21b6;
+      --primary-mid: #7c3aed;
+      --primary-soft: #f5f3ff;
+      --primary-border: #ddd6fe;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --hot: #b91c1c;
+      --hot-soft: #fef2f2;
+      --hot-border: #fecaca;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.78;
+      font-size: 15.2px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+    }
+    .topbar-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .nav-links, .controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; font-size: 13px; font-weight: 600;
+      padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: #fff; color: var(--muted);
+      transition: all .15s;
+    }
+    .nav-links a:hover { border-color: var(--primary-border); color: var(--primary); }
+    .nav-links a.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn {
+      cursor: pointer; font: inherit; font-size: 12.8px; font-weight: 700;
+      padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft); color: var(--primary);
+      transition: all .15s;
+    }
+    .btn:hover { background: #ede9fe; }
+    .btn.on { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .btn-plain { background: #fff; border-color: var(--border); color: var(--muted); }
+    .btn-plain:hover { background: #f1f5f9; color: #0f172a; }
+    .prog-pill {
+      font-size: 12.5px; font-weight: 700; color: var(--primary);
+      background: var(--primary-soft); border: 1px solid var(--primary-border);
+      border-radius: 999px; padding: 4px 12px; font-variant-numeric: tabular-nums;
+    }
+
+    /* Layout */
+    .layout {
+      max-width: 1280px; margin: 22px auto 96px; padding: 0 18px;
+      display: grid; grid-template-columns: 244px minmax(0, 1fr); gap: 24px;
+    }
+    aside.toc {
+      position: sticky; top: 68px; align-self: start;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 15px; padding: 14px 12px;
+      max-height: calc(100vh - 88px); overflow: auto;
+      box-shadow: var(--shadow);
+    }
+    .toc h4 {
+      margin: 4px 8px 8px; font-size: 12.5px; color: var(--light);
+      letter-spacing: .04em; text-transform: uppercase;
+    }
+    .toc-group {
+      font-size: 11.5px; font-weight: 800; color: var(--primary);
+      margin: 11px 8px 4px;
+    }
+    .toc a {
+      display: flex; justify-content: space-between; align-items: center;
+      text-decoration: none; color: var(--muted); font-size: 13px;
+      padding: 5px 8px; border-radius: 8px; gap: 6px;
+      transition: background .12s;
+    }
+    .toc a:hover { background: var(--primary-soft); color: var(--primary); }
+    .toc a .tick { color: var(--ok); font-weight: 900; font-size: 12px; opacity: 0; }
+    .toc a.done .tick { opacity: 1; }
+    .toc a.done { color: var(--ok); font-weight: 600; }
+
+    main { min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #4c1d95 58%, #6d28d9 100%);
+      color: #fff; border-radius: 20px; padding: 28px 32px;
+      box-shadow: 0 12px 32px rgba(91, 33, 182, 0.2);
+    }
+    .hero-tag {
+      display: inline-block; font-size: 12px; font-weight: 700;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px; padding: 3px 12px; margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.3; }
+    .hero p { margin: 0; font-size: 14.8px; opacity: .94; max-width: 860px; }
+    .chain-bar {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
+      margin-top: 18px;
+    }
+    .chain-node {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 12px; padding: 10px 12px; text-decoration: none; color: #fff;
+      transition: transform .15s, background .15s;
+    }
+    .chain-node:hover { transform: translateY(-2px); background: rgba(255,255,255,0.2); }
+    .chain-node b { display: block; font-size: 13.5px; color: #fde68a; }
+    .chain-node span { display: block; font-size: 12px; opacity: .9; margin-top: 2px; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px 28px;
+      box-shadow: var(--shadow); scroll-margin-top: 74px;
+    }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 12px; flex-wrap: wrap;
+      padding-bottom: 14px; border-bottom: 1px solid #eef2f6; margin-bottom: 16px;
+    }
+    .card-head h2 { margin: 4px 0 0; font-size: 20.5px; color: #0f172a; line-height: 1.35; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .badge {
+      font-size: 11.5px; font-weight: 800; padding: 2px 9px;
+      border-radius: 6px; display: inline-block;
+    }
+    .b-hot { background: var(--hot-soft); color: var(--hot); border: 1px solid var(--hot-border); }
+    .b-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
+    .b-cmos { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+    .b-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-border); }
+    .b-ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok-border); }
+    .b-skip { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+    .done-btn {
+      cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 700;
+      padding: 5px 13px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: #fff; color: var(--muted);
+      white-space: nowrap; transition: all .15s;
+    }
+    .done-btn:hover { border-color: var(--ok); color: var(--ok); }
+    .done-btn.checked { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+
+    /* Teaching blocks */
+    .intuition {
+      background: linear-gradient(90deg, #f5f3ff 0%, #fafaff 100%);
+      border: 1px solid var(--primary-border);
+      border-left: 4px solid var(--primary-mid);
+      border-radius: 12px; padding: 14px 18px; margin: 14px 0;
+      font-size: 14.6px; color: #2e1065;
+    }
+    .intuition .blk-lbl {
+      display: inline-block; font-size: 12px; font-weight: 800;
+      color: var(--primary); background: #ede9fe; padding: 1px 8px;
+      border-radius: 6px; margin-bottom: 6px;
+    }
+    .why-box {
+      background: #f8fafc; border: 1px solid var(--border);
+      border-left: 4px solid #334155;
+      border-radius: 12px; padding: 14px 18px; margin: 14px 0;
+      font-size: 14.5px; color: #334155;
+    }
+    .why-box .blk-lbl {
+      display: inline-block; font-size: 12px; font-weight: 800;
+      color: #0f172a; background: #e2e8f0; padding: 1px 8px;
+      border-radius: 6px; margin-bottom: 6px;
+    }
+    .exam-box {
+      background: var(--ok-soft); border: 1px solid var(--ok-border);
+      border-left: 4px solid var(--ok);
+      border-radius: 12px; padding: 15px 18px; margin: 14px 0;
+      font-size: 14.5px; color: #14532d;
+    }
+    .exam-box .blk-lbl {
+      display: inline-block; font-size: 12.2px; font-weight: 800;
+      color: var(--ok); background: #dcfce7; padding: 1px 8px;
+      border-radius: 6px; margin-bottom: 6px;
+    }
+    .pitfall {
+      background: var(--hot-soft); border: 1px solid var(--hot-border);
+      border-left: 4px solid var(--hot);
+      border-radius: 12px; padding: 13px 17px; margin: 14px 0;
+      font-size: 14.2px; color: #7f1d1d;
+    }
+    .pitfall b { color: var(--hot); }
+
+    body.recite .intuition, body.recite .why-box, body.recite .slide-strip { display: none; }
+
+    /* Typography & Formulas */
+    h3 {
+      font-size: 16.5px; color: #0f172a; margin: 20px 0 10px;
+      padding-left: 10px; border-left: 3.5px solid var(--primary-mid);
+      line-height: 1.35;
+    }
+    p { margin: 8px 0; }
+    ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    .formula {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+      gap: 8px 14px;
+      background: #f8fafc; border: 1px solid #cbd5e1;
+      border-radius: 12px; padding: 13px 18px; margin: 12px 0;
+      font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
+      font-size: 17px; color: #0f172a; overflow-x: auto;
+    }
+    .formula-sub { font-size: 15px; justify-content: flex-start; padding: 10px 16px; }
+    .frac {
+      display: inline-flex; flex-direction: column; align-items: center;
+      vertical-align: middle; margin: 0 3px; line-height: 1.18;
+    }
+    .frac > span:first-child { border-bottom: 1.5px solid #0f172a; padding: 0 6px 2px; }
+    .frac > span:last-child { padding: 2px 6px 0; }
+    .sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; }
+    .sqrt-sign { font-size: 1.15em; line-height: 1; padding-right: 2px; }
+    .sqrt-body { border-top: 1.4px solid #0f172a; padding: 0 4px; }
+    .bar { text-decoration: overline; text-decoration-thickness: 1.4px; }
+    .big-num { font-size: 17px; font-weight: 800; color: var(--primary); }
+    .sep { color: #94a3b8; font-family: sans-serif; }
+
+    /* Step-by-step solved problem */
+    .steps-ol {
+      counter-reset: st; list-style: none; padding-left: 0; margin: 10px 0;
+    }
+    .steps-ol li {
+      counter-increment: st; position: relative;
+      padding: 8px 12px 8px 40px; margin-bottom: 8px;
+      background: rgba(255,255,255,0.72); border: 1px solid rgba(21,128,61,0.18);
+      border-radius: 9px; color: #1e293b;
+    }
+    .steps-ol li::before {
+      content: counter(st); position: absolute; left: 10px; top: 9px;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--ok); color: #fff; font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Figures & Slide Strip */
+    .fig-card {
+      background: #ffffff; border: 1px solid #cbd5e1;
+      border-radius: 14px; padding: 14px 16px 12px; margin: 14px 0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .fig-card svg { display: block; width: 100%; height: auto; }
+    .fig-cap {
+      margin-top: 10px; padding-top: 8px; border-top: 1px dashed #e2e8f0;
+      font-size: 13px; color: var(--muted); text-align: center;
+    }
+    .fig-cap b { color: #0f172a; }
+
+    .slide-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin: 14px 0;
+    }
+    .slide-thumb {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; cursor: pointer; transition: transform .15s, border-color .15s;
+      text-align: left; padding: 0; font: inherit;
+    }
+    .slide-thumb:hover { transform: translateY(-2px); border-color: var(--primary-mid); box-shadow: 0 6px 16px rgba(91,33,182,0.1); }
+    .slide-thumb img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; border-bottom: 1px solid #eef2f6; background: #f8fafc; }
+    .slide-thumb .st-cap { padding: 7px 10px; font-size: 12.5px; font-weight: 700; color: #334155; display: flex; justify-content: space-between; align-items: center; }
+    .slide-thumb .st-cap span { font-size: 11px; color: var(--primary); font-weight: 700; }
+
+    /* Tables & Grids */
+    .tbl-wrap { overflow-x: auto; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid #e2e8f0; padding: 9px 12px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 12px 0; }
+    .mini-box {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px; font-size: 14px;
+    }
+    .mini-box h4 { margin: 0 0 8px; font-size: 15px; color: #0f172a; }
+
+    /* Interactive Widgets */
+    .widget {
+      background: #f8fafc; border: 1px solid #cbd5e1;
+      border-radius: 14px; padding: 16px 18px; margin: 14px 0;
+    }
+    .widget-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .widget-head b { font-size: 14.8px; color: #0f172a; }
+    .preset-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .w-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-top: 8px; }
+    .w-field { display: flex; flex-direction: column; gap: 4px; font-size: 12.8px; font-weight: 700; color: var(--muted); }
+    .w-field input[type="range"] { width: 100%; accent-color: var(--primary-mid); }
+    .w-field input[type="number"], .w-field select {
+      font: inherit; font-size: 13.8px; padding: 6px 9px; border-radius: 8px;
+      border: 1px solid #cbd5e1; background: #fff; color: #0f172a;
+    }
+    .w-out {
+      margin-top: 12px; background: #fff; border: 1px solid var(--primary-border);
+      border-left: 4px solid var(--primary-mid); border-radius: 10px;
+      padding: 12px 15px; font-size: 14px; line-height: 1.7;
+    }
+    .reg-pill {
+      display: inline-block; padding: 2px 10px; border-radius: 999px;
+      font-weight: 800; font-size: 12.8px; margin-right: 6px;
+    }
+    .reg-cut { background: #e2e8f0; color: #334155; }
+    .reg-lin { background: #dbeafe; color: #1e40af; }
+    .reg-sat { background: #dcfce7; color: #166534; }
+
+    /* Refs bar */
+    .refs {
+      display: flex; flex-wrap: wrap; gap: 7px;
+      margin-top: 14px; padding-top: 12px; border-top: 1px dashed #e2e8f0;
+    }
+    .ref-link {
+      cursor: pointer; font: inherit; font-size: 12.2px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .ref-img { background: #f5f3ff; color: var(--primary); border: 1px solid var(--primary-border); }
+    .ref-img:hover { background: #ede9fe; }
+    .ref-aud { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+    .ref-aud:hover { background: #ffedd5; }
+    .ref-doc { background: #f8fafc; color: #475569; border: 1px solid #cbd5e1; }
+    .ref-doc:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* Quiz */
+    .quiz-item {
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 15px 17px; margin-bottom: 12px; background: #fff;
+    }
+    .quiz-q { font-weight: 700; color: #0f172a; margin-bottom: 9px; font-size: 14.6px; }
+    .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+    .qopt {
+      cursor: pointer; font: inherit; font-size: 13.6px; text-align: left;
+      padding: 9px 12px; border-radius: 9px; border: 1px solid #cbd5e1;
+      background: #f8fafc; color: #1e293b; transition: all .12s;
+    }
+    .qopt:hover:not(:disabled) { border-color: var(--primary-mid); background: var(--primary-soft); }
+    .qopt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+    .qopt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .q-exp {
+      display: none; margin-top: 10px; padding: 10px 13px; border-radius: 9px;
+      background: #f0fdf4; border: 1px solid #bbf7d0; font-size: 13.6px; color: #14532d;
+    }
+    .q-exp.show { display: block; }
+    .q-exp.bad { background: #fef2f2; border-color: #fecaca; color: #7f1d1d; }
+
+    /* Lightbox & Audio */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.82);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
+    }
+    .lightbox.open { display: flex; }
+    .lb-inner {
+      background: #fff; border-radius: 15px; padding: 16px;
+      max-width: 980px; width: 100%; max-height: 92vh;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .lb-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .lb-inner img { max-width: 100%; max-height: 76vh; object-fit: contain; border-radius: 8px; border: 1px solid #e2e8f0; }
+
+    .audio-dock {
+      position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+      width: min(680px, calc(100% - 24px)); background: #0f172a; color: #fff;
+      border-radius: 14px; padding: 9px 14px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.3);
+      display: none; align-items: center; gap: 10px; z-index: 90;
+    }
+    .audio-dock.show { display: flex; }
+    .audio-dock .dock-info { font-size: 12.5px; min-width: 130px; max-width: 220px; }
+    .audio-dock audio { flex: 1; height: 34px; }
+    .audio-dock button {
+      cursor: pointer; border: none; background: rgba(255,255,255,0.16);
+      color: #fff; border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700;
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.toc { position: static; max-height: none; }
+      .grid-2, .chain-bar { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar, aside.toc, .audio-dock, .lightbox, .done-btn, .refs, .slide-strip, .widget { display: none !important; }
+      .layout { display: block; margin: 0; padding: 0; }
+      .card { box-shadow: none; break-inside: avoid; margin-bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="nav-links">
+        <a href="index.html">← 总览作战图</a>
+        <a href="制造与封测_零基础期末复习.html">制造与封测</a>
+        <a href="数字CMOS_零基础期末复习.html" class="active">数字 CMOS</a>
+      </nav>
+      <div class="controls">
+        <span class="prog-pill" id="progPill">已掌握 0 / 10</span>
+        <button type="button" class="btn" id="modeBtn">切换到：考前速背模式</button>
+        <button type="button" class="btn btn-plain" onclick="window.print()">打印本页</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="章节导航">
+      <h4>数字 CMOS 精讲目录</h4>
+      <div class="toc-group">第一步 · 零基础入门</div>
+      <a href="#cmos-0" data-toc="cmos-0"><span>0. 彻底分清 nMOS 与 pMOS</span><span class="tick">✓</span></a>
+      <div class="toc-group">第二步 · 必考计算大题</div>
+      <a href="#cmos-ch3" data-toc="cmos-ch3"><span>1. 第3章 MOS 管与电阻计算</span><span class="tick">✓</span></a>
+      <a href="#cmos-vtc" data-toc="cmos-vtc"><span>2. VTC/ITC 与噪声容限大题</span><span class="tick">✓</span></a>
+      <a href="#cmos-delay" data-toc="cmos-delay"><span>3. 恒流延迟与最坏通路尺寸</span><span class="tick">✓</span></a>
+      <a href="#cmos-buf" data-toc="cmos-buf"><span>4. 锥形（梯形）缓冲器</span><span class="tick">✓</span></a>
+      <a href="#cmos-dynp" data-toc="cmos-dynp"><span>5. 动态充放电功耗与活跃系数</span><span class="tick">✓</span></a>
+      <a href="#cmos-scp" data-toc="cmos-scp"><span>6. 直流短路功耗与教材勘误</span><span class="tick">✓</span></a>
+      <div class="toc-group">第三步 · 3 道必考设计题</div>
+      <a href="#cmos-style" data-toc="cmos-style"><span>7. 静态直译/德摩根/多米诺</span><span class="tick">✓</span></a>
+      <a href="#cmos-tg" data-toc="cmos-tg"><span>8. 传输门与异或门设计</span><span class="tick">✓</span></a>
+      <div class="toc-group">第四步 · 小题与考前验收</div>
+      <a href="#cmos-small" data-toc="cmos-small"><span>9. 触发器、时序约束与 SRAM</span><span class="tick">✓</span></a>
+      <a href="#cmos-quiz"><span>10. 15 题考前交互自测</span></a>
+    </aside>
+
+    <main>
+      <section class="hero">
+        <span class="hero-tag">按校对后的课堂原声 + 课件原图 + 教材扫描页 + 智慧树高频题重构</span>
+        <h1>《数字 CMOS 集成电路设计》零基础精讲与期末通关</h1>
+        <p>试卷结构：单选 10×2=20 分 + 多选 + 判断 + <b>第 7 章 3 道电路设计题（100% 必考）</b> + 计算大题（第 3 章今年新出大题、第 5 章噪声容限/延迟/功耗）。下面把每个概念从“水龙头直觉”讲到“考场标准列式”，配齐标准电路图与原图对照。</p>
+        <div class="chain-bar">
+          <a class="chain-node" href="#cmos-ch3"><b>① 第 3 章 MOS</b><span>算清 1 只管子给多大电流 · 今年新大题</span></a>
+          <a class="chain-node" href="#cmos-vtc"><b>② 第 5 章 反相器</b><span>噪声容限 · 延迟 · 功耗 · 重点中的重点</span></a>
+          <a class="chain-node" href="#cmos-delay"><b>③ 第 6 章 组合门</b><span>多管串并联等效为反相器算尺寸</span></a>
+          <a class="chain-node" href="#cmos-style"><b>④ 第 7 章 设计</b><span>静态 / 多米诺 / 传输门 · 3 题必考</span></a>
+          <a class="chain-node" href="#cmos-small"><b>⑤ 第 8–10 章</b><span>触发器时序与 SRAM 小题 · 读写不出大题</span></a>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 0 ==================== -->
+      <section class="card" id="cmos-0">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-cmos">第 0 模块 · 5 分钟打通底层</span></div>
+            <h2>课没听也能秒懂：彻底分清 nMOS、pMOS 与“源漏”方向</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="cmos-0">标记已掌握 ✓</button>
+        </div>
+
+        <div class="intuition">
+          <span class="blk-lbl">直觉建立</span><br>
+          数字电路里的 <b>“1” 就是高电压 <i>V</i><sub>DD</sub></b>，<b>“0” 就是低电压 0 V（地 GND）</b>。所谓 CMOS 门电路，本质上就是把负载电容 <i>C</i><sub>L</sub>（你可以想象成一个蓄水池）接在电源和地之间，用两种“电控水龙头”决定什么时候往里灌水（输出变 1）、什么时候把水放干（输出变 0）：<br>
+          • <b>nMOS（下拉放水阀）</b>：栅极给<b>高电平 1</b> 才打开，负责把输出拉到 <b>0 V（GND）</b>。<br>
+          • <b>pMOS（上拉进水阀）</b>：栅极带个小圆圈（表示低电平有效），给<b>低电平 0</b> 才打开，负责把输出充到 <b><i>V</i><sub>DD</sub>（1）</b>。
+        </div>
+
+        <!-- SVG 1: nMOS vs pMOS 标准端口与开关对照图 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 238" aria-label="nMOS与pMOS端口方向与开关特性对照图">
+            <defs>
+              <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#1d4ed8"/>
+              </marker>
+              <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#7c3aed"/>
+              </marker>
+            </defs>
+
+            <!-- Left panel: nMOS -->
+            <rect x="12" y="10" width="368" height="218" rx="12" fill="#f8fafc" stroke="#bfdbfe" stroke-width="1.5"/>
+            <rect x="12" y="10" width="368" height="32" rx="12" fill="#eff6ff"/>
+            <text x="196" y="31" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">nMOS 管（下拉管 · 放水阀）</text>
+
+            <!-- nMOS standard symbol -->
+            <!-- Drain top -->
+            <line x1="110" y1="62" x2="110" y2="95" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="110" y1="95" x2="88" y2="95" stroke="#0f172a" stroke-width="2.2"/>
+            <!-- Channel & Source -->
+            <line x1="88" y1="88" x2="88" y2="148" stroke="#0f172a" stroke-width="2.6"/>
+            <line x1="88" y1="141" x2="110" y2="141" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="110" y1="141" x2="110" y2="176" stroke="#0f172a" stroke-width="2.2"/>
+            <!-- Gate insulated line -->
+            <line x1="78" y1="92" x2="78" y2="144" stroke="#0f172a" stroke-width="2.4"/>
+            <line x1="42" y1="118" x2="78" y2="118" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="42" cy="118" r="3" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- GND symbol -->
+            <line x1="96" y1="176" x2="124" y2="176" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="101" y1="182" x2="119" y2="182" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="106" y1="188" x2="114" y2="188" stroke="#0f172a" stroke-width="1.5"/>
+
+            <!-- Current arrow D->S -->
+            <line x1="126" y1="74" x2="126" y2="158" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-b)"/>
+            <text x="134" y="121" font-size="12.5" font-weight="800" fill="#1d4ed8">I<tspan dy="3" font-size="9.5">D</tspan><tspan dy="-3"> (D→S)</tspan></text>
+
+            <!-- Pin labels -->
+            <text x="110" y="56" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">漏极 D（高压侧）</text>
+            <text x="34" y="114" text-anchor="end" font-size="12.5" font-weight="800" fill="#0f172a">G</text>
+            <text x="110" y="206" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">源极 S（低压侧/常接地）</text>
+
+            <!-- nMOS bullet box -->
+            <rect x="200" y="56" width="168" height="156" rx="9" fill="#fff" stroke="#e2e8f0"/>
+            <text x="210" y="77" font-size="12.5" font-weight="800" fill="#1e3a8a">怎么判开启？</text>
+            <text x="210" y="96" font-size="12" fill="#334155">看 V<tspan dy="3" font-size="9">GS</tspan><tspan dy="-3"> = V</tspan><tspan dy="3" font-size="9">G</tspan><tspan dy="-3"> − V</tspan><tspan dy="3" font-size="9">S</tspan></text>
+            <text x="210" y="115" font-size="12" font-weight="700" fill="#15803d">V<tspan dy="3" font-size="9">GS</tspan><tspan dy="-3"> &gt; V</tspan><tspan dy="3" font-size="9">tn</tspan><tspan dy="-3"> (正值) → 导通</tspan></text>
+            <text x="210" y="139" font-size="12.5" font-weight="800" fill="#1e3a8a">传电平能力（常考！）</text>
+            <text x="210" y="158" font-size="12" fill="#15803d">✓ 传低电平 0：完美 0 V</text>
+            <text x="210" y="177" font-size="12" fill="#b91c1c">✗ 传高电平 1：只到 V<tspan dy="3" font-size="9">DD</tspan><tspan dy="-3">−V</tspan><tspan dy="3" font-size="9">tn</tspan></text>
+            <text x="210" y="197" font-size="11.5" fill="#64748b">（电子迁移率高，跑得快）</text>
+
+            <!-- Right panel: pMOS -->
+            <rect x="400" y="10" width="368" height="218" rx="12" fill="#fafaff" stroke="#ddd6fe" stroke-width="1.5"/>
+            <rect x="400" y="10" width="368" height="32" rx="12" fill="#f5f3ff"/>
+            <text x="584" y="31" text-anchor="middle" font-size="14" font-weight="800" fill="#4c1d95">pMOS 管（上拉管 · 进水阀）</text>
+
+            <!-- pMOS standard symbol -->
+            <!-- V_DD rail -->
+            <line x1="484" y1="62" x2="512" y2="62" stroke="#0f172a" stroke-width="2.4"/>
+            <line x1="498" y1="62" x2="498" y2="95" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="498" y1="95" x2="476" y2="95" stroke="#0f172a" stroke-width="2.2"/>
+            <!-- Channel & Drain -->
+            <line x1="476" y1="88" x2="476" y2="148" stroke="#0f172a" stroke-width="2.6"/>
+            <line x1="476" y1="141" x2="498" y2="141" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="498" y1="141" x2="498" y2="180" stroke="#0f172a" stroke-width="2.2"/>
+            <!-- Gate insulated line + bubble -->
+            <line x1="466" y1="92" x2="466" y2="144" stroke="#0f172a" stroke-width="2.4"/>
+            <circle cx="460" cy="118" r="4.5" fill="#fff" stroke="#7c3aed" stroke-width="2.2"/>
+            <line x1="430" y1="118" x2="455.5" y2="118" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="430" cy="118" r="3" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+
+            <!-- Current arrow S->D -->
+            <line x1="514" y1="74" x2="514" y2="158" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-p)"/>
+            <text x="522" y="121" font-size="12.5" font-weight="800" fill="#7c3aed">I<tspan dy="3" font-size="9.5">D</tspan><tspan dy="-3"> (S→D)</tspan></text>
+
+            <!-- Pin labels -->
+            <text x="498" y="55" text-anchor="middle" font-size="12.5" font-weight="800" fill="#4c1d95">源极 S（高压侧/常接 V<tspan dy="3" font-size="9.5">DD</tspan><tspan dy="-3">）</tspan></text>
+            <text x="422" y="114" text-anchor="end" font-size="12.5" font-weight="800" fill="#0f172a">G</text>
+            <text x="498" y="198" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">漏极 D（低压侧）</text>
+
+            <!-- pMOS bullet box -->
+            <rect x="588" y="56" width="168" height="156" rx="9" fill="#fff" stroke="#e2e8f0"/>
+            <text x="598" y="77" font-size="12.5" font-weight="800" fill="#4c1d95">怎么判开启？</text>
+            <text x="598" y="96" font-size="12" fill="#334155">看 V<tspan dy="3" font-size="9">SG</tspan><tspan dy="-3"> = V</tspan><tspan dy="3" font-size="9">S</tspan><tspan dy="-3"> − V</tspan><tspan dy="3" font-size="9">G</tspan></text>
+            <text x="598" y="115" font-size="12" font-weight="700" fill="#15803d">V<tspan dy="3" font-size="9">SG</tspan><tspan dy="-3"> &gt; |V</tspan><tspan dy="3" font-size="9">tp</tspan><tspan dy="-3">| → 导通</tspan></text>
+            <text x="598" y="139" font-size="12.5" font-weight="800" fill="#4c1d95">传电平能力（常考！）</text>
+            <text x="598" y="158" font-size="12" fill="#15803d">✓ 传高电平 1：完美 V<tspan dy="3" font-size="9">DD</tspan></text>
+            <text x="598" y="177" font-size="12" fill="#b91c1c">✗ 传低电平 0：只到 |V<tspan dy="3" font-size="9">tp</tspan><tspan dy="-3">|</tspan></text>
+            <text x="598" y="197" font-size="11.5" fill="#64748b">（空穴跑得慢，常加宽 2×）</text>
+          </svg>
+          <div class="fig-cap"><b>图 0-1：整门课最重要的一张图。</b>死记住“<b>电流永远从高压流向低压</b>”：nMOS 源极 S 在下、漏极 D 在上；pMOS 源极 S 在上、漏极 D 在下，绝不会把例 3-9 算反！</div>
+        </div>
+
+        <div class="why-box">
+          <span class="blk-lbl">知其所以然：为什么 nMOS 传高电平有阈值损失？</span><br>
+          假设把一只 nMOS 栅极接 <i>V</i><sub>DD</sub>（比如 2 V），左端接高电平 2 V，右端去给电容充电。随着右端电压 <i>V</i><sub>out</sub> 越充越高，右端是低电位侧所以它是<b>源极 S</b>，于是 <i>V</i><sub>GS</sub> = <i>V</i><sub>DD</sub> − <i>V</i><sub>out</sub> 越来越小。一旦 <i>V</i><sub>out</sub> 涨到 <i>V</i><sub>DD</sub> − <i>V</i><sub>tn</sub>，<i>V</i><sub>GS</sub> 就降到刚好等于阈值电压 <i>V</i><sub>tn</sub>，管子立刻关断，再也充不上去了！这就是<b>“强 0 弱 1”</b>（同理 pMOS 是<b>“强 1 弱 0”</b>）——它既是智慧树高频判断题，也是后面<b>CMOS 传输门必须把 nMOS 和 pMOS 并联</b>的根本原因！
+        </div>
+      </section>
+
+      <!-- ==================== 模块 1：第 3 章 MOS 大题 ==================== -->
+      <section class="card" id="cmos-ch3">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-hot">今年新出大题</span><span class="badge b-cmos">第 3 章 · Slide 68–76</span></div>
+            <h2>第 3 章 MOS 管大题：三区判据与含 1～2 个电阻电路精算</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="cmos-ch3">标记已掌握 ✓</button>
+        </div>
+
+        <div class="intuition">
+          <span class="blk-lbl">一秒记牢三区物理直觉</span><br>
+          统一用两个<b>正数</b>看一只管子的工作状态——把 <b><i>u</i>（过驱动电压）</b>想象成“阀门拧开的程度”，把 <b><i>v</i>（漏源压差）</b>想象成“水管两端的水压差”：<br>
+          • <b>nMOS：</b><i>u</i> = <i>V</i><sub>GS</sub> − <i>V</i><sub>tn</sub>，<i>v</i> = <i>V</i><sub>DS</sub>（高压 D 减低压 S）。<br>
+          • <b>pMOS：</b><i>u</i> = <i>V</i><sub>SG</sub> − |<i>V</i><sub>tp</sub>|，<i>v</i> = <i>V</i><sub>SD</sub>（高压 S 减低压 D）。<br>
+          1. <b>截止区（<i>u</i> ≤ 0）：</b>阀门根本没拧开，沟道没形成 ⇒ <i>I</i><sub>D</sub> = 0。<br>
+          2. <b>线性 / 非饱和区（<i>u</i> &gt; 0 且 0 ≤ <i>v</i> &lt; <i>u</i>）：</b>水压较小，整条沟道都畅通，管子像一个<b>压控电阻</b>，水压 <i>v</i> 越大水流越大。<br>
+          3. <b>饱和区（<i>u</i> &gt; 0 且 <i>v</i> ≥ <i>u</i>）：</b>漏端压差太大，把漏端附近的沟道“夹断”了，水流速度卡死，只取决于阀门开度 <i>u</i>，不再随 <i>v</i> 增大 ⇒ 管子像一个<b>恒流源</b>！
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:150px;">工作区域</th>
+                <th style="width:220px;">严格判据（先判 <i>u</i>，再比 <i>v</i> 与 <i>u</i>）</th>
+                <th>电流方程（本表约定 <i>K</i> = <i>μC</i><sub>ox</sub> / 2）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>截止区</b></td>
+                <td><i>u</i> ≤ 0</td>
+                <td><i>I</i><sub>D</sub> = 0（理想模型）</td>
+              </tr>
+              <tr>
+                <td><b>非饱和（线性）区</b></td>
+                <td><i>u</i> &gt; 0 且 0 ≤ <i>v</i> &lt; <i>u</i></td>
+                <td><b><i>I</i><sub>D</sub> = <i>K</i> (<i>W</i>/<i>L</i>) (2<i>uv</i> − <i>v</i><sup>2</sup>)</b></td>
+              </tr>
+              <tr>
+                <td><b>饱和区</b></td>
+                <td><i>u</i> &gt; 0 且 <i>v</i> ≥ <i>u</i></td>
+                <td><b><i>I</i><sub>D</sub> = <i>K</i> (<i>W</i>/<i>L</i>) <i>u</i><sup>2</sup></b></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pitfall">
+          <b>考场头号陷阱：题目给的 <i>K</i> 和 <i>K</i>′ 到底要不要除以 2？</b><br>
+          • <b>情况 A：题目同时给了 <i>K</i>′ 和 <i>W</i>/<i>L</i></b>（如 PPT Slide 119 的短路功耗公式）→ 说明 <i>K</i>′ = <i>μC</i><sub>ox</sub> = 2<i>K</i>，代入上表公式时<b>必须先除以 2</b>，即 (<i>K</i>′/2)(<i>W</i>/<i>L</i>)。<br>
+          • <b>情况 B：题目只给 <i>K</i>′ 而不给 <i>W</i>/<i>L</i></b>（如教材 p.91 例 5-11）→ 说明 <i>K</i>′ 已经把 <i>K</i>(<i>W</i>/<i>L</i>) 打包在一起了，<b>直接代入，绝不能再除以 2！</b><br>
+          • <b>情况 C：题目直接给 <i>K</i><sub>n</sub> / <i>K</i><sub>p</sub> 和 <i>W</i>/<i>L</i></b>（如例 3-2、例 3-9）→ <i>K</i> 已含 1/2，直接套 <i>K</i>(<i>W</i>/<i>L</i>)<i>u</i><sup>2</sup>！
+        </div>
+
+        <h3>看图精算：老师点名的“1 个电阻（例 3-2）”与“2 个电阻（例 3-9）”</h3>
+
+        <!-- SVG 2: 例3-2 与 例3-9 并排标准电路图 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 282" aria-label="例3-2单电阻nMOS与例3-9双电阻pMOS裂相器电路图">
+            <defs>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#dc2626"/>
+              </marker>
+            </defs>
+
+            <!-- Left: Example 3-2 -->
+            <rect x="12" y="10" width="368" height="262" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="196" y="33" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">例 3-2（Slide 71）：单电阻 nMOS 电路</text>
+
+            <!-- VDD = 3V -->
+            <line x1="120" y1="54" x2="152" y2="54" stroke="#0f172a" stroke-width="2.4"/>
+            <text x="136" y="48" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">V<tspan dy="3" font-size="9.5">DD</tspan><tspan dy="-3"> = 3 V</tspan></text>
+            <line x1="136" y1="54" x2="136" y2="74" stroke="#0f172a" stroke-width="2.2"/>
+            <!-- Resistor RD -->
+            <rect x="127" y="74" width="18" height="44" rx="2" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <text x="154" y="101" font-size="12.5" font-weight="700" fill="#0f172a">R<tspan dy="3" font-size="9.5">D</tspan><tspan dy="-3"> = 5 kΩ</tspan></text>
+            <!-- Wire to Drain -->
+            <line x1="136" y1="118" x2="136" y2="152" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="136" cy="136" r="3.5" fill="#dc2626"/>
+            <text x="148" y="140" font-size="12" font-weight="700" fill="#b91c1c">D 点: V<tspan dy="3" font-size="9">DS</tspan><tspan dy="-3"> = 2.46 V</tspan></text>
+            <!-- nMOS -->
+            <line x1="136" y1="152" x2="114" y2="152" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="114" y1="146" x2="114" y2="202" stroke="#0f172a" stroke-width="2.6"/>
+            <line x1="114" y1="196" x2="136" y2="196" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="136" y1="196" x2="136" y2="228" stroke="#0f172a" stroke-width="2.2"/>
+            <!-- Gate -->
+            <line x1="104" y1="150" x2="104" y2="198" stroke="#0f172a" stroke-width="2.4"/>
+            <line x1="68" y1="174" x2="104" y2="174" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="68" cy="174" r="3" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="62" y="170" text-anchor="end" font-size="12" font-weight="800" fill="#0f172a">V<tspan dy="3" font-size="9">G</tspan></text>
+            <text x="62" y="186" text-anchor="end" font-size="12" font-weight="700" fill="#1d4ed8">1.2 V</text>
+            <!-- GND -->
+            <line x1="122" y1="228" x2="150" y2="228" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="127" y1="234" x2="145" y2="234" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="132" y1="240" x2="140" y2="240" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="156" y="232" font-size="11.5" fill="#475569">S 接地 (V<tspan dy="2.5" font-size="8.5">S</tspan><tspan dy="-2.5">=0)</tspan></text>
+            <!-- Current arrow -->
+            <line x1="112" y1="68" x2="112" y2="120" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+            <text x="105" y="99" text-anchor="end" font-size="12" font-weight="800" fill="#dc2626">I<tspan dy="3" font-size="9">D</tspan></text>
+            <!-- Note box -->
+            <rect x="230" y="156" width="136" height="100" rx="8" fill="#fff" stroke="#bfdbfe"/>
+            <text x="239" y="175" font-size="11.8" font-weight="800" fill="#1e3a8a">特点：V<tspan dy="2.5" font-size="8.5">S</tspan><tspan dy="-2.5"> 固定=0</tspan></text>
+            <text x="239" y="195" font-size="11.5" fill="#334155">过驱动 u 直接已知：</text>
+            <text x="239" y="213" font-size="11.5" font-weight="700" fill="#15803d">u = 1.2−0.6 = 0.6 V</text>
+            <text x="239" y="232" font-size="11.5" fill="#334155">先算 I<tspan dy="2.5" font-size="8.5">D</tspan><tspan dy="-2.5"> 再用 KVL</tspan></text>
+            <text x="239" y="248" font-size="11.5" fill="#334155">求 V<tspan dy="2.5" font-size="8.5">DS</tspan><tspan dy="-2.5"> 验区！</tspan></text>
+
+            <!-- Right: Example 3-9 -->
+            <rect x="400" y="10" width="368" height="262" rx="12" fill="#fafaff" stroke="#c4b5fd"/>
+            <text x="584" y="33" text-anchor="middle" font-size="14" font-weight="800" fill="#4c1d95">例 3-9（Slide 75）：双电阻 pMOS 裂相器</text>
+
+            <!-- 2.5V -->
+            <line x1="504" y1="54" x2="536" y2="54" stroke="#0f172a" stroke-width="2.4"/>
+            <text x="520" y="48" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">2.5 V</text>
+            <line x1="520" y1="54" x2="520" y2="66" stroke="#0f172a" stroke-width="2.2"/>
+            <!-- RS -->
+            <rect x="511" y="66" width="18" height="36" rx="2" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <text x="537" y="89" font-size="12" font-weight="700" fill="#0f172a">R<tspan dy="3" font-size="9">S</tspan><tspan dy="-3"> = 10 kΩ</tspan></text>
+            <!-- Node S -->
+            <line x1="520" y1="102" x2="520" y2="124" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="520" cy="113" r="3.5" fill="#5b21b6"/>
+            <text x="530" y="117" font-size="11.2" font-weight="700" fill="#5b21b6">S: 2.5−10i</text>
+            <!-- pMOS -->
+            <line x1="520" y1="124" x2="498" y2="124" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="498" y1="118" x2="498" y2="168" stroke="#0f172a" stroke-width="2.6"/>
+            <line x1="498" y1="162" x2="520" y2="162" stroke="#0f172a" stroke-width="2.2"/>
+            <!-- Gate with bubble -->
+            <line x1="488" y1="122" x2="488" y2="164" stroke="#0f172a" stroke-width="2.4"/>
+            <circle cx="482" cy="143" r="4.2" fill="#fff" stroke="#7c3aed" stroke-width="2.1"/>
+            <line x1="452" y1="143" x2="477.8" y2="143" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="452" cy="143" r="3" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="446" y="139" text-anchor="end" font-size="12" font-weight="800" fill="#0f172a">V<tspan dy="3" font-size="9">G</tspan></text>
+            <text x="446" y="155" text-anchor="end" font-size="12" font-weight="700" fill="#5b21b6">1.2 V</text>
+            <!-- Node D (Vo) -->
+            <line x1="520" y1="162" x2="520" y2="188" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="520" cy="175" r="3.5" fill="#dc2626"/>
+            <line x1="520" y1="175" x2="564" y2="175" stroke="#0f172a" stroke-width="1.8"/>
+            <circle cx="564" cy="175" r="3" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="572" y="179" font-size="11.8" font-weight="700" fill="#b91c1c">V<tspan dy="2.5" font-size="8.5">o</tspan><tspan dy="-2.5"> = V</tspan><tspan dy="2.5" font-size="8.5">D</tspan><tspan dy="-2.5"> = 10i</tspan></text>
+            <!-- RD -->
+            <rect x="511" y="188" width="18" height="36" rx="2" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <text x="537" y="211" font-size="12" font-weight="700" fill="#0f172a">R<tspan dy="3" font-size="9">D</tspan><tspan dy="-3"> = 10 kΩ</tspan></text>
+            <line x1="520" y1="224" x2="520" y2="242" stroke="#0f172a" stroke-width="2.2"/>
+            <!-- GND -->
+            <line x1="506" y1="242" x2="534" y2="242" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="511" y1="248" x2="529" y2="248" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="516" y1="254" x2="524" y2="254" stroke="#0f172a" stroke-width="1.5"/>
+            <!-- Current arrow -->
+            <line x1="496" y1="64" x2="496" y2="108" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+            <text x="489" y="90" text-anchor="end" font-size="12" font-weight="800" fill="#dc2626">i</text>
+
+            <!-- Note box -->
+            <rect x="618" y="64" width="140" height="100" rx="8" fill="#fff" stroke="#ddd6fe"/>
+            <text x="626" y="83" font-size="11.5" font-weight="800" fill="#4c1d95">难点：V<tspan dy="2.5" font-size="8.5">S</tspan><tspan dy="-2.5"> 随 i 变！</tspan></text>
+            <text x="626" y="102" font-size="11.2" fill="#334155">i ↑ ⇒ R<tspan dy="2.5" font-size="8.5">S</tspan><tspan dy="-2.5"> 压降 ↑</tspan></text>
+            <text x="626" y="119" font-size="11.2" fill="#334155">⇒ V<tspan dy="2.5" font-size="8.5">S</tspan><tspan dy="-2.5"> ↓ ⇒ V</tspan><tspan dy="2.5" font-size="8.5">SG</tspan><tspan dy="-2.5"> ↓</tspan></text>
+            <text x="626" y="138" font-size="11.2" font-weight="700" fill="#b91c1c">列一元二次方程</text>
+            <text x="626" y="154" font-size="11.2" font-weight="700" fill="#15803d">舍去 u &lt; 0 的增根</text>
+          </svg>
+          <div class="fig-cap"><b>图 1-1：</b>第 3 章两类核心电路模型对比。注意右图是 <b>pMOS（栅极带圆圈）</b>，源极在上面接 <i>R</i><sub>S</sub>，漏极在下面接 <i>R</i><sub>D</sub>！</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="exam-box" style="margin:0;">
+            <span class="blk-lbl">手把手模板 ①：例 3-2（单电阻 nMOS）</span>
+            <p>已知 <i>V</i><sub>DD</sub>=3 V，<i>R</i><sub>D</sub>=5 kΩ，<i>V</i><sub>G</sub>=1.2 V，<i>V</i><sub>S</sub>=0，<i>V</i><sub>tn</sub>=0.6 V，<i>K</i><sub>n</sub>=100 μA/V<sup>2</sup>，<i>W</i>/<i>L</i>=3。</p>
+            <ol class="steps-ol">
+              <li><b>判开启：</b><i>u</i> = <i>V</i><sub>GS</sub> − <i>V</i><sub>tn</sub> = 1.2 − 0.6 = <b>0.6 V &gt; 0</b>，导通。</li>
+              <li><b>假设饱和求电流：</b><i>I</i><sub>D</sub> = <i>K</i><sub>n</sub>(<i>W</i>/<i>L</i>)<i>u</i><sup>2</sup> = 100×3×0.6<sup>2</sup> = <b>108 μA</b>。</li>
+              <li><b>列 KVL 求 <i>V</i><sub>DS</sub>：</b><i>V</i><sub>DS</sub> = <i>V</i><sub>DD</sub> − <i>I</i><sub>D</sub><i>R</i><sub>D</sub> = 3 − 0.108 mA × 5 kΩ = <b>2.46 V</b>。</li>
+              <li><b>验区（必写！）：</b><i>v</i> = 2.46 V &gt; <i>u</i> = 0.6 V，饱和假设成立！</li>
+            </ol>
+            <p style="font-size:13.2px;margin:4px 0 0;color:#166534;"><b>若验区失败（算出 <i>V</i><sub>DS</sub> &lt; <i>u</i>）：</b>立刻改用线性区方程 <i>I</i><sub>D</sub> = <i>K</i>(<i>W</i>/<i>L</i>)(2<i>uv</i>−<i>v</i><sup>2</sup>) 与 KVL <i>v</i> = <i>V</i><sub>DD</sub>−<i>I</i><sub>D</sub><i>R</i><sub>D</sub> 联立解一元二次方程，取满足 0 ≤ <i>v</i> &lt; <i>u</i> 的根！</p>
+          </div>
+
+          <div class="exam-box" style="margin:0;background:#faf5ff;border-color:#c4b5fd;border-left-color:#6d28d9;color:#3b0764;">
+            <span class="blk-lbl" style="background:#ede9fe;color:#5b21b6;">手把手模板 ②：例 3-9（双电阻 pMOS 裂相器 · 重点）</span>
+            <p>已知 pMOS：<i>V</i><sub>tp</sub>=−0.4 V，<i>K</i><sub>p</sub>=60 μA/V<sup>2</sup>，<i>W</i>/<i>L</i>=2，<i>R</i><sub>S</sub>=<i>R</i><sub>D</sub>=10 kΩ，顶部 2.5 V，<i>V</i><sub>G</sub>=1.2 V。</p>
+            <ol class="steps-ol">
+              <li><b>用电流 <i>i</i>（单位 mA，电阻用 kΩ，相乘刚好是 V！）表示所有节点电压：</b><br>
+                <i>V</i><sub>S</sub> = 2.5 − 10<i>i</i>，<i>V</i><sub>D</sub> = <i>V</i><sub>o</sub> = 10<i>i</i> ⇒ <i>V</i><sub>SG</sub> = <i>V</i><sub>S</sub> − 1.2 = 1.3 − 10<i>i</i>，<i>u</i> = <i>V</i><sub>SG</sub> − 0.4 = <b>0.9 − 10<i>i</i></b>，<i>v</i> = <i>V</i><sub>SD</sub> = <i>V</i><sub>S</sub> − <i>V</i><sub>D</sub> = <b>2.5 − 20<i>i</i></b>。</li>
+              <li><b>假设饱和列方程：</b><i>K</i><sub>p</sub>(<i>W</i>/<i>L</i>) = 0.06×2 = 0.12 mA/V<sup>2</sup>：<br>
+                <i>i</i> = 0.12 (0.9 − 10<i>i</i>)<sup>2</sup> ⇒ 12<i>i</i><sup>2</sup> − 3.16<i>i</i> + 0.0972 = 0。</li>
+              <li><b>解方程并舍增根：</b>两根为 <i>i</i><sub>1</sub>≈0.2278 mA（代入得 <i>u</i>=−1.38 V &lt; 0，管子截止矛盾，舍去！）和 <b><i>i</i><sub>2</sub> ≈ 0.03556 mA = 35.56 μA</b>。</li>
+              <li><b>回代与验区：</b><i>V</i><sub>S</sub>≈2.144 V，<i>V</i><sub>D</sub>≈0.356 V，<i>V</i><sub>SG</sub>≈0.944 V，<i>u</i>≈0.544 V，<i>V</i><sub>SD</sub>≈<b>1.789 V &gt; 0.544 V</b>，饱和成立！</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="why-box">
+          <span class="blk-lbl">小题必看：体效应（Body Effect，Slide 76）</span><br>
+          如果题目提到“衬底（体端 B）与源极 S 之间存在电位差 <i>V</i><sub>SB</sub> ≠ 0”（比如两只串联 nMOS 中上面那只的源极电位高于地，但衬底依然接地），耗尽区变宽，需要更高的栅压才能反型开启，因此阈值电压 |<i>V</i><sub>t</sub>| 会<b>增大</b>：<i>V</i><sub>t</sub> = <i>V</i><sub>t0</sub> + <i>γ</i>(√(2<i>φ</i><sub>F</sub> + <i>V</i><sub>SB</sub>) − √(2<i>φ</i><sub>F</sub>))。做题先看清衬底是不是接在源极上！
+        </div>
+
+        <!-- Interactive MOS Calculator -->
+        <div class="widget">
+          <div class="widget-head">
+            <b>交互实验室：MOS 工作区判定与例题一键验算</b>
+            <div class="preset-row">
+              <button type="button" class="btn btn-plain" id="mosPre1">一键载入例 3-2 (nMOS)</button>
+              <button type="button" class="btn btn-plain" id="mosPre2">一键载入例 3-9 (pMOS)</button>
+              <button type="button" class="btn btn-plain" id="mosPre3">载入线性区演示</button>
+            </div>
+          </div>
+          <div class="w-grid">
+            <label class="w-field">管子类型
+              <select id="mosType">
+                <option value="n">nMOS（看 VGS, VDS）</option>
+                <option value="p">pMOS（看 VSG, VSD）</option>
+              </select>
+            </label>
+            <label class="w-field">栅源压差 <span id="mosVgsLbl">1.20 V</span><input type="range" id="mosVgs" min="0" max="3" step="0.02" value="1.20" /></label>
+            <label class="w-field">漏源压差 <span id="mosVdsLbl">2.46 V</span><input type="range" id="mosVds" min="0" max="3" step="0.02" value="2.46" /></label>
+            <label class="w-field">|V<sub>t</sub>| 阈值 <span id="mosVtLbl">0.60 V</span><input type="range" id="mosVt" min="0.2" max="1.2" step="0.05" value="0.60" /></label>
+          </div>
+          <div class="w-out" id="mosOut"></div>
+        </div>
+
+        <div class="slide-strip">
+          <button type="button" class="slide-thumb" data-img="assets/slides/cmos_slide_071.jpg" data-cap="数电 Slide 71：例 3-2 单电阻 nMOS 与五步解题法">
+            <img src="assets/slides/cmos_slide_071.jpg" alt="Slide 71" loading="lazy"/>
+            <div class="st-cap">Slide 71 · 例 3-2 原图<span>点击放大</span></div>
+          </button>
+          <button type="button" class="slide-thumb" data-img="assets/slides/cmos_slide_075.jpg" data-cap="数电 Slide 75：例 3-9 双电阻 pMOS 裂相器原图">
+            <img src="assets/slides/cmos_slide_075.jpg" alt="Slide 75" loading="lazy"/>
+            <div class="st-cap">Slide 75 · 例 3-9 原图<span>点击放大</span></div>
+          </button>
+          <button type="button" class="slide-thumb" data-img="assets/slides/cmos_slide_076.jpg" data-cap="数电 Slide 76：体效应（Body Effect）">
+            <img src="assets/slides/cmos_slide_076.jpg" alt="Slide 76" loading="lazy"/>
+            <div class="st-cap">Slide 76 · 体效应<span>点击放大</span></div>
+          </button>
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_069.jpg" data-cap="数电 Slide 69：nMOS 三区方程">看 Slide 69</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_074.jpg" data-cap="数电 Slide 74：pMOS 练习题">看 Slide 74</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 2：VTC / ITC / 噪声容限 ==================== -->
+      <section class="card" id="cmos-vtc">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-hot">噪声容限会考大题</span><span class="badge b-cmos">第 5 章 · Slide 98–103</span></div>
+            <h2>CMOS 反相器核心：VTC 五区、ITC 电流峰、噪声容限与对称比</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="cmos-vtc">标记已掌握 ✓</button>
+        </div>
+
+        <div class="intuition">
+          <span class="blk-lbl">一张图读懂反相器的一生</span><br>
+          把一只 pMOS（上）和一只 nMOS（下）的栅极连在一起作为输入 <i>V</i><sub>in</sub>，漏极连在一起作为输出 <i>V</i><sub>out</sub>，就得到最基本的 <b>CMOS 反相器</b>。当你把 <i>V</i><sub>in</sub> 从 0 V 慢慢拧高到 <i>V</i><sub>DD</sub> 时，会发生 3 件核心大事：<br>
+          1. <b>看输出电压（VTC）：</b>从高电平 <i>V</i><sub>DD</sub> 陡峭地摔到 0 V；和 45° 直线 <i>V</i><sub>out</sub>=<i>V</i><sub>in</sub> 的交点叫<b>逻辑翻转阈值 <i>V</i><sub>M</sub></b>（课件也记作 <i>V</i><sub>S</sub>）。<br>
+          2. <b>看抗干扰能力（噪声容限）：</b>曲线上斜率 = −1 的两个拐点圈出了“输入安全边界 <i>V</i><sub>IL</sub>、<i>V</i><sub>IH</sub>”，它决定前级信号叠加多少噪声后，后级仍不会认错。<br>
+          3. <b>看电源到地的穿通电流（ITC）：</b>两头总有一只管子关死（静态电流 ≈ 0），只有中间翻转那一段（II、III、IV 区）两只管子同时打开，在 <i>V</i><sub>in</sub> = <i>V</i><sub>M</sub>（III 区双饱和）时电流飙到最高峰！
+        </div>
+
+        <!-- SVG 3: VTC + ITC + 噪声容限映射三联图 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 288" aria-label="VTC电压传输曲线、ITC电流曲线与噪声容限映射三联图">
+            <defs>
+              <marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#334155"/>
+              </marker>
+            </defs>
+
+            <!-- Panel A: VTC (square plot: x=54..234, y=46..226, size=180x180) -->
+            <rect x="8" y="8" width="256" height="272" rx="12" fill="#fafaff" stroke="#e2e8f0"/>
+            <text x="136" y="29" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4c1d95">① VTC 电压传输曲线</text>
+            <!-- Axes -->
+            <line x1="54" y1="226" x2="246" y2="226" stroke="#334155" stroke-width="1.6" marker-end="url(#ax)"/>
+            <line x1="54" y1="226" x2="54" y2="38" stroke="#334155" stroke-width="1.6" marker-end="url(#ax)"/>
+            <text x="256" y="241" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">V<tspan dy="2.5" font-size="8.5">in</tspan></text>
+            <text x="48" y="45" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">V<tspan dy="2.5" font-size="8.5">out</tspan></text>
+            <!-- True 45-deg diagonal: (54,226) -> (234,46) passes exactly through (144,136) -->
+            <line x1="54" y1="226" x2="234" y2="46" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 4"/>
+            <text x="208" y="65" font-size="10.5" fill="#64748b" font-weight="700">V<tspan dy="2" font-size="8">out</tspan><tspan dy="-2">=V</tspan><tspan dy="2" font-size="8">in</tspan></text>
+            <!-- VTC curve passing cleanly through (144,136) -->
+            <path d="M54 52 L114 52 C132 52 138 78 144 136 C150 194 156 220 174 220 L232 220" fill="none" stroke="#6d28d9" stroke-width="3"/>
+            <!-- V_M intersection -->
+            <circle cx="144" cy="136" r="4.5" fill="#dc2626"/>
+            <line x1="144" y1="136" x2="144" y2="226" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="3 3"/>
+            <text x="154" y="132" font-size="11.5" font-weight="800" fill="#b91c1c">V<tspan dy="2.5" font-size="8.5">M</tspan><tspan dy="-2.5"> (III区)</tspan></text>
+            <!-- Slope = -1 points: V_IL (124,60) and V_IH (164,212) -->
+            <circle cx="126" cy="60" r="3.5" fill="#1d4ed8"/>
+            <line x1="115" y1="49" x2="137" y2="71" stroke="#1d4ed8" stroke-width="1.5"/>
+            <line x1="126" y1="60" x2="126" y2="226" stroke="#1d4ed8" stroke-width="1.1" stroke-dasharray="3 3"/>
+            <circle cx="162" cy="212" r="3.5" fill="#1d4ed8"/>
+            <line x1="151" y1="201" x2="173" y2="223" stroke="#1d4ed8" stroke-width="1.5"/>
+            <line x1="162" y1="212" x2="162" y2="226" stroke="#1d4ed8" stroke-width="1.1" stroke-dasharray="3 3"/>
+            <text x="68" y="76" font-size="10" fill="#1d4ed8" font-weight="700">斜率=−1</text>
+            <!-- Region labels -->
+            <text x="82" y="47" font-size="10.5" font-weight="800" fill="#475569">I</text>
+            <text x="129" y="88" font-size="10.5" font-weight="800" fill="#b45309">II</text>
+            <text x="163" y="186" font-size="10.5" font-weight="800" fill="#b45309">IV</text>
+            <text x="206" y="213" font-size="10.5" font-weight="800" fill="#475569">V</text>
+            <!-- Axis ticks -->
+            <text x="48" y="56" text-anchor="end" font-size="10.5" fill="#334155" font-weight="700">V<tspan dy="2" font-size="8">OH</tspan></text>
+            <text x="48" y="224" text-anchor="end" font-size="10.5" fill="#334155" font-weight="700">V<tspan dy="2" font-size="8">OL</tspan></text>
+            <text x="122" y="241" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">V<tspan dy="2" font-size="8">IL</tspan></text>
+            <text x="144" y="255" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b91c1c">V<tspan dy="2" font-size="8">M</tspan></text>
+            <text x="166" y="241" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">V<tspan dy="2" font-size="8">IH</tspan></text>
+            <text x="216" y="241" text-anchor="middle" font-size="10.5" fill="#334155">V<tspan dy="2" font-size="8">DD</tspan></text>
+            <text x="136" y="272" text-anchor="middle" font-size="10.5" fill="#475569">V<tspan dy="2" font-size="8">M</tspan><tspan dy="-2"> 越小 ⇒ 下拉越强，曲线左移</tspan></text>
+
+            <!-- Panel B: ITC -->
+            <rect x="274" y="8" width="246" height="272" rx="12" fill="#fafaff" stroke="#e2e8f0"/>
+            <text x="397" y="29" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4c1d95">② ITC 电流转移曲线</text>
+            <line x1="312" y1="226" x2="504" y2="226" stroke="#334155" stroke-width="1.6" marker-end="url(#ax)"/>
+            <line x1="312" y1="226" x2="312" y2="38" stroke="#334155" stroke-width="1.6" marker-end="url(#ax)"/>
+            <text x="514" y="241" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">V<tspan dy="2.5" font-size="8.5">in</tspan></text>
+            <text x="306" y="46" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">I<tspan dy="2.5" font-size="8.5">D</tspan></text>
+            <!-- Shaded conduction zone -->
+            <rect x="352" y="54" width="104" height="172" fill="#fef3c7" opacity="0.65"/>
+            <!-- Bell curve -->
+            <path d="M312 224 L352 224 C374 224 388 76 404 76 C420 76 434 224 456 224 L496 224" fill="none" stroke="#dc2626" stroke-width="3"/>
+            <circle cx="404" cy="76" r="4" fill="#dc2626"/>
+            <text x="404" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">III 双饱和 · 峰值</text>
+            <text x="331" y="210" text-anchor="middle" font-size="10.5" font-weight="800" fill="#475569">I</text>
+            <text x="364" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">II</text>
+            <text x="444" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">IV</text>
+            <text x="476" y="210" text-anchor="middle" font-size="10.5" font-weight="800" fill="#475569">V</text>
+            <text x="352" y="241" text-anchor="middle" font-size="10.2" font-weight="700" fill="#334155">V<tspan dy="2" font-size="8">tn</tspan></text>
+            <text x="404" y="241" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b91c1c">V<tspan dy="2" font-size="8">M</tspan></text>
+            <text x="454" y="241" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">V<tspan dy="2" font-size="7.5">DD</tspan><tspan dy="-2">−|V</tspan><tspan dy="2" font-size="7.5">tp</tspan><tspan dy="-2">|</tspan></text>
+            <text x="397" y="260" text-anchor="middle" font-size="10.5" fill="#92400e" font-weight="700">两管同时导通 ⇒ 短路功耗来源</text>
+            <text x="397" y="274" text-anchor="middle" font-size="10" fill="#64748b">I、V 区有一管截止，I<tspan dy="2" font-size="7.5">D</tspan><tspan dy="-2"> ≈ 0</tspan></text>
+
+            <!-- Panel C: Noise Margin Voltage Mapping (习题 5-1) -->
+            <rect x="530" y="8" width="242" height="272" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+            <text x="651" y="29" text-anchor="middle" font-size="13.5" font-weight="800" fill="#14532d">③ 噪声容限映射图 (习题 5-1)</text>
+            <text x="582" y="49" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">前级输出</text>
+            <text x="720" y="49" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">后级输入</text>
+
+            <!-- Left bar (Output) -->
+            <rect x="562" y="58" width="40" height="190" rx="4" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+            <rect x="562" y="58" width="40" height="22" fill="#bbf7d0" stroke="#15803d"/>
+            <text x="582" y="73" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d">“1”</text>
+            <rect x="562" y="220" width="40" height="28" fill="#dbeafe" stroke="#1d4ed8"/>
+            <text x="582" y="238" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">“0”</text>
+            <text x="556" y="64" text-anchor="end" font-size="9.5" fill="#475569">1.20</text>
+            <text x="556" y="84" text-anchor="end" font-size="10" font-weight="800" fill="#15803d">V<tspan dy="2" font-size="7.5">OH</tspan></text>
+            <text x="556" y="223" text-anchor="end" font-size="10" font-weight="800" fill="#1d4ed8">V<tspan dy="2" font-size="7.5">OL</tspan></text>
+            <text x="556" y="250" text-anchor="end" font-size="9.5" fill="#475569">0 V</text>
+
+            <!-- Right bar (Input) -->
+            <rect x="700" y="58" width="40" height="190" rx="4" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+            <rect x="700" y="58" width="40" height="44" fill="#bbf7d0" stroke="#15803d"/>
+            <text x="720" y="84" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d">认“1”</text>
+            <rect x="700" y="102" width="40" height="92" fill="#f1f5f9"/>
+            <text x="720" y="152" text-anchor="middle" font-size="10" fill="#64748b">禁区 X</text>
+            <rect x="700" y="194" width="40" height="54" fill="#dbeafe" stroke="#1d4ed8"/>
+            <text x="720" y="224" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">认“0”</text>
+            <text x="745" y="106" font-size="10" font-weight="800" fill="#15803d">V<tspan dy="2" font-size="7.5">IH</tspan></text>
+            <text x="745" y="198" font-size="10" font-weight="800" fill="#1d4ed8">V<tspan dy="2" font-size="7.5">IL</tspan></text>
+
+            <!-- Margin brackets in middle -->
+            <line x1="602" y1="80" x2="660" y2="80" stroke="#15803d" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <line x1="646" y1="102" x2="700" y2="102" stroke="#15803d" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <line x1="651" y1="80" x2="651" y2="102" stroke="#15803d" stroke-width="2.2"/>
+            <text x="651" y="122" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d">NM<tspan dy="2" font-size="8">H</tspan><tspan dy="-2"> = 0.10 V</tspan></text>
+
+            <line x1="646" y1="194" x2="700" y2="194" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <line x1="602" y1="220" x2="660" y2="220" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <line x1="651" y1="194" x2="651" y2="220" stroke="#1d4ed8" stroke-width="2.2"/>
+            <text x="651" y="182" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">NM<tspan dy="2" font-size="8">L</tspan><tspan dy="-2"> = 0.05 V</tspan></text>
+            <text x="651" y="270" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">必须 NM<tspan dy="2" font-size="8">H</tspan><tspan dy="-2"> &gt; 0 且 NM</tspan><tspan dy="2" font-size="8">L</tspan><tspan dy="-2"> &gt; 0</tspan></text>
+          </svg>
+          <div class="fig-cap"><b>图 2-1：</b>VTC、ITC 与噪声容限电压映射图三联对照（严格对应 Slide 101 &amp; Slide 103）。考场画“电压映射图”直接照着右图 ③ 画两根竖条即可满分！</div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>分区</th><th>输入 <i>V</i><sub>in</sub> 范围</th><th>nMOS 状态</th><th>pMOS 状态</th><th>输出与电流表现</th></tr></thead>
+            <tbody>
+              <tr><td><b>I 区</b></td><td>0 ≤ <i>V</i><sub>in</sub> &lt; <i>V</i><sub>tn</sub></td><td><b>截止</b></td><td>线性</td><td><i>V</i><sub>out</sub> = <i>V</i><sub>DD</sub>，<i>I</i><sub>D</sub> ≈ 0</td></tr>
+              <tr><td><b>II 区</b></td><td><i>V</i><sub>tn</sub> ≤ <i>V</i><sub>in</sub> &lt; <i>V</i><sub>M</sub></td><td><b>饱和</b></td><td>线性</td><td>两管导通，<i>V</i><sub>out</sub> 开始下降，<i>I</i><sub>D</sub> 上升</td></tr>
+              <tr><td><b>III 区</b></td><td><i>V</i><sub>in</sub> = <i>V</i><sub>M</sub></td><td><b>饱和</b></td><td><b>饱和</b></td><td><b>双饱和！</b>增益最大、<b>穿通电流 <i>I</i><sub>D</sub> 达峰值</b></td></tr>
+              <tr><td><b>IV 区</b></td><td><i>V</i><sub>M</sub> &lt; <i>V</i><sub>in</sub> ≤ <i>V</i><sub>DD</sub>−|<i>V</i><sub>tp</sub>|</td><td>线性</td><td><b>饱和</b></td><td>两管导通，<i>V</i><sub>out</sub> 接近 0，<i>I</i><sub>D</sub> 回落</td></tr>
+              <tr><td><b>V 区</b></td><td><i>V</i><sub>DD</sub>−|<i>V</i><sub>tp</sub>| &lt; <i>V</i><sub>in</sub> ≤ <i>V</i><sub>DD</sub></td><td>线性</td><td><b>截止</b></td><td><i>V</i><sub>out</sub> = 0，<i>I</i><sub>D</sub> ≈ 0</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="why-box">
+          <span class="blk-lbl">知其所以然：对称反相器宽长比公式是怎么推出来的？</span><br>
+          我们希望翻转点刚好在电源正中间 <b><i>V</i><sub>in</sub> = <i>V</i><sub>out</sub> = <i>V</i><sub>M</sub> = <i>V</i><sub>DD</sub> / 2</b>，这样高/低噪声容限最均衡。在 III 区两管同时饱和且串联电流相等（<i>I</i><sub>Dn</sub> = <i>I</i><sub>Dp</sub>），令 <i>L</i><sub>n</sub> = <i>L</i><sub>p</sub>：
+          <div class="formula formula-sub">
+            <span><i>K</i><sub>n</sub><i>W</i><sub>n</sub>(<i>V</i><sub>DD</sub>/2 − <i>V</i><sub>tn</sub>)<sup>2</sup> = <i>K</i><sub>p</sub><i>W</i><sub>p</sub>(<i>V</i><sub>DD</sub>/2 − |<i>V</i><sub>tp</sub>|)<sup>2</sup></span>
+            <span class="sep">⇒</span>
+            <span><b><span class="frac"><span><i>W</i><sub>p</sub></span><span><i>W</i><sub>n</sub></span></span> = <span class="frac"><span><i>μ</i><sub>n</sub></span><span><i>μ</i><sub>p</sub></span></span> (<span class="frac"><span><i>V</i><sub>DD</sub> − 2<i>V</i><sub>tn</sub></span><span><i>V</i><sub>DD</sub> − 2|<i>V</i><sub>tp</sub>|</span></span>)<sup>2</sup></b></span>
+          </div>
+          若 <i>V</i><sub>tn</sub> = |<i>V</i><sub>tp</sub>|，括号直接消掉，只剩 <b><i>W</i><sub>p</sub>/<i>W</i><sub>n</sub> = <i>μ</i><sub>n</sub>/<i>μ</i><sub>p</sub></b>（因为空穴迁移率 <i>μ</i><sub>p</sub> 只有电子 <i>μ</i><sub>n</sub> 的约 1/2～1/3，所以要把 pMOS 做宽 2～3 倍来补齐上拉电流！）。如果 <i>W</i><sub>n</sub> 做得偏大（下拉比上拉强），翻转会提前到来，导致 <b><i>V</i><sub>M</sub> &lt; <i>V</i><sub>DD</sub>/2，VTC 向左移</b>。
+        </div>
+
+        <div class="formula">
+          <span><b><i>NM</i><sub>L</sub> = <i>V</i><sub>IL</sub> − <i>V</i><sub>OL</sub></b></span>
+          <span class="sep">｜</span>
+          <span><b><i>NM</i><sub>H</sub> = <i>V</i><sub>OH</sub> − <i>V</i><sub>IH</sub></b></span>
+        </div>
+
+        <div class="exam-box">
+          <span class="blk-lbl">教材 p.94 习题 5-1（噪声容限大题必练）</span><br>
+          题给：<i>V</i><sub>DD</sub> = 1.2 V，<i>V</i><sub>OH</sub> = 1.15 V，<i>V</i><sub>OL</sub> = 0.15 V，<i>V</i><sub>IH</sub> = 1.05 V，<i>V</i><sub>IL</sub> = 0.20 V。<br>
+          • <b>低电平噪声容限：</b><i>NM</i><sub>L</sub> = <i>V</i><sub>IL</sub> − <i>V</i><sub>OL</sub> = 0.20 − 0.15 = <b>0.05 V</b>（前级送出的 0.15 V 低电平，路上最多允许往上飘 0.05 V，只要不超过 0.20 V，后级依然稳认成 0）。<br>
+          • <b>高电平噪声容限：</b><i>NM</i><sub>H</sub> = <i>V</i><sub>OH</sub> − <i>V</i><sub>IH</sub> = 1.15 − 1.05 = <b>0.10 V</b>（前级送出的 1.15 V 高电平，最多允许往下掉 0.10 V，后级仍认成 1）。<br>
+          • 若题目要画<b>电压映射图</b>，直接按上方图 2-1 ③ 画出左右两条 0～1.2 V 竖条并标出 4 个电平与两个差值即可！
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_101.jpg" data-cap="数电 Slide 101：实际反相器 VTC 与噪声容限">看 Slide 101</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_102.jpg" data-cap="数电 Slide 102：对称反相器宽长比与 V_M 偏移">看 Slide 102</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_103.jpg" data-cap="数电 Slide 103：ITC 电流转移曲线与五区">看 Slide 103</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 3：延迟与最坏通路尺寸 ==================== -->
+      <section class="card" id="cmos-delay">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-hot">今年新出大题</span><span class="badge b-cmos">第 5 + 6 章 · Slide 113–114 / 139–143</span></div>
+            <h2>延迟大题：恒流充放电模型 + 复合门“最坏通路”等效尺寸</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="cmos-delay">标记已掌握 ✓</button>
+        </div>
+
+        <div class="intuition">
+          <span class="blk-lbl">水桶装水与水管串并联</span><br>
+          输出从 0 涨到 <i>V</i><sub>DD</sub>（上升时间 <i>τ</i><sub>r</sub>），本质是 pMOS 往电容水桶 <i>C</i><sub>L</sub> 里灌入电荷 <b>Δ<i>Q</i> = <i>C</i><sub>L</sub><i>V</i><sub>DD</sub></b>；从 <i>V</i><sub>DD</sub> 降到 0（下降时间 <i>τ</i><sub>f</sub>），是 nMOS 把这桶电荷放空。把导通管近似成一个恒定电流源 <i>I</i>（饱和电流），就有 <b>时间 = 电荷 ÷ 电流</b>！
+        </div>
+
+        <div class="formula">
+          <span><b><i>τ</i><sub>r</sub> = <span class="frac"><span><i>C</i><sub>L</sub> <i>V</i><sub>DD</sub></span><span><i>I</i><sub>p</sub></span></span></b></span>
+          <span class="sep">，</span>
+          <span><b><i>τ</i><sub>f</sub> = <span class="frac"><span><i>C</i><sub>L</sub> <i>V</i><sub>DD</sub></span><span><i>I</i><sub>n</sub></span></span></b></span>
+          <span class="sep">，</span>
+          <span><i>I</i><sub>p,n</sub> ≈ <i>K</i><sub>p,n</sub> (<span class="frac"><span><i>W</i></span><span><i>L</i></span></span>)<sub>p,n</sub> (<i>V</i><sub>DD</sub> − |<i>V</i><sub>t,p,n</sub>|)<sup>2</sup></span>
+        </div>
+
+        <div class="why-box">
+          <span class="blk-lbl">知其所以然：为什么串联要加宽、并联看单管？</span><br>
+          沟道长度 <i>L</i> 相同，MOS 管的宽 <i>W</i> 就像水管的横截面积：<br>
+          • <b><i>k</i> 只同型管串联：</b>好比把 <i>k</i> 段一样长的水管首尾接起来，总长度变成 <i>kL</i>，阻力变大 <i>k</i> 倍！等效宽长比满足 <b>1/<i>W</i><sub>eq</sub> = ∑(1/<i>W</i><sub>i</sub>)</b>。要维持和单管一样的流速（等效宽 <i>W</i>），每一只串联管都必须加宽到 <b><i>kW</i></b>！<br>
+          • <b>多只同型管并联：</b>我们设计电路必须按<b>“最慢/最坏情况”</b>兜底——也就是刚好只导通 1 条最弱的支路时，也要能满足速度要求！所以并联的每只管子宽度就按单管来取（如果某输入下同时导通多条并联支路，则 <i>W</i><sub>eq</sub> = ∑<i>W</i><sub>i</sub>，速度会比最坏情况更快）。
+        </div>
+
+        <!-- SVG 4: 参考反相器 + NAND2 + NOR2 完整晶体管与尺寸图 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 286" aria-label="参考反相器、NAND2与NOR2最坏通路尺寸标注电路图">
+            <!-- Panel 1: Reference Inverter -->
+            <rect x="10" y="10" width="212" height="266" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="116" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">基准：参考反相器</text>
+            <line x1="94" y1="50" x2="126" y2="50" stroke="#0f172a" stroke-width="2.4"/>
+            <text x="110" y="45" text-anchor="middle" font-size="11" font-weight="700">V<tspan dy="2" font-size="8">DD</tspan></text>
+            <!-- pMOS -->
+            <line x1="110" y1="50" x2="110" y2="74" stroke="#dc2626" stroke-width="2.2"/>
+            <line x1="110" y1="74" x2="92" y2="74" stroke="#0f172a" stroke-width="2"/>
+            <line x1="92" y1="68" x2="92" y2="114" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="92" y1="108" x2="110" y2="108" stroke="#0f172a" stroke-width="2"/>
+            <line x1="83" y1="72" x2="83" y2="110" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="77.5" cy="91" r="3.8" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+            <line x1="56" y1="91" x2="73.7" y2="91" stroke="#0f172a" stroke-width="2"/>
+            <text x="122" y="96" font-size="12.5" font-weight="800" fill="#dc2626">2W</text>
+            <!-- Output node -->
+            <line x1="110" y1="108" x2="110" y2="162" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="110" cy="135" r="3.5" fill="#0f172a"/>
+            <line x1="110" y1="135" x2="162" y2="135" stroke="#0f172a" stroke-width="2"/>
+            <text x="168" y="139" font-size="12.5" font-weight="800" fill="#0f172a">Y</text>
+            <!-- nMOS -->
+            <line x1="110" y1="162" x2="92" y2="162" stroke="#0f172a" stroke-width="2"/>
+            <line x1="92" y1="156" x2="92" y2="202" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="92" y1="196" x2="110" y2="196" stroke="#0f172a" stroke-width="2"/>
+            <line x1="83" y1="160" x2="83" y2="198" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="56" y1="179" x2="83" y2="179" stroke="#0f172a" stroke-width="2"/>
+            <line x1="56" y1="91" x2="56" y2="179" stroke="#0f172a" stroke-width="2"/>
+            <line x1="36" y1="135" x2="56" y2="135" stroke="#0f172a" stroke-width="2"/>
+            <text x="31" y="139" text-anchor="end" font-size="12" font-weight="800">A</text>
+            <text x="122" y="184" font-size="12.5" font-weight="800" fill="#1d4ed8">W</text>
+            <line x1="110" y1="196" x2="110" y2="224" stroke="#1d4ed8" stroke-width="2.2"/>
+            <line x1="98" y1="224" x2="122" y2="224" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="102" y1="229" x2="118" y2="229" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="106" y1="234" x2="114" y2="234" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="116" y="256" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">等效目标：上 2W / 下 W</text>
+
+            <!-- Panel 2: NAND2 -->
+            <rect x="234" y="10" width="262" height="266" rx="12" fill="#fff" stroke="#bfdbfe" stroke-width="1.5"/>
+            <text x="365" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">NAND2（2 管 nMOS 串联）</text>
+            <!-- VDD rail -->
+            <line x1="286" y1="50" x2="428" y2="50" stroke="#0f172a" stroke-width="2.4"/>
+            <text x="357" y="45" text-anchor="middle" font-size="11" font-weight="700">V<tspan dy="2" font-size="8">DD</tspan></text>
+            <!-- Left pMOS (A) highlighted as worst pull-up -->
+            <line x1="306" y1="50" x2="306" y2="70" stroke="#dc2626" stroke-width="2.4"/>
+            <line x1="306" y1="70" x2="290" y2="70" stroke="#dc2626" stroke-width="2"/>
+            <line x1="290" y1="65" x2="290" y2="105" stroke="#dc2626" stroke-width="2.6"/>
+            <line x1="290" y1="100" x2="306" y2="100" stroke="#dc2626" stroke-width="2"/>
+            <line x1="282" y1="68" x2="282" y2="102" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="277" cy="85" r="3.4" fill="#fff" stroke="#dc2626" stroke-width="1.8"/>
+            <line x1="262" y1="85" x2="273.6" y2="85" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="257" y="89" text-anchor="end" font-size="11.5" font-weight="800">A</text>
+            <text x="312" y="90" font-size="11.5" font-weight="800" fill="#dc2626">2W</text>
+            <line x1="306" y1="100" x2="306" y2="124" stroke="#dc2626" stroke-width="2.4"/>
+            <!-- Right pMOS (B) -->
+            <line x1="408" y1="50" x2="408" y2="70" stroke="#0f172a" stroke-width="2"/>
+            <line x1="408" y1="70" x2="392" y2="70" stroke="#0f172a" stroke-width="2"/>
+            <line x1="392" y1="65" x2="392" y2="105" stroke="#0f172a" stroke-width="2.4"/>
+            <line x1="392" y1="100" x2="408" y2="100" stroke="#0f172a" stroke-width="2"/>
+            <line x1="384" y1="68" x2="384" y2="102" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="379" cy="85" r="3.4" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="364" y1="85" x2="375.6" y2="85" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="360" y="89" text-anchor="end" font-size="11.5" font-weight="800">B</text>
+            <text x="414" y="90" font-size="11.5" font-weight="800" fill="#dc2626">2W</text>
+            <line x1="408" y1="100" x2="408" y2="124" stroke="#0f172a" stroke-width="2"/>
+            <!-- Join rail & output -->
+            <line x1="306" y1="124" x2="444" y2="124" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="356" cy="124" r="3.2" fill="#0f172a"/>
+            <text x="450" y="128" font-size="12.5" font-weight="800" fill="#0f172a">Y</text>
+            <!-- Two series nMOS (A then B) highlighted blue -->
+            <line x1="356" y1="124" x2="356" y2="140" stroke="#1d4ed8" stroke-width="2.4"/>
+            <line x1="356" y1="140" x2="340" y2="140" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="340" y1="136" x2="340" y2="170" stroke="#1d4ed8" stroke-width="2.6"/>
+            <line x1="340" y1="166" x2="356" y2="166" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="332" y1="138" x2="332" y2="168" stroke="#0f172a" stroke-width="2"/>
+            <line x1="312" y1="153" x2="332" y2="153" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="307" y="157" text-anchor="end" font-size="11.5" font-weight="800">A</text>
+            <text x="366" y="158" font-size="12" font-weight="800" fill="#1d4ed8">2W</text>
+            <line x1="356" y1="166" x2="356" y2="184" stroke="#1d4ed8" stroke-width="2.4"/>
+            <line x1="356" y1="184" x2="340" y2="184" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="340" y1="180" x2="340" y2="214" stroke="#1d4ed8" stroke-width="2.6"/>
+            <line x1="340" y1="210" x2="356" y2="210" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="332" y1="182" x2="332" y2="212" stroke="#0f172a" stroke-width="2"/>
+            <line x1="312" y1="197" x2="332" y2="197" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="307" y="201" text-anchor="end" font-size="11.5" font-weight="800">B</text>
+            <text x="366" y="202" font-size="12" font-weight="800" fill="#1d4ed8">2W</text>
+            <line x1="356" y1="210" x2="356" y2="226" stroke="#1d4ed8" stroke-width="2.4"/>
+            <line x1="344" y1="226" x2="368" y2="226" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="348" y1="231" x2="364" y2="231" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="352" y1="236" x2="360" y2="236" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="365" y="254" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">最坏上拉：仅 1 管 pMOS (2W)</text>
+            <text x="365" y="269" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">最坏下拉：2W 串 2W = 等效 W</text>
+
+            <!-- Panel 3: NOR2 -->
+            <rect x="508" y="10" width="262" height="266" rx="12" fill="#fff" stroke="#ddd6fe" stroke-width="1.5"/>
+            <text x="639" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4c1d95">NOR2（2 管 pMOS 串联）</text>
+            <line x1="606" y1="50" x2="638" y2="50" stroke="#0f172a" stroke-width="2.4"/>
+            <text x="622" y="45" text-anchor="middle" font-size="11" font-weight="700">V<tspan dy="2" font-size="8">DD</tspan></text>
+            <!-- Two series pMOS (4W each) highlighted red -->
+            <line x1="622" y1="50" x2="622" y2="64" stroke="#dc2626" stroke-width="2.4"/>
+            <line x1="622" y1="64" x2="606" y2="64" stroke="#dc2626" stroke-width="2"/>
+            <line x1="606" y1="60" x2="606" y2="94" stroke="#dc2626" stroke-width="2.6"/>
+            <line x1="606" y1="90" x2="622" y2="90" stroke="#dc2626" stroke-width="2"/>
+            <line x1="598" y1="62" x2="598" y2="92" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="593" cy="77" r="3.4" fill="#fff" stroke="#dc2626" stroke-width="1.8"/>
+            <line x1="576" y1="77" x2="589.6" y2="77" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="571" y="81" text-anchor="end" font-size="11.5" font-weight="800">A</text>
+            <text x="632" y="82" font-size="12" font-weight="800" fill="#dc2626">4W</text>
+            <line x1="622" y1="90" x2="622" y2="106" stroke="#dc2626" stroke-width="2.4"/>
+            <line x1="622" y1="106" x2="606" y2="106" stroke="#dc2626" stroke-width="2"/>
+            <line x1="606" y1="102" x2="606" y2="136" stroke="#dc2626" stroke-width="2.6"/>
+            <line x1="606" y1="132" x2="622" y2="132" stroke="#dc2626" stroke-width="2"/>
+            <line x1="598" y1="104" x2="598" y2="134" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="593" cy="119" r="3.4" fill="#fff" stroke="#dc2626" stroke-width="1.8"/>
+            <line x1="576" y1="119" x2="589.6" y2="119" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="571" y="123" text-anchor="end" font-size="11.5" font-weight="800">B</text>
+            <text x="632" y="124" font-size="12" font-weight="800" fill="#dc2626">4W</text>
+            <!-- Join rail & output -->
+            <line x1="622" y1="132" x2="622" y2="152" stroke="#dc2626" stroke-width="2.4"/>
+            <line x1="582" y1="152" x2="710" y2="152" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="622" cy="152" r="3.2" fill="#0f172a"/>
+            <text x="716" y="156" font-size="12.5" font-weight="800" fill="#0f172a">Y</text>
+            <!-- Two parallel nMOS (W each) -->
+            <line x1="582" y1="152" x2="582" y2="170" stroke="#1d4ed8" stroke-width="2.4"/>
+            <line x1="582" y1="170" x2="566" y2="170" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="566" y1="166" x2="566" y2="202" stroke="#1d4ed8" stroke-width="2.6"/>
+            <line x1="566" y1="198" x2="582" y2="198" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="558" y1="168" x2="558" y2="200" stroke="#0f172a" stroke-width="2"/>
+            <line x1="542" y1="184" x2="558" y2="184" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="537" y="188" text-anchor="end" font-size="11.5" font-weight="800">A</text>
+            <text x="588" y="189" font-size="11.5" font-weight="800" fill="#1d4ed8">W</text>
+            <line x1="582" y1="198" x2="582" y2="220" stroke="#1d4ed8" stroke-width="2.4"/>
+
+            <line x1="672" y1="152" x2="672" y2="170" stroke="#0f172a" stroke-width="2"/>
+            <line x1="672" y1="170" x2="656" y2="170" stroke="#0f172a" stroke-width="2"/>
+            <line x1="656" y1="166" x2="656" y2="202" stroke="#0f172a" stroke-width="2.4"/>
+            <line x1="656" y1="198" x2="672" y2="198" stroke="#0f172a" stroke-width="2"/>
+            <line x1="648" y1="168" x2="648" y2="200" stroke="#0f172a" stroke-width="2"/>
+            <line x1="632" y1="184" x2="648" y2="184" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="627" y="188" text-anchor="end" font-size="11.5" font-weight="800">B</text>
+            <text x="678" y="189" font-size="11.5" font-weight="800" fill="#1d4ed8">W</text>
+            <line x1="672" y1="198" x2="672" y2="220" stroke="#0f172a" stroke-width="2"/>
+            <!-- Common GND -->
+            <line x1="582" y1="220" x2="672" y2="220" stroke="#0f172a" stroke-width="2"/>
+            <line x1="627" y1="220" x2="627" y2="228" stroke="#0f172a" stroke-width="2"/>
+            <line x1="615" y1="228" x2="639" y2="228" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="619" y1="233" x2="635" y2="233" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="623" y1="238" x2="631" y2="238" stroke="#0f172a" stroke-width="1.5"/>
+
+            <text x="639" y="254" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">最坏上拉：4W 串 4W = 等效 2W</text>
+            <text x="639" y="269" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">最坏下拉：仅 1 管 nMOS (W)</text>
+          </svg>
+          <div class="fig-cap"><b>图 3-1：</b>NAND2 与 NOR2 最坏通路尺寸调整对照图。这也是芯片里<b>“优先用 NAND 而少用 NOR”</b>的原因：NOR 串联 pMOS 必须加宽到 4<i>W</i>，面积与电容暴增！</div>
+        </div>
+
+        <div class="exam-box">
+          <span class="blk-lbl">必会例题：例 5-7（教材 p.87）与复合门延迟套路</span><br>
+          • <b>例 5-7：</b><i>C</i><sub>L</sub> = 100 fF，<i>I</i> = 400 μA，要求延时 <i>t</i> = 300 ps ⇒ <i>V</i><sub>DD</sub> = <i>I·t</i> / <i>C</i><sub>L</sub> = (400×10<sup>−6</sup> × 300×10<sup>−12</sup>) / (100×10<sup>−15</sup>) = <b>1.2 V</b>。若恒流 400 μA 不变、<i>V</i><sub>DD</sub> 改为 1.5 V ⇒ <i>t</i> = 100 fF × 1.5 V / 400 μA = <b>375 ps</b>。（注意：若题干让驱动电流随 <i>V</i><sub>DD</sub> 变化，必须先用 <i>K</i>(<i>W</i>/<i>L</i>)(<i>V</i><sub>DD</sub>−|<i>V</i><sub>t</sub>|)<sup>2</sup> 重算 <i>I</i>！）<br>
+          • <b>复合门算延迟大题 3 步走：</b>① 找最坏上拉通路（串联 <i>k</i> 只 pMOS 则 <i>W</i><sub>p,eq</sub> = <i>W</i><sub>p</sub>/<i>k</i>）和最坏下拉通路（串联 <i>m</i> 只 nMOS 则 <i>W</i><sub>n,eq</sub> = <i>W</i><sub>n</sub>/<i>m</i>）；② 代入饱和电流式求 <i>I</i><sub>p</sub>、<i>I</i><sub>n</sub>；③ 用 <i>τ</i><sub>r</sub> = <i>C</i><sub>L</sub><i>V</i><sub>DD</sub>/<i>I</i><sub>p</sub> 和 <i>τ</i><sub>f</sub> = <i>C</i><sub>L</sub><i>V</i><sub>DD</sub>/<i>I</i><sub>n</sub> 分别求出上升与下降时间！
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_113.jpg" data-cap="数电 Slide 113：恒流充放电延迟模型">看 Slide 113</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_139.jpg" data-cap="数电 Slide 139：等效反相器与最坏情况尺寸">看 Slide 139</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_143.jpg" data-cap="数电 Slide 143：NAND2 与 NOR2 尺寸设计">看 Slide 143</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 4：锥形缓冲器 ==================== -->
+      <section class="card" id="cmos-buf">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-hot">每年必出</span><span class="badge b-cmos">第 5 章 · Slide 122–124</span></div>
+            <h2>锥形（梯形）缓冲器：为什么最优放大倍数是 <i>e</i> 且级数向上取整？</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="cmos-buf">标记已掌握 ✓</button>
+        </div>
+
+        <div class="intuition">
+          <span class="blk-lbl">接力推巨石类比</span><br>
+          如果用一只小小的逻辑门（输入电容 <i>C</i><sub>in</sub> = 20 fF）直接去推片外超大电容（<i>C</i><sub>L</sub> = 5 pF = 5000 fF，整整大了 250 倍！），小门电流极小，要推好几百纳秒。可如果一步换成 250 倍大的巨型反相器，前级小门又推不动这只巨型反相器自己的输入电容！最佳方案就是<b>接力逐级放大</b>：每级比前一级宽 <i>a</i> 倍，分 <i>n</i> 级把力气放大到 <i>F</i> = <i>a</i><sup><i>n</i></sup> = <i>C</i><sub>L</sub>/<i>C</i><sub>in</sub>。
+        </div>
+
+        <!-- SVG 5: 锥形缓冲器逐级放大链 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 176" aria-label="锥形缓冲器逐级放大链结构图">
+            <rect x="8" y="8" width="764" height="160" rx="12" fill="#fafaff" stroke="#e2e8f0"/>
+            <!-- Stage 1 -->
+            <line x1="28" y1="78" x2="62" y2="78" stroke="#0f172a" stroke-width="2"/>
+            <polygon points="62,62 94,78 62,94" fill="#ede9fe" stroke="#5b21b6" stroke-width="2"/>
+            <circle cx="98.5" cy="78" r="4" fill="#fff" stroke="#5b21b6" stroke-width="2"/>
+            <text x="76" y="82" text-anchor="middle" font-size="11" font-weight="800" fill="#4c1d95">1×</text>
+            <text x="78" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">第 1 级</text>
+            <text x="78" y="131" text-anchor="middle" font-size="11" fill="#64748b">C<tspan dy="2" font-size="8.5">in</tspan></text>
+            <text x="78" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">延时 a·τ<tspan dy="2" font-size="8.5">0</tspan></text>
+
+            <!-- Wire 1->2 -->
+            <line x1="102.5" y1="78" x2="176" y2="78" stroke="#0f172a" stroke-width="2"/>
+            <!-- Stage 2 -->
+            <polygon points="176,54 222,78 176,102" fill="#ddd6fe" stroke="#5b21b6" stroke-width="2"/>
+            <circle cx="227" cy="78" r="4.5" fill="#fff" stroke="#5b21b6" stroke-width="2"/>
+            <text x="195" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#4c1d95">a×</text>
+            <text x="199" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">第 2 级</text>
+            <text x="199" y="135" text-anchor="middle" font-size="11" fill="#64748b">a·C<tspan dy="2" font-size="8.5">in</tspan></text>
+            <text x="199" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">延时 a·τ<tspan dy="2" font-size="8.5">0</tspan></text>
+
+            <!-- Wire 2->3 -->
+            <line x1="231.5" y1="78" x2="310" y2="78" stroke="#0f172a" stroke-width="2"/>
+            <!-- Stage 3 -->
+            <polygon points="310,44 374,78 310,112" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2.2"/>
+            <circle cx="379.5" cy="78" r="5" fill="#fff" stroke="#5b21b6" stroke-width="2.2"/>
+            <text x="336" y="83" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3b0764">a<tspan dy="-4" font-size="9">2</tspan><tspan dy="4">×</tspan></text>
+            <text x="342" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">第 3 级</text>
+            <text x="342" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">延时 a·τ<tspan dy="2" font-size="8.5">0</tspan></text>
+
+            <!-- Dots -->
+            <line x1="384.5" y1="78" x2="432" y2="78" stroke="#0f172a" stroke-width="2" stroke-dasharray="5 5"/>
+            <text x="454" y="82" text-anchor="middle" font-size="16" font-weight="800" fill="#64748b">···</text>
+            <line x1="476" y1="78" x2="520" y2="78" stroke="#0f172a" stroke-width="2" stroke-dasharray="5 5"/>
+
+            <!-- Stage n -->
+            <polygon points="520,32 602,78 520,124" fill="#a78bfa" stroke="#4c1d95" stroke-width="2.4"/>
+            <circle cx="608" cy="78" r="5.5" fill="#fff" stroke="#4c1d95" stroke-width="2.4"/>
+            <text x="553" y="83" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">a<tspan dy="-4" font-size="9.5">n−1</tspan><tspan dy="4">×</tspan></text>
+            <text x="562" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">第 n 级 (延时 a·τ<tspan dy="2" font-size="8.5">0</tspan><tspan dy="-2">)</tspan></text>
+
+            <!-- Output to C_L -->
+            <line x1="613.5" y1="78" x2="698" y2="78" stroke="#0f172a" stroke-width="2.4"/>
+            <line x1="698" y1="78" x2="698" y2="96" stroke="#0f172a" stroke-width="2.2"/>
+            <!-- Capacitor symbol -->
+            <line x1="680" y1="96" x2="716" y2="96" stroke="#dc2626" stroke-width="3"/>
+            <line x1="680" y1="106" x2="716" y2="106" stroke="#dc2626" stroke-width="3"/>
+            <line x1="698" y1="106" x2="698" y2="128" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="686" y1="128" x2="710" y2="128" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="690" y1="133" x2="706" y2="133" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="694" y1="138" x2="702" y2="138" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="724" y="105" font-size="13" font-weight="800" fill="#b91c1c">C<tspan dy="3" font-size="9.5">L</tspan></text>
+            <text x="706" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">C<tspan dy="2" font-size="8">L</tspan><tspan dy="-2"> = a</tspan><tspan dy="-3" font-size="8">n</tspan><tspan dy="3">C</tspan><tspan dy="2" font-size="8">in</tspan></text>
+          </svg>
+          <div class="fig-cap"><b>图 4-1：</b>锥形缓冲器链。每一级看到的扇出比都是 <i>a</i>，因此每一级延时相等均为 <i>aτ</i><sub>0</sub>，总延时 <i>T</i><sub>d</sub> = <i>n·a·τ</i><sub>0</sub> = (ln <i>F</i>)·(<i>a</i> / ln <i>a</i>)·<i>τ</i><sub>0</sub>。</div>
+        </div>
+
+        <div class="why-box">
+          <span class="blk-lbl">一行求导秒懂为什么是 e ≈ 2.718</span><br>
+          因为 <i>F</i> = <i>C</i><sub>L</sub>/<i>C</i><sub>in</sub> = <i>a</i><sup><i>n</i></sup> ⇒ <i>n</i> = ln <i>F</i> / ln <i>a</i>，代入总延时 <i>T</i><sub>d</sub> = (ln <i>F</i>)·(<i>a</i> / ln <i>a</i>)·<i>τ</i><sub>0</sub>。对 <i>a</i> / ln <i>a</i> 求导并令其为 0：(ln <i>a</i> − 1) / (ln <i>a</i>)<sup>2</sup> = 0 ⇒ <b>ln <i>a</i> = 1 ⇒ <i>a</i><sub>opt</sub> = <i>e</i> ≈ 2.718</b>！此时连续最优级数 <i>n</i> = ln <i>F</i>。因为级数必须是整数，<b>老师明确强调（D33）：一律向上取整 ⌈ln <i>F</i>⌉！</b>
+        </div>
+
+        <div class="formula">
+          <span><i>F</i> = <span class="frac"><span><i>C</i><sub>L</sub></span><span><i>C</i><sub>in</sub></span></span> = <i>a</i><sup><i>n</i></sup></span>
+          <span class="sep">｜</span>
+          <span>最优比例：<b><i>a</i><sub>opt</sub> = <i>e</i> ≈ 2.718</b></span>
+          <span class="sep">｜</span>
+          <span>级数：<b><i>n</i> = ⌈ln <i>F</i>⌉</b></span>
+          <span class="sep">｜</span>
+          <span>总延时：<b><i>T</i><sub>d</sub> ≈ <i>n · e · τ</i><sub>0</sub></b></span>
+        </div>
+
+        <div class="exam-box">
+          <span class="blk-lbl">两道必会题（注意审题：问“总级数”还是“额外插入几级”！）</span><br>
+          • <b>例 5-12：</b><i>C</i><sub>L</sub> = 1 pF = 1000 fF，<i>C</i><sub>in</sub> = 25 fF ⇒ <i>F</i> = 40，ln 40 = 3.69 ⇒ 向上取整 <b>4 级</b>。<br>
+          • <b>自测 5-22（p.94）：</b>(a) <i>C</i><sub>L</sub> = 5 pF = 5000 fF，<i>C</i><sub>in</sub> = 20 fF ⇒ <i>F</i> = 250，ln 250 = 5.52 ⇒ 向上取整 <b>6 级</b>；(b) 若第一级延时 <i>τ</i><sub>0</sub> = 1.5 ns，总延时 <i>T</i><sub>d</sub> ≈ 6 × 2.718 × 1.5 ≈ <b>24.5 ns</b>（与教材答案一致）。
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_123.jpg" data-cap="数电 Slide 123：锥形缓冲器最优推导">看 Slide 123</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_124.jpg" data-cap="数电 Slide 124：例 5-12 与自测 5-22">看 Slide 124</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 5：动态充放电功耗 ==================== -->
+      <section class="card" id="cmos-dynp">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-hot">100% 必考</span><span class="badge b-cmos">第 5 章 + 第 7 章 7.8</span></div>
+            <h2>动态充放电功耗：能量去哪了？真值表怎么算活跃系数 <i>α</i>？</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="cmos-dynp">标记已掌握 ✓</button>
+        </div>
+
+        <div class="pitfall">
+          <b>概念辨析（智慧树高频判断题）：</b>CMOS 总功耗 = <b>动态功耗</b>（电容充放电功耗 + 翻转瞬间直流短路功耗）+ <b>静态功耗</b>（关断漏电流 / 亚阈值电流）。<b>千万记住：短路功耗属于动态功耗，不是静态功耗！</b>
+        </div>
+
+        <!-- SVG 6: 充放电能量去向图 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 202" aria-label="CMOS反相器0到1充电与1到0放电能量流向图">
+            <defs>
+              <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#15803d"/>
+              </marker>
+              <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#d97706"/>
+              </marker>
+            </defs>
+
+            <!-- Left: 0 -> 1 Charge -->
+            <rect x="10" y="10" width="372" height="182" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+            <text x="196" y="33" text-anchor="middle" font-size="13.5" font-weight="800" fill="#14532d">阶段 ①：输出 0 → 1（充电，向电源取电！）</text>
+            <!-- VDD -> pMOS -> C_L -->
+            <rect x="30" y="54" width="76" height="36" rx="8" fill="#15803d"/>
+            <text x="68" y="76" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">电源 V<tspan dy="2.5" font-size="9">DD</tspan></text>
+            <line x1="106" y1="72" x2="152" y2="72" stroke="#15803d" stroke-width="2.4" marker-end="url(#arr-g)"/>
+            <text x="129" y="61" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d">C<tspan dy="2" font-size="8">L</tspan><tspan dy="-2">V</tspan><tspan dy="2" font-size="8">DD</tspan><tspan dy="-5" font-size="8">2</tspan></text>
+
+            <rect x="156" y="54" width="90" height="36" rx="8" fill="#fff" stroke="#15803d" stroke-width="1.8"/>
+            <text x="201" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">pMOS 导通</text>
+            <!-- Heat arrow down from pMOS -->
+            <line x1="201" y1="90" x2="201" y2="124" stroke="#d97706" stroke-width="2" marker-end="url(#arr-o)"/>
+            <text x="201" y="142" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">发热耗掉 ½ C<tspan dy="2" font-size="8.5">L</tspan><tspan dy="-2">V</tspan><tspan dy="2" font-size="8.5">DD</tspan><tspan dy="-5" font-size="8.5">2</tspan></text>
+
+            <line x1="246" y1="72" x2="286" y2="72" stroke="#15803d" stroke-width="2.4" marker-end="url(#arr-g)"/>
+            <rect x="290" y="54" width="76" height="36" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+            <text x="328" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">电容 C<tspan dy="2.5" font-size="9">L</tspan></text>
+            <text x="328" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">存入 ½ C<tspan dy="2" font-size="8.5">L</tspan><tspan dy="-2">V</tspan><tspan dy="2" font-size="8.5">DD</tspan><tspan dy="-5" font-size="8.5">2</tspan></text>
+            <text x="196" y="176" text-anchor="middle" font-size="11.8" font-weight="700" fill="#14532d">电源每次 0→1 充电总计付出：E = C<tspan dy="2" font-size="8.5">L</tspan><tspan dy="-2">V</tspan><tspan dy="2" font-size="8.5">DD</tspan><tspan dy="-5" font-size="8.5">2</tspan></text>
+
+            <!-- Right: 1 -> 0 Discharge -->
+            <rect x="398" y="10" width="372" height="182" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+            <text x="584" y="33" text-anchor="middle" font-size="13.5" font-weight="800" fill="#92400e">阶段 ②：输出 1 → 0（放电，电源不掏钱！）</text>
+            <rect x="418" y="54" width="76" height="36" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+            <text x="456" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">pMOS 截止</text>
+            <text x="456" y="109" text-anchor="middle" font-size="11" fill="#64748b">电源输出 = 0</text>
+
+            <rect x="526" y="54" width="76" height="36" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+            <text x="564" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">电容 C<tspan dy="2.5" font-size="9">L</tspan></text>
+            <line x1="602" y1="72" x2="646" y2="72" stroke="#d97706" stroke-width="2.4" marker-end="url(#arr-o)"/>
+            <rect x="650" y="54" width="98" height="36" rx="8" fill="#fff" stroke="#d97706" stroke-width="1.8"/>
+            <text x="699" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">nMOS → 地</text>
+            <line x1="699" y1="90" x2="699" y2="124" stroke="#d97706" stroke-width="2" marker-end="url(#arr-o)"/>
+            <text x="688" y="142" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">把存的 ½ C<tspan dy="2" font-size="8.5">L</tspan><tspan dy="-2">V</tspan><tspan dy="2" font-size="8.5">DD</tspan><tspan dy="-5" font-size="8.5">2</tspan><tspan dy="3"> 放成热</tspan></text>
+
+            <text x="584" y="176" text-anchor="middle" font-size="11.8" font-weight="700" fill="#92400e">结论：只数“0→1 充电次数”！P = α<tspan dy="2.5" font-size="8.5">0→1</tspan><tspan dy="-2.5"> C</tspan><tspan dy="2.5" font-size="8.5">L</tspan><tspan dy="-2.5">V</tspan><tspan dy="2.5" font-size="8.5">DD</tspan><tspan dy="-5" font-size="8.5">2</tspan><tspan dy="2.5"> f = ½ α C</tspan><tspan dy="2.5" font-size="8.5">L</tspan><tspan dy="-2.5">V</tspan><tspan dy="2.5" font-size="8.5">DD</tspan><tspan dy="-5" font-size="8.5">2</tspan><tspan dy="2.5"> f</tspan></text>
+          </svg>
+          <div class="fig-cap"><b>图 5-1：</b>为什么减小 <i>V</i><sub>DD</sub> 降功耗最有效？因为功耗和 <b><i>V</i><sub>DD</sub><sup>2</sup></b> 成平方关系！且只有 0→1 跳变才从电源吸取 <i>C</i><sub>L</sub><i>V</i><sub>DD</sub><sup>2</sup>。</div>
+        </div>
+
+        <div class="formula">
+          <span>时钟负载（每周期必 0→1 一次）：<b><i>P</i> = <i>C</i><sub>L</sub> <i>V</i><sub>DD</sub><sup>2</sup> <i>f</i></b></span>
+          <span class="sep">｜</span>
+          <span>组合逻辑门：<b><i>P</i> = <i>α</i><sub>0→1</sub> <i>C</i><sub>L</sub> <i>V</i><sub>DD</sub><sup>2</sup> <i>f</i> = ½ <i>α</i> <i>C</i><sub>L</sub> <i>V</i><sub>DD</sub><sup>2</sup> <i>f</i></b></span>
+        </div>
+
+        <div class="exam-box">
+          <span class="blk-lbl">真值表求活跃系数 3 步走（Slide 187 · 2 输入 NAND + 自测 5-14）</span>
+          <ol class="steps-ol">
+            <li><b>数输出 0 和 1 的个数：</b>2 输入 NAND 共 2<sup>2</sup>=4 行，输出为 <code>1, 1, 1, 0</code> ⇒ <i>p</i><sub>0</sub> = 1/4，<i>p</i><sub>1</sub> = 3/4。</li>
+            <li><b>算 0→1 概率：</b>输入独立等概，上一拍是 0 且这一拍是 1 ⇒ <b><i>α</i><sub>0→1</sub> = <i>p</i><sub>0</sub>·<i>p</i><sub>1</sub> = (1/4)×(3/4) = 3/16</b>。</li>
+            <li><b>算总翻转概率（0→1 加 1→0）：</b><b><i>α</i> = 2<i>p</i><sub>0</sub><i>p</i><sub>1</sub> = 3/8</b>。审题看清给的是 <i>α</i><sub>0→1</sub>（直接乘）还是总翻转概率 <i>α</i>（乘 1/2）！</li>
+          </ol>
+          <p style="margin:4px 0 0;"><b>自测 5-14 单位验算：</b><i>P</i> = ½ × 0.2 × (150×10<sup>−15</sup> F) × (2 V)<sup>2</sup> × (2×10<sup>9</sup> Hz) = <b>120 μW</b>（速算口诀：<b>fF × GHz = 10<sup>−6</sup> = μ</b>！）。</p>
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_039.jpg" data-cap="数电 Slide 39：单次充放电能量">看 Slide 39</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_116.jpg" data-cap="数电 Slide 116：动态充放电功耗">看 Slide 116</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_187.jpg" data-cap="数电 Slide 187：真值表求活跃系数">看 Slide 187</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 6：直流短路功耗 ==================== -->
+      <section class="card" id="cmos-scp">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-hot">老师专门补讲 + 教材勘误</span><span class="badge b-cmos">教材 p.90 · Slide 118–119</span></div>
+            <h2>直流短路功耗：面积 ÷ 周期 = 平均电流（彻底避开原书印错！）</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="cmos-scp">标记已掌握 ✓</button>
+        </div>
+
+        <div class="intuition">
+          <span class="blk-lbl">万能破题法：几何面积法</span><br>
+          真实输入信号不是瞬间垂直跳变的，从 0 爬到 <i>V</i><sub>DD</sub> 需要斜坡时间 <i>τ</i>。在 <i>V</i><sub>in</sub> 跨过 [<i>V</i><sub>tn</sub>, <i>V</i><sub>DD</sub>−|<i>V</i><sub>tp</sub>|] 的这段时间里，pMOS 和 nMOS 同时导通，电流直接从电源冲到地，形成一个尖峰脉冲。<b>无论题目给的是斜坡电流（积分）还是矩形/三角形电流（几何面积）</b>，底层公式永远只有一句话：<br>
+          <b>平均电流 <i>I</i><sub>mean</sub> = 1 个周期内电流波形的总面积 ÷ 周期 <i>T</i></b>，再乘 <b><i>V</i><sub>DD</sub></b> 就是短路功耗 <b><i>P</i><sub>sc</sub></b>！
+        </div>
+
+        <!-- SVG 7: 例 5-10 四等分对称积分 + 自测 5-17 矩形脉冲 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 248" aria-label="例5-10短路电流四等分对称图与自测5-17矩形脉冲面积图">
+            <defs>
+              <marker id="ax2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#334155"/>
+              </marker>
+              <marker id="arr-r2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#dc2626"/>
+              </marker>
+            </defs>
+
+            <!-- Left: Example 5-10 Symmetric 4x integral -->
+            <rect x="8" y="8" width="380" height="232" rx="12" fill="#fafaff" stroke="#ddd6fe"/>
+            <text x="198" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4c1d95">① 例 5-10：对称斜坡为什么积分要 × 4？</text>
+
+            <!-- Top mini waveform: V_in(t) -->
+            <line x1="48" y1="88" x2="366" y2="88" stroke="#64748b" stroke-width="1.2" marker-end="url(#ax2)"/>
+            <line x1="48" y1="88" x2="48" y2="44" stroke="#64748b" stroke-width="1.2"/>
+            <text x="42" y="54" text-anchor="end" font-size="10.5" font-weight="700" fill="#475569">V<tspan dy="2" font-size="8">in</tspan></text>
+            <path d="M48 88 L82 88 L154 50 L236 50 L308 88 L354 88" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+            <text x="118" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">上升沿 τ</text>
+            <text x="272" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">下降沿 τ</text>
+
+            <!-- Bottom waveform: i_sc(t) -->
+            <line x1="48" y1="184" x2="366" y2="184" stroke="#334155" stroke-width="1.5" marker-end="url(#ax2)"/>
+            <line x1="48" y1="184" x2="48" y2="104" stroke="#334155" stroke-width="1.5" marker-end="url(#ax2)"/>
+            <text x="42" y="114" text-anchor="end" font-size="10.5" font-weight="700" fill="#334155">i<tspan dy="2" font-size="8">sc</tspan></text>
+
+            <!-- Peak 1: left half shaded dark, right half light -->
+            <path d="M96 184 Q112 180 118 122 L118 184 Z" fill="#a78bfa" opacity="0.85"/>
+            <path d="M118 122 Q124 180 140 184 L118 184 Z" fill="#ddd6fe" opacity="0.85"/>
+            <path d="M96 184 Q112 180 118 122 Q124 180 140 184" fill="none" stroke="#5b21b6" stroke-width="2.2"/>
+            <!-- Peak 2: symmetric -->
+            <path d="M250 184 Q266 180 272 122 Q278 180 294 184 Z" fill="#ddd6fe" opacity="0.85"/>
+            <path d="M250 184 Q266 180 272 122 Q278 180 294 184" fill="none" stroke="#5b21b6" stroke-width="2.2"/>
+            <!-- Center split dashed lines -->
+            <line x1="118" y1="114" x2="118" y2="196" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <line x1="272" y1="114" x2="272" y2="188" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+
+            <!-- Labels for 4 halves -->
+            <text x="108" y="176" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">①</text>
+            <text x="128" y="176" text-anchor="middle" font-size="10" font-weight="800" fill="#4c1d95">②</text>
+            <text x="262" y="176" text-anchor="middle" font-size="10" font-weight="800" fill="#4c1d95">③</text>
+            <text x="282" y="176" text-anchor="middle" font-size="10" font-weight="800" fill="#4c1d95">④</text>
+
+            <text x="86" y="200" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4c1d95">t<tspan dy="2" font-size="8">1</tspan></text>
+            <text x="124" y="208" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">t<tspan dy="2" font-size="8">2</tspan><tspan dy="-2">=τ/2</tspan></text>
+            <text x="198" y="138" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">1 周期 = 4 块全等半峰</text>
+            <text x="198" y="155" text-anchor="middle" font-size="10.5" fill="#475569">只积 ① (t<tspan dy="2" font-size="8">1</tspan><tspan dy="-2">→t</tspan><tspan dy="2" font-size="8">2</tspan><tspan dy="-2">) 再 × 4</tspan></text>
+            <text x="198" y="229" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">t<tspan dy="2" font-size="8">1</tspan><tspan dy="-2"> = (V</tspan><tspan dy="2" font-size="8">t</tspan><tspan dy="-2">/V</tspan><tspan dy="2" font-size="8">DD</tspan><tspan dy="-2">)·τ（此时 V</tspan><tspan dy="2" font-size="8">in</tspan><tspan dy="-2"> 刚到 V</tspan><tspan dy="2" font-size="8">t</tspan><tspan dy="-2">）</tspan></text>
+
+            <!-- Right: Self-test 5-17 Rectangular Pulse -->
+            <rect x="402" y="8" width="370" height="232" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+            <text x="587" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#14532d">② 自测 5-17：矩形短路脉冲（直接算面积！）</text>
+
+            <!-- Axes -->
+            <line x1="462" y1="168" x2="752" y2="168" stroke="#334155" stroke-width="1.6" marker-end="url(#ax2)"/>
+            <line x1="462" y1="168" x2="462" y2="50" stroke="#334155" stroke-width="1.6" marker-end="url(#ax2)"/>
+            <text x="756" y="182" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">t</text>
+            <text x="456" y="57" text-anchor="end" font-size="11" font-weight="700" fill="#334155">i<tspan dy="2" font-size="8">sc</tspan></text>
+
+            <!-- Pulse 1 -->
+            <rect x="492" y="78" width="76" height="90" fill="#bbf7d0" stroke="#15803d" stroke-width="2.2"/>
+            <line x1="458" y1="78" x2="492" y2="78" stroke="#15803d" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <text x="454" y="82" text-anchor="end" font-size="11" font-weight="800" fill="#15803d">400 μA</text>
+            <text x="530" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#14532d">宽 420 ps</text>
+            <text x="530" y="119" text-anchor="middle" font-size="11.5" font-weight="800" fill="#14532d">面积 S</text>
+            <text x="530" y="136" text-anchor="middle" font-size="10.2" fill="#166534">400×420</text>
+
+            <!-- Next period pulse -->
+            <rect x="668" y="78" width="66" height="90" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 3"/>
+            <text x="701" y="126" text-anchor="middle" font-size="10.8" font-weight="700" fill="#15803d">下一周期</text>
+
+            <!-- Period T dimension -->
+            <line x1="492" y1="168" x2="492" y2="202" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <line x1="668" y1="168" x2="668" y2="202" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <line x1="496" y1="194" x2="664" y2="194" stroke="#dc2626" stroke-width="1.8" marker-start="url(#arr-r2)" marker-end="url(#arr-r2)"/>
+            <text x="580" y="216" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">周期 T = 1 / 800 MHz = 1250 ps</text>
+            <text x="587" y="232" text-anchor="middle" font-size="10.8" fill="#14532d">I<tspan dy="2" font-size="8">mean</tspan><tspan dy="-2"> = 400 μA × (420 / 1250) = 134.4 μA</tspan></text>
+          </svg>
+          <div class="fig-cap"><b>图 6-1：</b>左边解释例 5-10 积分系数的来历；右边直接演示自测 5-17 如何 30 秒算出 161.3 μW（若题图 1 周期有 2 个脉冲，把 2 块面积加起来即可！）。</div>
+        </div>
+
+        <div class="formula">
+          <span><i>I</i><sub>mean</sub> = <span class="frac"><span>1</span><span><i>T</i></span></span> ∫<sub>0</sub><sup><i>T</i></sup> <i>i</i><sub>sc</sub>(<i>t</i>)<i>dt</i> = <span class="frac"><span><i>K</i><sub>n</sub></span><span>6</span></span><span class="frac"><span><i>W</i></span><span><i>L</i></span></span><span class="frac"><span>(<i>V</i><sub>DD</sub> − 2<i>V</i><sub>t</sub>)<sup>3</sup></span><span><i>V</i><sub>DD</sub></span></span><span class="frac"><span><i>τ</i></span><span><i>T</i></span></span></span>
+          <span class="sep">⇒</span>
+          <span><b><i>P</i><sub>sc</sub> = <i>V</i><sub>DD</sub> · <i>I</i><sub>mean</sub></b></span>
+        </div>
+
+        <div class="pitfall">
+          <b>【重大教材勘误】教材 p.90 式 (5-18)、(5-19) 与例 5-10 印错了！</b><br>
+          • 原书式 (5-18) 漏印了系数 4，式 (5-19) 把正确的 <b>(<i>V</i><sub>DD</sub> − 2<i>V</i><sub>t</sub>)<sup>3</sup></b> 错印成了 (<i>V</i><sub>DD</sub> − <i>V</i><sub>t</sub>)<sup>3</sup>！<br>
+          • 代入例 5-10 参数（<i>K</i><sub>n</sub>=140 μA/V<sup>2</sup>，<i>W</i>/<i>L</i>=2，<i>V</i><sub>DD</sub>=2 V，<i>V</i><sub>t</sub>=0.5 V，<i>τ</i>/<i>T</i>=100/500）：<br>
+          &nbsp;&nbsp;① <b>正确公式（同 PPT Slide 119，注意 Slide 119 用 <i>K</i>′<sub>n</sub>/12 = <i>K</i><sub>n</sub>/6）：</b><i>I</i><sub>mean</sub> = (140/6)×2×(2−1)<sup>3</sup>/2×(100/500) = 14/3 ≈ <b>4.67 μA</b> ⇒ <b><i>P</i><sub>sc</sub> ≈ 9.33 μW</b>；<br>
+          &nbsp;&nbsp;② 教材按误印式代入 (2−0.5)<sup>3</sup> 才算出 15.75 μA / 31.5 μW。<b>考场以正确公式 Slide 119 为准！</b>
+        </div>
+
+        <div class="exam-box">
+          <span class="blk-lbl">自测 5-17 规范步骤（教材 p.90 · 避开录音口误 150 ps / 1150 ps）</span><br>
+          1. 频率 <i>f</i> = 800 MHz ⇒ 周期 <i>T</i> = 1 / (800×10<sup>6</sup>) = 1.25 ns = <b>1250 ps</b>。<br>
+          2. 图中 1 周期含 1 个高 400 μA、宽 420 ps 的矩形 ⇒ <i>I</i><sub>mean</sub> = 400 μA × (420 ps / 1250 ps) = <b>134.4 μA</b>（ps 上下约掉！）。<br>
+          3. <b><i>P</i><sub>sc</sub> = <i>V</i><sub>DD</sub> · <i>I</i><sub>mean</sub> = 1.2 V × 134.4 μA = 161.28 μW ≈ <span class="big-num">161.3 μW</span></b>（与教材 p.90 页底答案一致）。
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_118.jpg" data-cap="数电 Slide 118：短路电流脉冲示意">看 Slide 118</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_119.jpg" data-cap="数电 Slide 119：正确短路功耗公式（K'_n/12）">看 Slide 119</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 7：第 7 章设计题（静态 / 动态 / 多米诺） ==================== -->
+      <section class="card" id="cmos-style">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-hot">3 道设计题 · 100% 必考</span><span class="badge b-cmos">第 7 章 · Slide 164 / 169 / 171</span></div>
+            <h2>第 7 章必考设计题 ①②③：互补静态（直译 / 德摩根）、动态与多米诺</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="cmos-style">标记已掌握 ✓</button>
+        </div>
+
+        <div class="intuition">
+          <span class="blk-lbl">零基础画图铁律：4 步画出任意 CMOS 静态逻辑门</span><br>
+          因为单级互补 CMOS 天然带反相（输入全 1 时下拉导通输出 0），所以拿到逻辑表达式后：<br>
+          1. <b>先看有没有“整体大横杠”</b>（如 <i>Y</i> = <span class="bar"><i>D</i> + <i>A</i>(<i>B</i> + <i>C</i>)</span>）。<br>
+          2. <b>先画下半身 nMOS 下拉网（PDN）：</b>盯住横杠<b>里面</b>的式子，记住 <b>“与（·）串联，或（+）并联”</b>！比如 <i>D</i> + <i>A</i>(<i>B</i>+<i>C</i>) 就是：<i>B</i> 与 <i>C</i> 并联 → 再和 <i>A</i> 串联 → 整串再和 <i>D</i> 并联！<br>
+          3. <b>再画上半身 pMOS 上拉网（PUN）：</b>和 nMOS <b>完全对偶（串变并、并变串）</b>！于是上面就是：<i>B</i> 与 <i>C</i> 串联 → 再和 <i>A</i> 并联 → 整块再和 <i>D</i> 串联！（别忘了给每只 pMOS 栅极画小圆圈 `○`！）<br>
+          4. <b>顶接 <i>V</i><sub>DD</sub>、底接 GND、上下两网中间引出输出 <i>Y</i>！</b>
+        </div>
+
+        <!-- SVG 8: 互补静态直译法 8 管电路 + 德摩根转化法对比 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 330" aria-label="互补静态CMOS直译法8管完整电路与德摩根转化法省反相器对比图">
+            <!-- Left: Direct Translation of Y = NOT(D + A(B+C)) -->
+            <rect x="8" y="8" width="424" height="314" rx="12" fill="#fafaff" stroke="#cbd5e1"/>
+            <text x="220" y="30" text-anchor="middle" font-size="13.8" font-weight="800" fill="#0f172a">① 互补静态 · 直译法：Y = <tspan text-decoration="overline">D + A(B + C)</tspan></text>
+
+            <!-- PUN dashed box -->
+            <rect x="34" y="54" width="320" height="118" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-dasharray="5 3"/>
+            <text x="44" y="70" font-size="11" font-weight="800" fill="#5b21b6">pMOS 上拉网 (PUN)</text>
+            <text x="44" y="84" font-size="10.2" fill="#6d28d9">D 串 [A 并 (B 串 C)]</text>
+
+            <!-- V_DD rail -->
+            <line x1="170" y1="50" x2="296" y2="50" stroke="#0f172a" stroke-width="2.4"/>
+            <text x="233" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#4c1d95">V<tspan dy="2" font-size="8">DD</tspan></text>
+
+            <!-- Left branch of PUN: pMOS A -->
+            <line x1="192" y1="48" x2="192" y2="74" stroke="#0f172a" stroke-width="2"/>
+            <line x1="192" y1="74" x2="178" y2="74" stroke="#0f172a" stroke-width="2"/>
+            <line x1="178" y1="70" x2="178" y2="104" stroke="#5b21b6" stroke-width="2.5"/>
+            <line x1="178" y1="100" x2="192" y2="100" stroke="#0f172a" stroke-width="2"/>
+            <line x1="170" y1="72" x2="170" y2="102" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="165.5" cy="87" r="3.3" fill="#fff" stroke="#5b21b6" stroke-width="1.8"/>
+            <line x1="150" y1="87" x2="162.2" y2="87" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="145" y="91" text-anchor="end" font-size="11.5" font-weight="800" fill="#4c1d95">A</text>
+            <line x1="192" y1="100" x2="192" y2="122" stroke="#0f172a" stroke-width="2"/>
+
+            <!-- Right branch of PUN: pMOS B in series with pMOS C -->
+            <line x1="278" y1="48" x2="278" y2="57" stroke="#0f172a" stroke-width="2"/>
+            <!-- pMOS B -->
+            <line x1="278" y1="57" x2="264" y2="57" stroke="#0f172a" stroke-width="2"/>
+            <line x1="264" y1="54" x2="264" y2="82" stroke="#5b21b6" stroke-width="2.5"/>
+            <line x1="264" y1="79" x2="278" y2="79" stroke="#0f172a" stroke-width="2"/>
+            <line x1="256" y1="56" x2="256" y2="80" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="251.5" cy="68" r="3.2" fill="#fff" stroke="#5b21b6" stroke-width="1.8"/>
+            <line x1="238" y1="68" x2="248.3" y2="68" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="234" y="72" text-anchor="end" font-size="11.5" font-weight="800" fill="#4c1d95">B</text>
+            <line x1="278" y1="79" x2="278" y2="90" stroke="#0f172a" stroke-width="2"/>
+            <!-- pMOS C -->
+            <line x1="278" y1="90" x2="264" y2="90" stroke="#0f172a" stroke-width="2"/>
+            <line x1="264" y1="87" x2="264" y2="115" stroke="#5b21b6" stroke-width="2.5"/>
+            <line x1="264" y1="112" x2="278" y2="112" stroke="#0f172a" stroke-width="2"/>
+            <line x1="256" y1="89" x2="256" y2="113" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="251.5" cy="101" r="3.2" fill="#fff" stroke="#5b21b6" stroke-width="1.8"/>
+            <line x1="238" y1="101" x2="248.3" y2="101" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="234" y="105" text-anchor="end" font-size="11.5" font-weight="800" fill="#4c1d95">C</text>
+            <line x1="278" y1="112" x2="278" y2="122" stroke="#0f172a" stroke-width="2"/>
+
+            <!-- Join A and (B-C) into pMOS D -->
+            <line x1="192" y1="122" x2="278" y2="122" stroke="#0f172a" stroke-width="2"/>
+            <line x1="235" y1="122" x2="235" y2="132" stroke="#0f172a" stroke-width="2"/>
+            <!-- pMOS D -->
+            <line x1="235" y1="132" x2="221" y2="132" stroke="#0f172a" stroke-width="2"/>
+            <line x1="221" y1="129" x2="221" y2="159" stroke="#5b21b6" stroke-width="2.5"/>
+            <line x1="221" y1="156" x2="235" y2="156" stroke="#0f172a" stroke-width="2"/>
+            <line x1="213" y1="131" x2="213" y2="157" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="208.5" cy="144" r="3.2" fill="#fff" stroke="#5b21b6" stroke-width="1.8"/>
+            <line x1="192" y1="144" x2="205.3" y2="144" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="187" y="148" text-anchor="end" font-size="11.5" font-weight="800" fill="#4c1d95">D</text>
+
+            <!-- Output Y rail -->
+            <line x1="235" y1="156" x2="235" y2="180" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="154" y1="180" x2="394" y2="180" stroke="#dc2626" stroke-width="2.2"/>
+            <circle cx="235" cy="180" r="3.8" fill="#dc2626"/>
+            <text x="401" y="185" font-size="14" font-weight="900" fill="#b91c1c">Y</text>
+
+            <!-- PDN dashed box -->
+            <rect x="34" y="190" width="320" height="122" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-dasharray="5 3"/>
+            <text x="44" y="207" font-size="11" font-weight="800" fill="#1e3a8a">nMOS 下拉网 (PDN)</text>
+            <text x="44" y="221" font-size="10.2" fill="#1d4ed8">D 并 [A 串 (B 并 C)]</text>
+
+            <!-- Left branch of PDN: nMOS D -->
+            <line x1="154" y1="180" x2="154" y2="232" stroke="#0f172a" stroke-width="2"/>
+            <line x1="154" y1="232" x2="140" y2="232" stroke="#0f172a" stroke-width="2"/>
+            <line x1="140" y1="228" x2="140" y2="264" stroke="#1d4ed8" stroke-width="2.5"/>
+            <line x1="140" y1="260" x2="154" y2="260" stroke="#0f172a" stroke-width="2"/>
+            <line x1="132" y1="230" x2="132" y2="262" stroke="#0f172a" stroke-width="2"/>
+            <line x1="116" y1="246" x2="132" y2="246" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="111" y="250" text-anchor="end" font-size="11.5" font-weight="800" fill="#1e3a8a">D</text>
+            <line x1="154" y1="260" x2="154" y2="296" stroke="#0f172a" stroke-width="2"/>
+
+            <!-- Right branch of PDN: nMOS A in series with (nMOS B || nMOS C) -->
+            <line x1="255" y1="180" x2="255" y2="198" stroke="#0f172a" stroke-width="2"/>
+            <!-- nMOS A -->
+            <line x1="255" y1="198" x2="241" y2="198" stroke="#0f172a" stroke-width="2"/>
+            <line x1="241" y1="195" x2="241" y2="225" stroke="#1d4ed8" stroke-width="2.5"/>
+            <line x1="241" y1="222" x2="255" y2="222" stroke="#0f172a" stroke-width="2"/>
+            <line x1="233" y1="197" x2="233" y2="223" stroke="#0f172a" stroke-width="2"/>
+            <line x1="217" y1="210" x2="233" y2="210" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="212" y="214" text-anchor="end" font-size="11.5" font-weight="800" fill="#1e3a8a">A</text>
+            <line x1="255" y1="222" x2="255" y2="236" stroke="#0f172a" stroke-width="2"/>
+            <!-- Split to B and C -->
+            <line x1="224" y1="236" x2="306" y2="236" stroke="#0f172a" stroke-width="2"/>
+            <!-- nMOS B -->
+            <line x1="224" y1="236" x2="224" y2="248" stroke="#0f172a" stroke-width="2"/>
+            <line x1="224" y1="248" x2="210" y2="248" stroke="#0f172a" stroke-width="2"/>
+            <line x1="210" y1="245" x2="210" y2="275" stroke="#1d4ed8" stroke-width="2.5"/>
+            <line x1="210" y1="272" x2="224" y2="272" stroke="#0f172a" stroke-width="2"/>
+            <line x1="202" y1="247" x2="202" y2="273" stroke="#0f172a" stroke-width="2"/>
+            <line x1="186" y1="260" x2="202" y2="260" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="181" y="264" text-anchor="end" font-size="11.5" font-weight="800" fill="#1e3a8a">B</text>
+            <line x1="224" y1="272" x2="224" y2="296" stroke="#0f172a" stroke-width="2"/>
+            <!-- nMOS C -->
+            <line x1="306" y1="236" x2="306" y2="248" stroke="#0f172a" stroke-width="2"/>
+            <line x1="306" y1="248" x2="292" y2="248" stroke="#0f172a" stroke-width="2"/>
+            <line x1="292" y1="245" x2="292" y2="275" stroke="#1d4ed8" stroke-width="2.5"/>
+            <line x1="292" y1="272" x2="306" y2="272" stroke="#0f172a" stroke-width="2"/>
+            <line x1="284" y1="247" x2="284" y2="273" stroke="#0f172a" stroke-width="2"/>
+            <line x1="268" y1="260" x2="284" y2="260" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="263" y="264" text-anchor="end" font-size="11.5" font-weight="800" fill="#1e3a8a">C</text>
+            <line x1="306" y1="272" x2="306" y2="296" stroke="#0f172a" stroke-width="2"/>
+
+            <!-- Common GND -->
+            <line x1="154" y1="296" x2="306" y2="296" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="230" y1="296" x2="230" y2="304" stroke="#0f172a" stroke-width="2"/>
+            <line x1="216" y1="304" x2="244" y2="304" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="221" y1="309" x2="239" y2="309" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="226" y1="314" x2="234" y2="314" stroke="#0f172a" stroke-width="1.5"/>
+
+            <!-- Right: De Morgan Conversion (§7.2) -->
+            <rect x="444" y="8" width="328" height="314" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+            <text x="608" y="30" text-anchor="middle" font-size="13.8" font-weight="800" fill="#14532d">② 德摩根转化法（§7.2 省反相器！）</text>
+            <text x="608" y="50" text-anchor="middle" font-size="12" fill="#334155">例：要实现无横杠的 <tspan font-weight="800">F = A·B</tspan></text>
+
+            <!-- Top comparison note -->
+            <rect x="462" y="60" width="292" height="44" rx="8" fill="#fff" stroke="#fde68a"/>
+            <text x="608" y="78" text-anchor="middle" font-size="11.2" font-weight="700" fill="#92400e">若用直译法：先做 NAND2 再补反相器（6 管 · 2 级延时）</text>
+            <text x="608" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">德摩根转化：F = A·B = <tspan text-decoration="overline">Ā + B̄</tspan>（仅 4 管 · 直接出 F！）</text>
+
+            <!-- De Morgan circuit: 2 series pMOS (A_bar, B_bar) + 2 parallel nMOS (A_bar, B_bar) -->
+            <line x1="590" y1="122" x2="622" y2="122" stroke="#0f172a" stroke-width="2.4"/>
+            <text x="606" y="117" text-anchor="middle" font-size="10.5" font-weight="700">V<tspan dy="2" font-size="8">DD</tspan></text>
+            <!-- pMOS A_bar -->
+            <line x1="606" y1="122" x2="606" y2="134" stroke="#0f172a" stroke-width="2"/>
+            <line x1="606" y1="134" x2="592" y2="134" stroke="#0f172a" stroke-width="2"/>
+            <line x1="592" y1="131" x2="592" y2="161" stroke="#5b21b6" stroke-width="2.5"/>
+            <line x1="592" y1="158" x2="606" y2="158" stroke="#0f172a" stroke-width="2"/>
+            <line x1="584" y1="133" x2="584" y2="159" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="579.5" cy="146" r="3.2" fill="#fff" stroke="#5b21b6" stroke-width="1.8"/>
+            <line x1="560" y1="146" x2="576.3" y2="146" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="554" y="150" text-anchor="end" font-size="12" font-weight="800" fill="#14532d" text-decoration="overline">A</text>
+            <!-- pMOS B_bar -->
+            <line x1="606" y1="158" x2="606" y2="170" stroke="#0f172a" stroke-width="2"/>
+            <line x1="606" y1="170" x2="592" y2="170" stroke="#0f172a" stroke-width="2"/>
+            <line x1="592" y1="167" x2="592" y2="197" stroke="#5b21b6" stroke-width="2.5"/>
+            <line x1="592" y1="194" x2="606" y2="194" stroke="#0f172a" stroke-width="2"/>
+            <line x1="584" y1="169" x2="584" y2="195" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="579.5" cy="182" r="3.2" fill="#fff" stroke="#5b21b6" stroke-width="1.8"/>
+            <line x1="560" y1="182" x2="576.3" y2="182" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="554" y="186" text-anchor="end" font-size="12" font-weight="800" fill="#14532d" text-decoration="overline">B</text>
+
+            <!-- Output F -->
+            <line x1="606" y1="194" x2="606" y2="212" stroke="#0f172a" stroke-width="2"/>
+            <line x1="564" y1="212" x2="700" y2="212" stroke="#15803d" stroke-width="2.2"/>
+            <circle cx="606" cy="212" r="3.5" fill="#15803d"/>
+            <text x="708" y="216" font-size="13" font-weight="900" fill="#14532d">F = AB</text>
+
+            <!-- Parallel nMOS A_bar & B_bar -->
+            <line x1="564" y1="212" x2="564" y2="230" stroke="#0f172a" stroke-width="2"/>
+            <line x1="564" y1="230" x2="550" y2="230" stroke="#0f172a" stroke-width="2"/>
+            <line x1="550" y1="227" x2="550" y2="257" stroke="#1d4ed8" stroke-width="2.5"/>
+            <line x1="550" y1="254" x2="564" y2="254" stroke="#0f172a" stroke-width="2"/>
+            <line x1="542" y1="229" x2="542" y2="255" stroke="#0f172a" stroke-width="2"/>
+            <line x1="524" y1="242" x2="542" y2="242" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="519" y="246" text-anchor="end" font-size="12" font-weight="800" fill="#1e3a8a" text-decoration="overline">A</text>
+            <line x1="564" y1="254" x2="564" y2="274" stroke="#0f172a" stroke-width="2"/>
+
+            <line x1="650" y1="212" x2="650" y2="230" stroke="#0f172a" stroke-width="2"/>
+            <line x1="650" y1="230" x2="636" y2="230" stroke="#0f172a" stroke-width="2"/>
+            <line x1="636" y1="227" x2="636" y2="257" stroke="#1d4ed8" stroke-width="2.5"/>
+            <line x1="636" y1="254" x2="650" y2="254" stroke="#0f172a" stroke-width="2"/>
+            <line x1="628" y1="229" x2="628" y2="255" stroke="#0f172a" stroke-width="2"/>
+            <line x1="610" y1="242" x2="628" y2="242" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="605" y="246" text-anchor="end" font-size="12" font-weight="800" fill="#1e3a8a" text-decoration="overline">B</text>
+            <line x1="650" y1="254" x2="650" y2="274" stroke="#0f172a" stroke-width="2"/>
+
+            <!-- GND -->
+            <line x1="564" y1="274" x2="650" y2="274" stroke="#0f172a" stroke-width="2"/>
+            <line x1="607" y1="274" x2="607" y2="282" stroke="#0f172a" stroke-width="2"/>
+            <line x1="595" y1="282" x2="619" y2="282" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="599" y1="287" x2="615" y2="287" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="603" y1="292" x2="611" y2="292" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="608" y="311" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">输入提前取反 → 省掉末端反相器！</text>
+          </svg>
+          <div class="fig-cap"><b>图 7-1：</b>互补静态 CMOS 的两种经典画法。左图严格还原 Slide 164；右图严格还原教材 §7.2（p.118）德摩根转化法。</div>
+        </div>
+
+        <h3>动态 CMOS 为什么会出错？多米诺逻辑（Domino）怎么一招救活它？</h3>
+
+        <div class="why-box">
+          <span class="blk-lbl">知其所以然：从基础动态 CMOS 升级到多米诺逻辑</span><br>
+          静态 CMOS 的缺点是上面的 pMOS 上拉网又大又慢。<b>基础动态 CMOS</b> 把整套 pMOS 上拉网全砍掉，只留 1 只时钟控制的<b>预充电 pMOS</b> 和底部 1 只<b>求值 nMOS</b>：CLK=0 时先把动态节点 <i>X</i> 预充到 1；CLK=1 时看中间的 nMOS 逻辑块通不通，通就把 <i>X</i> 放成 0，不通就靠电容勉强维持 1。<br>
+          <b>但它有两个致命 bug：</b><br>
+          ① <b>电荷共享：</b>求值时如果逻辑块里上面几只管子导通但没接地，节点 <i>X</i> 的电荷会分给内部寄生电容，导致高电平掉电压（弱 1 失真）！<br>
+          ② <b>不能直接级联：</b>如果第 1 级输出 <i>X</i><sub>1</sub> 直接连到第 2 级输入，预充时 <i>X</i><sub>1</sub>=1，进入求值瞬间在 <i>X</i><sub>1</sub> 还没来得及降到 0 之前，第 2 级就已经被 <i>X</i><sub>1</sub>=1 误触发把电放光了（放完电回不去！）！<br>
+          <b>多米诺逻辑（Slide 171 · 100% 必考）的绝妙两招修复：</b><br>
+          1. <b>在动态节点后加一只反相器：</b>预充时动态节点 = 1 ⇒ 外部输出 <b>out = 0</b>；求值时外部输出只可能保持 0 或发生单调 <b>0 → 1</b> 翻转，像推倒多米诺骨牌一样依次传递，彻底解决级联误放电！同时把“弱 1”反相成“强 0”！<br>
+          2. <b>在预充管旁边并联一只“弱反馈（锁存）pMOS”：</b>源极接 <i>V</i><sub>DD</sub>、漏极接内部节点 <span class="bar">out</span>、<b>栅极接反相器外输出 out</b>！只要 out 保持 0，这只弱 pMOS 就一直微弱导通，源源不断给内部节点补电，彻底防悬空与电荷共享！
+        </div>
+
+        <!-- SVG 9: 基础动态 CMOS vs 多米诺逻辑（严格还原 Slide 171） -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 302" aria-label="基础动态CMOS与多米诺逻辑标准电路图对比">
+            <!-- Left: Basic Dynamic CMOS -->
+            <rect x="8" y="8" width="346" height="286" rx="12" fill="#fafaff" stroke="#cbd5e1"/>
+            <text x="181" y="30" text-anchor="middle" font-size="13.8" font-weight="800" fill="#0f172a">③ 基础动态 CMOS（输出 = 反函数 Y）</text>
+
+            <!-- VDD -->
+            <line x1="146" y1="50" x2="178" y2="50" stroke="#0f172a" stroke-width="2.4"/>
+            <text x="162" y="45" text-anchor="middle" font-size="11" font-weight="800">V<tspan dy="2" font-size="8">DD</tspan></text>
+            <!-- Precharge pMOS -->
+            <line x1="162" y1="50" x2="162" y2="66" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="162" y1="66" x2="146" y2="66" stroke="#0f172a" stroke-width="2"/>
+            <line x1="146" y1="62" x2="146" y2="100" stroke="#1d4ed8" stroke-width="2.6"/>
+            <line x1="146" y1="96" x2="162" y2="96" stroke="#0f172a" stroke-width="2"/>
+            <line x1="138" y1="65" x2="138" y2="97" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="133" cy="81" r="3.6" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="174" y="85" font-size="11.5" font-weight="700" fill="#1e3a8a">预充电 pMOS</text>
+
+            <!-- Dynamic Node X + C_L -->
+            <line x1="162" y1="96" x2="162" y2="128" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="162" cy="112" r="3.8" fill="#dc2626"/>
+            <line x1="162" y1="112" x2="294" y2="112" stroke="#dc2626" stroke-width="2"/>
+            <text x="300" y="116" font-size="12.5" font-weight="800" fill="#b91c1c">out</text>
+            <!-- C_L to GND -->
+            <circle cx="256" cy="112" r="3" fill="#0f172a"/>
+            <line x1="256" y1="112" x2="256" y2="142" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="244" y1="142" x2="268" y2="142" stroke="#0f172a" stroke-width="2.4"/>
+            <line x1="244" y1="150" x2="268" y2="150" stroke="#0f172a" stroke-width="2.4"/>
+            <line x1="256" y1="150" x2="256" y2="168" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="246" y1="168" x2="266" y2="168" stroke="#0f172a" stroke-width="2"/>
+            <line x1="250" y1="173" x2="262" y2="173" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="275" y="150" font-size="11.5" font-weight="700" fill="#475569">C<tspan dy="2" font-size="8.5">L</tspan></text>
+
+            <!-- nMOS logic block -->
+            <rect x="118" y="128" width="88" height="48" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+            <text x="162" y="150" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4c1d95">nMOS 逻辑块</text>
+            <text x="162" y="166" text-anchor="middle" font-size="10" fill="#5b21b6">(同静态 PDN)</text>
+            <line x1="76" y1="144" x2="118" y2="144" stroke="#0f172a" stroke-width="1.6"/>
+            <line x1="76" y1="160" x2="118" y2="160" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="70" y="156" text-anchor="end" font-size="11" font-weight="700" fill="#334155">输入</text>
+
+            <!-- Evaluation nMOS -->
+            <line x1="162" y1="176" x2="162" y2="196" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="162" y1="196" x2="146" y2="196" stroke="#0f172a" stroke-width="2"/>
+            <line x1="146" y1="192" x2="146" y2="230" stroke="#d97706" stroke-width="2.6"/>
+            <line x1="146" y1="226" x2="162" y2="226" stroke="#0f172a" stroke-width="2"/>
+            <line x1="138" y1="195" x2="138" y2="227" stroke="#0f172a" stroke-width="2.2"/>
+            <text x="174" y="215" font-size="11.5" font-weight="700" fill="#92400e">求值 nMOS</text>
+
+            <!-- Shared CLK bus -->
+            <line x1="56" y1="81" x2="129.4" y2="81" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="94" y1="81" x2="94" y2="211" stroke="#0f172a" stroke-width="1.8"/>
+            <circle cx="94" cy="81" r="3" fill="#0f172a"/>
+            <line x1="94" y1="211" x2="138" y2="211" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="50" y="85" text-anchor="end" font-size="11.5" font-weight="800" fill="#0f172a">CLK</text>
+
+            <!-- GND -->
+            <line x1="162" y1="226" x2="162" y2="246" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="148" y1="246" x2="176" y2="246" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="153" y1="251" x2="171" y2="251" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="158" y1="256" x2="166" y2="256" stroke="#0f172a" stroke-width="1.5"/>
+
+            <text x="181" y="279" text-anchor="middle" font-size="11.2" font-weight="700" fill="#b91c1c">缺陷：电荷共享失真 + 不能直接级联</text>
+
+            <!-- Right: Domino CMOS (Exact Slide 171) -->
+            <rect x="366" y="8" width="406" height="286" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>
+            <text x="569" y="30" text-anchor="middle" font-size="13.8" font-weight="800" fill="#14532d">④ 多米诺逻辑（Domino · 100% 必考！）</text>
+
+            <!-- Shared VDD rail feeding BOTH Precharge pMOS and Weak Keeper pMOS -->
+            <line x1="468" y1="50" x2="594" y2="50" stroke="#0f172a" stroke-width="2.4"/>
+            <text x="531" y="45" text-anchor="middle" font-size="11" font-weight="800">V<tspan dy="2" font-size="8">DD</tspan></text>
+
+            <!-- Left: Precharge pMOS -->
+            <line x1="490" y1="50" x2="490" y2="66" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="490" y1="66" x2="474" y2="66" stroke="#0f172a" stroke-width="2"/>
+            <line x1="474" y1="62" x2="474" y2="100" stroke="#1d4ed8" stroke-width="2.6"/>
+            <line x1="474" y1="96" x2="490" y2="96" stroke="#0f172a" stroke-width="2"/>
+            <line x1="466" y1="65" x2="466" y2="97" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="461" cy="81" r="3.6" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+
+            <!-- Right: Weak Feedback Keeper pMOS (Source to VDD, Drain to node X, Gate to out!) -->
+            <line x1="572" y1="50" x2="572" y2="66" stroke="#b45309" stroke-width="2.2"/>
+            <line x1="572" y1="66" x2="588" y2="66" stroke="#b45309" stroke-width="2"/>
+            <line x1="588" y1="62" x2="588" y2="100" stroke="#b45309" stroke-width="2.6"/>
+            <line x1="588" y1="96" x2="572" y2="96" stroke="#b45309" stroke-width="2"/>
+            <line x1="596" y1="65" x2="596" y2="97" stroke="#b45309" stroke-width="2.2"/>
+            <circle cx="601" cy="81" r="3.6" fill="#fff" stroke="#b45309" stroke-width="2"/>
+            <line x1="572" y1="96" x2="572" y2="112" stroke="#b45309" stroke-width="2.2"/>
+            <text x="664" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">弱反馈(锁存) pMOS</text>
+
+            <!-- Dynamic Node out_bar -> Inverter -> out -->
+            <line x1="490" y1="96" x2="490" y2="128" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="490" cy="112" r="3.5" fill="#15803d"/>
+            <circle cx="572" cy="112" r="3.5" fill="#b45309"/>
+            <line x1="490" y1="112" x2="626" y2="112" stroke="#15803d" stroke-width="2.2"/>
+            <text x="531" y="106" text-anchor="middle" font-size="10.8" font-weight="800" fill="#14532d" text-decoration="overline">out</text>
+
+            <!-- Inverter -->
+            <polygon points="626,95 662,112 626,129" fill="#fff" stroke="#15803d" stroke-width="2.2"/>
+            <circle cx="667" cy="112" r="4.2" fill="#fff" stroke="#15803d" stroke-width="2.2"/>
+            <line x1="671.2" y1="112" x2="722" y2="112" stroke="#15803d" stroke-width="2.2"/>
+            <text x="727" y="116" font-size="12.5" font-weight="900" fill="#14532d">out</text>
+            <text x="720" y="135" text-anchor="middle" font-size="10.2" font-weight="700" fill="#15803d">原函数!</text>
+            <text x="720" y="149" text-anchor="middle" font-size="9.8" fill="#166534">D+A(B+C)</text>
+
+            <!-- Feedback wire from out to Keeper gate -->
+            <circle cx="696" cy="112" r="3.2" fill="#b45309"/>
+            <path d="M696 112 L696 81 L604.6 81" fill="none" stroke="#b45309" stroke-width="2"/>
+
+            <!-- nMOS logic block -->
+            <rect x="446" y="128" width="88" height="48" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+            <text x="490" y="150" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4c1d95">nMOS 逻辑块</text>
+            <text x="490" y="166" text-anchor="middle" font-size="10" fill="#5b21b6">D 并 [A串(B并C)]</text>
+            <line x1="406" y1="144" x2="446" y2="144" stroke="#0f172a" stroke-width="1.6"/>
+            <line x1="406" y1="160" x2="446" y2="160" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="401" y="156" text-anchor="end" font-size="11" font-weight="700" fill="#334155">输入</text>
+
+            <!-- Evaluation nMOS -->
+            <line x1="490" y1="176" x2="490" y2="196" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="490" y1="196" x2="474" y2="196" stroke="#0f172a" stroke-width="2"/>
+            <line x1="474" y1="192" x2="474" y2="230" stroke="#d97706" stroke-width="2.6"/>
+            <line x1="474" y1="226" x2="490" y2="226" stroke="#0f172a" stroke-width="2"/>
+            <line x1="466" y1="195" x2="466" y2="227" stroke="#0f172a" stroke-width="2.2"/>
+            <text x="502" y="215" font-size="11.5" font-weight="700" fill="#92400e">求值 nMOS</text>
+
+            <!-- CLK bus -->
+            <line x1="400" y1="81" x2="457.4" y2="81" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="424" y1="81" x2="424" y2="211" stroke="#0f172a" stroke-width="1.8"/>
+            <circle cx="424" cy="81" r="3" fill="#0f172a"/>
+            <line x1="424" y1="211" x2="466" y2="211" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="395" y="85" text-anchor="end" font-size="11.5" font-weight="800">CLK</text>
+
+            <!-- GND -->
+            <line x1="490" y1="226" x2="490" y2="246" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="476" y1="246" x2="504" y2="246" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="481" y1="251" x2="499" y2="251" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="486" y1="256" x2="494" y2="256" stroke="#0f172a" stroke-width="1.5"/>
+
+            <text x="569" y="279" text-anchor="middle" font-size="11.2" font-weight="800" fill="#14532d">记住：弱反馈 pMOS 源接 V<tspan dy="2" font-size="8">DD</tspan><tspan dy="-2">、漏接内部节点、栅接外输出！</tspan></text>
+          </svg>
+          <div class="fig-cap"><b>图 7-2：</b>严格按 Slide 171 重绘的动态与多米诺逻辑标准电路。考场画多米诺别漏：① 底部求值 nMOS + 地；② 末端反相器；③ 弱反馈 pMOS 与极性检查（多米诺天然只能实现<b>不带整体反号</b>的同相函数，如 <i>D</i>+<i>A</i>(<i>B</i>+<i>C</i>)！）。</div>
+        </div>
+
+        <div class="slide-strip">
+          <button type="button" class="slide-thumb" data-img="assets/slides/cmos_slide_164.jpg" data-cap="数电 Slide 164：互补静态 CMOS 构建步骤原图">
+            <img src="assets/slides/cmos_slide_164.jpg" alt="Slide 164" loading="lazy"/>
+            <div class="st-cap">Slide 164 · 静态 CMOS<span>点击放大</span></div>
+          </button>
+          <button type="button" class="slide-thumb" data-img="assets/slides/cmos_slide_169.jpg" data-cap="数电 Slide 169：基础动态 CMOS 原图">
+            <img src="assets/slides/cmos_slide_169.jpg" alt="Slide 169" loading="lazy"/>
+            <div class="st-cap">Slide 169 · 动态 CMOS<span>点击放大</span></div>
+          </button>
+          <button type="button" class="slide-thumb" data-img="assets/slides/cmos_slide_171.jpg" data-cap="数电 Slide 171：多米诺逻辑（Domino CMOS）原图">
+            <img src="assets/slides/cmos_slide_171.jpg" alt="Slide 171" loading="lazy"/>
+            <div class="st-cap">Slide 171 · 多米诺逻辑<span>点击放大</span></div>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 8：传输门异或门 ==================== -->
+      <section class="card" id="cmos-tg">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-warn">高频设计题 ④</span><span class="badge b-cmos">第 7 章 · Slide 180–183</span></div>
+            <h2>传输门（TG）为什么双管并联？怎么 10 秒画出异或门？</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="cmos-tg">标记已掌握 ✓</button>
+        </div>
+
+        <div class="intuition">
+          <span class="blk-lbl">强强联手做“完美电控开关”</span><br>
+          第 0 模块学过：单只 nMOS 传 0 完美、传 1 掉电压（阈值损失）；单只 pMOS 传 1 完美、传 0 掉电压。把<b>一只 nMOS 和一只 pMOS 并联</b>，并用<b>互补信号</b>（<i>C</i> 接 nMOS 栅，<span class="bar"><i>C</i></span> 接 pMOS 栅）同时控制开关，就构成了 <b>CMOS 传输门（TG）</b>——不管传 0 还是传 1 都实现满摆幅无损传输！
+        </div>
+
+        <!-- SVG 10: 传输门结构 + 2:1 MUX 变身 异或门（还原 Slide 183） -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 248" aria-label="CMOS传输门结构与二选一多路器演化异或门标准电路图">
+            <defs>
+              <marker id="arr-big" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#5b21b6"/>
+              </marker>
+            </defs>
+
+            <!-- Left: TG Symbol explanation -->
+            <rect x="8" y="8" width="218" height="232" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="117" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">传输门标准符号</text>
+            <!-- Bowtie symbol -->
+            <line x1="36" y1="112" x2="88" y2="112" stroke="#0f172a" stroke-width="2.2"/>
+            <polygon points="88,92 117,112 88,132" fill="#ede9fe" stroke="#5b21b6" stroke-width="2"/>
+            <polygon points="146,92 117,112 146,132" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="146" y1="112" x2="196" y2="112" stroke="#0f172a" stroke-width="2.2"/>
+            <!-- Top control: pMOS bubble -->
+            <circle cx="117" cy="96" r="4.5" fill="#fff" stroke="#5b21b6" stroke-width="2"/>
+            <line x1="117" y1="62" x2="117" y2="91.5" stroke="#5b21b6" stroke-width="2"/>
+            <text x="117" y="55" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6" text-decoration="overline">C</text>
+            <!-- Bottom control: nMOS -->
+            <line x1="117" y1="122" x2="117" y2="156" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="117" y="172" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">C</text>
+            <text x="32" y="106" font-size="11.5" font-weight="700">In</text>
+            <text x="198" y="106" text-anchor="end" font-size="11.5" font-weight="700">Out</text>
+            <text x="117" y="204" text-anchor="middle" font-size="11.2" font-weight="700" fill="#15803d">C = 1 (C̄=0) ⇒ 双管全开</text>
+            <text x="117" y="222" text-anchor="middle" font-size="11.2" fill="#64748b">C = 0 (C̄=1) ⇒ 双管全关</text>
+
+            <!-- Right: Exact Slide 183 XOR Gate -->
+            <rect x="240" y="8" width="532" height="232" rx="12" fill="#fafaff" stroke="#c4b5fd" stroke-width="1.5"/>
+            <text x="506" y="30" text-anchor="middle" font-size="13.8" font-weight="800" fill="#4c1d95">传输门异或门（Slide 183 原图）：F = A ⊕ B = ĀB + AB̄</text>
+
+            <!-- Formula trick banner -->
+            <rect x="260" y="40" width="492" height="28" rx="7" fill="#fff" stroke="#ddd6fe"/>
+            <text x="506" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">口诀：从 2 选 1 多路器 F = A·S̄ + B·S 替换（S ↦ A，上路传 B，下路传 B̄）！</text>
+
+            <!-- Input A rail (top) -->
+            <text x="264" y="92" font-size="13" font-weight="900" fill="#0f172a">A</text>
+            <line x1="280" y1="88" x2="626" y2="88" stroke="#1d4ed8" stroke-width="2"/>
+            <!-- A branches to Inverter producing A_bar -->
+            <circle cx="310" cy="88" r="3.2" fill="#1d4ed8"/>
+            <line x1="310" y1="88" x2="310" y2="146" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="310" y1="146" x2="334" y2="146" stroke="#1d4ed8" stroke-width="2"/>
+            <!-- Inverter A -> A_bar -->
+            <polygon points="334,134 362,146 334,158" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+            <circle cx="366" cy="146" r="3.5" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="369.5" y1="146" x2="554" y2="146" stroke="#5b21b6" stroke-width="2"/>
+            <text x="385" y="139" font-size="11.5" font-weight="800" fill="#5b21b6" text-decoration="overline">A</text>
+
+            <!-- Input B rail (bottom) -->
+            <text x="264" y="198" font-size="13" font-weight="900" fill="#0f172a">B</text>
+            <line x1="280" y1="194" x2="438" y2="194" stroke="#0f172a" stroke-width="2"/>
+            <!-- B goes up to TG1 input -->
+            <circle cx="404" cy="194" r="3.2" fill="#0f172a"/>
+            <line x1="404" y1="194" x2="404" y2="116" stroke="#0f172a" stroke-width="2"/>
+            <line x1="404" y1="116" x2="530" y2="116" stroke="#0f172a" stroke-width="2"/>
+            <text x="412" y="110" font-size="11" font-weight="700" fill="#0f172a">B (当 A=0 时导通)</text>
+            <!-- Inverter B -> B_bar -->
+            <polygon points="438,182 466,194 438,206" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="470" cy="194" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <line x1="473.5" y1="194" x2="530" y2="194" stroke="#0f172a" stroke-width="2"/>
+            <text x="500" y="187" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" text-decoration="overline">B</text>
+
+            <!-- TG1 (Top: passes B when A=0, i.e., pMOS gate = A, nMOS gate = A_bar) -->
+            <polygon points="530,102 554,116 530,130" fill="#ede9fe" stroke="#5b21b6" stroke-width="2"/>
+            <polygon points="578,102 554,116 578,130" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <!-- TG1 top bubble connected to A -->
+            <circle cx="554" cy="105" r="3.8" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+            <circle cx="554" cy="88" r="3.2" fill="#1d4ed8"/>
+            <line x1="554" y1="88" x2="554" y2="101.2" stroke="#1d4ed8" stroke-width="1.8"/>
+            <!-- TG1 bottom connected to A_bar -->
+            <line x1="554" y1="125" x2="554" y2="146" stroke="#5b21b6" stroke-width="1.8"/>
+            <circle cx="554" cy="146" r="3.2" fill="#5b21b6"/>
+
+            <!-- TG2 (Bottom: passes B_bar when A=1, i.e., pMOS gate = A_bar, nMOS gate = A) -->
+            <polygon points="530,180 554,194 530,208" fill="#ede9fe" stroke="#5b21b6" stroke-width="2"/>
+            <polygon points="578,180 554,194 578,208" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <!-- TG2 top bubble connected to A_bar -->
+            <circle cx="554" cy="183" r="3.8" fill="#fff" stroke="#5b21b6" stroke-width="1.9"/>
+            <line x1="554" y1="146" x2="554" y2="179.2" stroke="#5b21b6" stroke-width="1.8"/>
+            <!-- TG2 bottom connected to A (wrapped right around!) -->
+            <line x1="626" y1="88" x2="626" y2="220" stroke="#1d4ed8" stroke-width="1.8"/>
+            <line x1="554" y1="220" x2="626" y2="220" stroke="#1d4ed8" stroke-width="1.8"/>
+            <line x1="554" y1="203" x2="554" y2="220" stroke="#1d4ed8" stroke-width="1.8"/>
+
+            <!-- Outputs joined -->
+            <line x1="578" y1="116" x2="656" y2="116" stroke="#15803d" stroke-width="2.2"/>
+            <line x1="578" y1="194" x2="656" y2="194" stroke="#15803d" stroke-width="2.2"/>
+            <line x1="656" y1="116" x2="656" y2="194" stroke="#15803d" stroke-width="2.2"/>
+            <circle cx="656" cy="155" r="3.5" fill="#15803d"/>
+            <line x1="656" y1="155" x2="690" y2="155" stroke="#15803d" stroke-width="2.4"/>
+            <text x="696" y="159" font-size="13.5" font-weight="900" fill="#14532d">F = A⊕B</text>
+            <text x="724" y="182" text-anchor="middle" font-size="10.2" fill="#475569">验真值表：</text>
+            <text x="724" y="198" text-anchor="middle" font-size="10.2" font-weight="700" fill="#15803d">00→0  01→1</text>
+            <text x="724" y="213" text-anchor="middle" font-size="10.2" font-weight="700" fill="#15803d">10→1  11→0</text>
+          </svg>
+          <div class="fig-cap"><b>图 8-1：</b>传输门异或门（严格对照 Slide 183）。考场画完一定要把 <code>00, 01, 10, 11</code> 代入验证两只传输门永远只开 1 只（绝不同时导通短路，也绝不同时关断悬空！）。</div>
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_180.jpg" data-cap="数电 Slide 180：CMOS 传输门工作原理">看 Slide 180</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_182.jpg" data-cap="数电 Slide 182：传输门二选一多路器">看 Slide 182</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_183.jpg" data-cap="数电 Slide 183：传输门异或门原图">看 Slide 183 原图</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 9：第 1/4/8-10 章小题 ==================== -->
+      <section class="card" id="cmos-small">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-blue">小题高分必抓</span><span class="badge b-ok">明确减负清单</span><span class="badge b-cmos">第 1 / 4 / 8–10 章</span></div>
+            <h2>D 触发器时序波形、两条系统约束、6T SRAM 与可编程器件</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="cmos-small">标记已掌握 ✓</button>
+        </div>
+
+        <h3>① 第 8 章：主从 D 触发器、加延迟方向与两级寄存器时序约束</h3>
+        <div class="intuition">
+          <span class="blk-lbl">拍照防手抖类比（秒懂 t<sub>su</sub> 与 t<sub>hold</sub>）</span><br>
+          把时钟上升沿想象成<b>“按快门的一瞬间”</b>，数据 <i>D</i> 是被拍的人：<br>
+          • <b>建立时间 <i>t</i><sub>su</sub>：</b>按快门<b>之前</b>，人必须提前站稳不动的时间；<br>
+          • <b>保持时间 <i>t</i><sub>hold</sub>：</b>按快门<b>之后</b>，人必须继续站稳不动的时间；<br>
+          • <b>时钟到输出延时 <i>t</i><sub>cq</sub>：</b>按下快门后，洗出照片输出到 <i>Q</i> 所需的时间。<br>
+          <b>加延迟口诀（Slide 208 &amp; 210）：</b><br>
+          • <b>在 <i>D</i> 线上加延迟 <i>d</i><sub>D</sub>：</b>数据跑得慢了，所以外部必须<b>更早出发（<i>t</i><sub>su</sub> ↑ 增加 <i>d</i><sub>D</sub>）</b>，但拍完后新数据也会晚到不容易冲撞（<b><i>t</i><sub>hold</sub> ↓ 减少 <i>d</i><sub>D</sub></b>）！<br>
+          • <b>在 CLK 线上加延迟 <i>d</i><sub>C</sub>：</b>快门按得晚了，所以数据不用那么早到（<b><i>t</i><sub>su</sub> ↓ 减少 <i>d</i><sub>C</sub></b>），但拍完后必须多站一会儿等晚到的快门（<b><i>t</i><sub>hold</sub> ↑ 增加 <i>d</i><sub>C</sub></b>）！
+        </div>
+
+        <!-- SVG 11: D 触发器真实波形 + 两级寄存器系统时序约束 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 246" aria-label="D触发器时序波形与两级寄存器系统时序约束图">
+            <defs>
+              <marker id="ax3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#1d4ed8"/>
+              </marker>
+              <marker id="ar-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#15803d"/>
+              </marker>
+              <marker id="ar-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#b45309"/>
+              </marker>
+            </defs>
+
+            <!-- Left: Real DFF Timing Waveform -->
+            <rect x="8" y="8" width="388" height="230" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="202" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">① D 触发器时序波形与参数定义</text>
+
+            <!-- CLK waveform with rising edge arrow -->
+            <text x="24" y="73" font-size="12" font-weight="800" fill="#1d4ed8">CLK</text>
+            <path d="M62 80 H178 V52 H302 V80 H376" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+            <polygon points="178,60 173,69 183,69" fill="#1d4ed8"/>
+            <!-- Sampling vertical line -->
+            <line x1="178" y1="45" x2="178" y2="212" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="184" y="47" text-anchor="start" font-size="9.5" font-weight="800" fill="#dc2626">采样沿</text>
+
+            <!-- D waveform (proper data eye!) -->
+            <text x="24" y="128" font-size="12" font-weight="800" fill="#0f172a">D</text>
+            <!-- Shaded unstable transitions left & right -->
+            <polygon points="62,110 112,110 124,136 62,136" fill="#e2e8f0" stroke="#94a3b8"/>
+            <polygon points="222,110 376,110 376,136 212,136" fill="#e2e8f0" stroke="#94a3b8"/>
+            <!-- Stable window -->
+            <polygon points="118,123 124,110 212,110 218,123 212,136 124,136" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="151" y="127" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">稳定</text>
+            <text x="197" y="127" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">稳定</text>
+            <!-- t_su & t_hold brackets -->
+            <line x1="124" y1="90" x2="124" y2="110" stroke="#b45309" stroke-width="1.2" stroke-dasharray="2 2"/>
+            <line x1="212" y1="90" x2="212" y2="110" stroke="#b45309" stroke-width="1.2" stroke-dasharray="2 2"/>
+            <line x1="128" y1="97" x2="174" y2="97" stroke="#b45309" stroke-width="1.6" marker-start="url(#ar-o)" marker-end="url(#ar-o)"/>
+            <text x="151" y="92" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">t<tspan dy="2" font-size="8.5">su</tspan></text>
+            <line x1="182" y1="97" x2="208" y2="97" stroke="#b45309" stroke-width="1.6" marker-start="url(#ar-o)" marker-end="url(#ar-o)"/>
+            <text x="197" y="92" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">t<tspan dy="2" font-size="8.5">hold</tspan></text>
+
+            <!-- Q waveform -->
+            <text x="24" y="182" font-size="12" font-weight="800" fill="#15803d">Q</text>
+            <path d="M62 188 H246 L258 164 H376" fill="none" stroke="#15803d" stroke-width="2.4"/>
+            <line x1="252" y1="158" x2="252" y2="205" stroke="#15803d" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <line x1="182" y1="199" x2="248" y2="199" stroke="#15803d" stroke-width="1.6" marker-start="url(#ar-g)" marker-end="url(#ar-g)"/>
+            <text x="215" y="194" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">t<tspan dy="2" font-size="8.5">cq</tspan></text>
+            <text x="202" y="227" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">D 线加 d<tspan dy="2" font-size="8">D</tspan><tspan dy="-2">：t</tspan><tspan dy="2" font-size="8">su</tspan><tspan dy="-2">↑ t</tspan><tspan dy="2" font-size="8">hold</tspan><tspan dy="-2">↓ ｜ CLK 线加 d</tspan><tspan dy="2" font-size="8">C</tspan><tspan dy="-2">：t</tspan><tspan dy="2" font-size="8">su</tspan><tspan dy="-2">↓ t</tspan><tspan dy="2" font-size="8">hold</tspan><tspan dy="-2">↑</tspan></text>
+
+            <!-- Right: Two-Register System Timing -->
+            <rect x="408" y="8" width="364" height="230" rx="12" fill="#fafaff" stroke="#ddd6fe"/>
+            <text x="590" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4c1d95">② 两级寄存器系统时序（Slide 223）</text>
+
+            <!-- Reg A -->
+            <rect x="428" y="58" width="66" height="72" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="461" y="86" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">寄存器 A</text>
+            <text x="461" y="104" text-anchor="middle" font-size="10" fill="#1d4ed8">(发射端)</text>
+            <polygon points="454,130 461,119 468,130" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>
+
+            <!-- Comb Logic -->
+            <line x1="494" y1="88" x2="532" y2="88" stroke="#0f172a" stroke-width="2" marker-end="url(#ax3)"/>
+            <rect x="536" y="64" width="104" height="52" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+            <text x="588" y="87" text-anchor="middle" font-size="12" font-weight="800" fill="#4c1d95">组合逻辑</text>
+            <text x="588" y="104" text-anchor="middle" font-size="10.5" fill="#5b21b6">延时 t<tspan dy="2" font-size="8">logic</tspan></text>
+            <line x1="640" y1="88" x2="678" y2="88" stroke="#0f172a" stroke-width="2" marker-end="url(#ax3)"/>
+
+            <!-- Reg B -->
+            <rect x="682" y="58" width="68" height="72" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+            <text x="716" y="86" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">寄存器 B</text>
+            <text x="716" y="104" text-anchor="middle" font-size="10" fill="#15803d">(接收端)</text>
+            <polygon points="709,130 716,119 723,130" fill="none" stroke="#15803d" stroke-width="1.6"/>
+
+            <!-- Clock line with skew delta on Reg B -->
+            <line x1="461" y1="130" x2="461" y2="160" stroke="#dc2626" stroke-width="2"/>
+            <line x1="461" y1="160" x2="562" y2="160" stroke="#dc2626" stroke-width="2"/>
+            <rect x="562" y="146" width="84" height="28" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="604" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">偏斜延时 δ</text>
+            <line x1="646" y1="160" x2="716" y2="160" stroke="#dc2626" stroke-width="2"/>
+            <line x1="716" y1="160" x2="716" y2="130" stroke="#dc2626" stroke-width="2"/>
+            <text x="454" y="177" font-size="10.5" font-weight="700" fill="#b91c1c">Clk-A</text>
+            <text x="716" y="177" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">Clk-B (晚 δ)</text>
+
+            <!-- Constraint box -->
+            <rect x="424" y="188" width="332" height="40" rx="8" fill="#fff" stroke="#cbd5e1"/>
+            <text x="590" y="204" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1e3a8a">周期(慢路径)：T &gt; t<tspan dy="2" font-size="8">cq</tspan><tspan dy="-2"> + t</tspan><tspan dy="2" font-size="8">logic</tspan><tspan dy="-2"> + t</tspan><tspan dy="2" font-size="8">su</tspan><tspan dy="-2"> − δ</tspan></text>
+            <text x="590" y="221" text-anchor="middle" font-size="11.2" font-weight="800" fill="#b91c1c">保持(快路径)：t<tspan dy="2" font-size="8">hold</tspan><tspan dy="-2"> &lt; t</tspan><tspan dy="2" font-size="8">cq,cd</tspan><tspan dy="-2"> + t</tspan><tspan dy="2" font-size="8">logic,cd</tspan><tspan dy="-2"> − δ（与 T 无关！）</tspan></text>
+          </svg>
+          <div class="fig-cap"><b>图 9-1：</b>第 8 章两张必考小题图。记住：① <b>δ = t<sub>clkB</sub> − t<sub>clkA</sub></b>，B 晚到则建立放宽、保持变紧；② <b>保持违例绝不能靠调大周期 T 修复！</b>③ 主从 D 触发器 CLK=0 时<b>主锁存器</b>写数据，T1 与 T2 绝不同时导通。</div>
+        </div>
+
+        <h3>② 第 9 章：6T SRAM 完整电路（读看 M1/M5，写看 M4/M6）</h3>
+
+        <!-- SVG 12: 完整 6T SRAM 存储单元电路图 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 232" aria-label="6T SRAM 存储单元完整电路与读写关键晶体管标注图">
+            <rect x="8" y="8" width="764" height="216" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="275" y="25" text-anchor="middle" font-size="13.2" font-weight="800" fill="#0f172a">6T SRAM 单元（严格对应 Slide 241 / 242 / 247）</text>
+
+            <!-- Highlight Ovals -->
+            <!-- Read highlight (M5 + M1) -->
+            <ellipse cx="174" cy="144" rx="74" ry="44" fill="#dbeafe" fill-opacity="0.45" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <!-- Write highlight (M4 + M6) -->
+            <ellipse cx="378" cy="108" rx="74" ry="46" fill="#fee2e2" fill-opacity="0.45" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3"/>
+
+            <!-- Bitlines BL and BL_bar -->
+            <line x1="68" y1="42" x2="68" y2="206" stroke="#0f172a" stroke-width="2.4"/>
+            <text x="68" y="37" text-anchor="middle" font-size="12" font-weight="900" fill="#1d4ed8">BL</text>
+            <line x1="482" y1="42" x2="482" y2="206" stroke="#0f172a" stroke-width="2.4"/>
+            <text x="482" y="37" text-anchor="middle" font-size="12" font-weight="900" fill="#dc2626" text-decoration="overline">BL</text>
+
+            <!-- VDD top rail -->
+            <line x1="184" y1="50" x2="366" y2="50" stroke="#0f172a" stroke-width="2.4"/>
+            <text x="275" y="45" text-anchor="middle" font-size="11" font-weight="800">V<tspan dy="2" font-size="8">DD</tspan></text>
+
+            <!-- Left inverter: M3 (pMOS) + M1 (nMOS) -->
+            <line x1="204" y1="48" x2="204" y2="62" stroke="#0f172a" stroke-width="2"/>
+            <rect x="190" y="62" width="28" height="34" rx="4" fill="#ede9fe" stroke="#5b21b6" stroke-width="1.8"/>
+            <text x="204" y="83" text-anchor="middle" font-size="11" font-weight="800" fill="#4c1d95">M<tspan dy="2" font-size="8">3</tspan></text>
+            <line x1="204" y1="96" x2="204" y2="140" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="204" cy="118" r="4" fill="#1d4ed8"/>
+            <text x="193" y="112" text-anchor="end" font-size="12" font-weight="900" fill="#1e3a8a">Q</text>
+
+            <rect x="190" y="140" width="28" height="34" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
+            <text x="204" y="161" text-anchor="middle" font-size="11" font-weight="900" fill="#1e3a8a">M<tspan dy="2" font-size="8">1</tspan></text>
+            <line x1="204" y1="174" x2="204" y2="190" stroke="#0f172a" stroke-width="2"/>
+
+            <!-- Right inverter: M4 (pMOS) + M2 (nMOS) -->
+            <line x1="346" y1="48" x2="346" y2="62" stroke="#0f172a" stroke-width="2"/>
+            <rect x="332" y="62" width="28" height="34" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>
+            <text x="346" y="83" text-anchor="middle" font-size="11" font-weight="900" fill="#991b1b">M<tspan dy="2" font-size="8">4</tspan></text>
+            <line x1="346" y1="96" x2="346" y2="140" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="346" cy="118" r="4" fill="#dc2626"/>
+            <text x="358" y="112" font-size="12" font-weight="900" fill="#991b1b" text-decoration="overline">Q</text>
+
+            <rect x="332" y="140" width="28" height="34" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+            <text x="346" y="161" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">M<tspan dy="2" font-size="8">2</tspan></text>
+            <line x1="346" y1="174" x2="346" y2="190" stroke="#0f172a" stroke-width="2"/>
+
+            <!-- Cross coupling lines -->
+            <path d="M204 118 H266 L292 79 H332" fill="none" stroke="#475569" stroke-width="1.6"/>
+            <path d="M292 79 V157 H332" fill="none" stroke="#475569" stroke-width="1.6"/>
+            <path d="M346 118 H284 L258 79 H218" fill="none" stroke="#475569" stroke-width="1.6"/>
+            <path d="M258 79 V157 H218" fill="none" stroke="#475569" stroke-width="1.6"/>
+
+            <!-- GND bottom rail -->
+            <line x1="184" y1="190" x2="366" y2="190" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="275" y1="190" x2="275" y2="198" stroke="#0f172a" stroke-width="2"/>
+            <line x1="263" y1="198" x2="287" y2="198" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="267" y1="203" x2="283" y2="203" stroke="#0f172a" stroke-width="1.8"/>
+
+            <!-- Access transistors M5 and M6 -->
+            <line x1="68" y1="118" x2="112" y2="118" stroke="#0f172a" stroke-width="2"/>
+            <rect x="112" y="106" width="42" height="24" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
+            <text x="133" y="122" text-anchor="middle" font-size="11" font-weight="900" fill="#1e3a8a">M<tspan dy="2" font-size="8">5</tspan></text>
+            <line x1="154" y1="118" x2="204" y2="118" stroke="#0f172a" stroke-width="2"/>
+
+            <line x1="346" y1="118" x2="396" y2="118" stroke="#0f172a" stroke-width="2"/>
+            <rect x="396" y="106" width="42" height="24" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>
+            <text x="417" y="122" text-anchor="middle" font-size="11" font-weight="900" fill="#991b1b">M<tspan dy="2" font-size="8">6</tspan></text>
+            <line x1="438" y1="118" x2="482" y2="118" stroke="#0f172a" stroke-width="2"/>
+
+            <!-- Wordline WL -->
+            <line x1="133" y1="130" x2="133" y2="210" stroke="#b45309" stroke-width="1.8"/>
+            <line x1="417" y1="130" x2="417" y2="210" stroke="#b45309" stroke-width="1.8"/>
+            <line x1="94" y1="210" x2="454" y2="210" stroke="#b45309" stroke-width="2"/>
+            <text x="86" y="214" text-anchor="end" font-size="11.5" font-weight="800" fill="#b45309">WL</text>
+
+            <!-- Explanation panel on Right -->
+            <rect x="506" y="22" width="252" height="188" rx="10" fill="#fff" stroke="#e2e8f0"/>
+            <text x="518" y="45" font-size="12.5" font-weight="900" fill="#1d4ed8">● 读操作：比 M<tspan dy="2" font-size="9">1</tspan><tspan dy="-2"> 与 M</tspan><tspan dy="2" font-size="9">5</tspan></text>
+            <text x="518" y="64" font-size="11.4" fill="#334155">预充 BL=V<tspan dy="2" font-size="8">DD</tspan><tspan dy="-2">，WL=1 时电荷涌入 Q(原=0)</tspan></text>
+            <text x="518" y="81" font-size="11.4" font-weight="700" fill="#1e3a8a">⇒ 下拉管 M<tspan dy="2" font-size="8">1</tspan><tspan dy="-2"> 必须比 M</tspan><tspan dy="2" font-size="8">5</tspan><tspan dy="-2"> 强，防止 Q 被</tspan></text>
+            <text x="518" y="97" font-size="11.4" font-weight="700" fill="#1e3a8a">抬高超过 V<tspan dy="2" font-size="8">M</tspan><tspan dy="-2"> 导致读破坏（误翻转）！</tspan></text>
+
+            <line x1="518" y1="112" x2="746" y2="112" stroke="#e2e8f0"/>
+
+            <text x="518" y="133" font-size="12.5" font-weight="900" fill="#dc2626">● 写操作：比 M<tspan dy="2" font-size="9">4</tspan><tspan dy="-2"> 与 M</tspan><tspan dy="2" font-size="9">6</tspan></text>
+            <text x="518" y="152" font-size="11.4" fill="#334155">拉低 BL̄=0，去拉低原存 1 的节点 Q̄</text>
+            <text x="518" y="169" font-size="11.4" font-weight="700" fill="#991b1b">⇒ 传输管 M<tspan dy="2" font-size="8">6</tspan><tspan dy="-2"> 必须比上拉管 M</tspan><tspan dy="2" font-size="8">4</tspan><tspan dy="-2"> 强，</tspan></text>
+            <text x="518" y="185" font-size="11.4" font-weight="700" fill="#991b1b">才能把 Q̄ 拉到 V<tspan dy="2" font-size="8">M</tspan><tspan dy="-2"> 以下完成改写！</tspan></text>
+            <text x="518" y="203" font-size="10.8" fill="#15803d" font-weight="700">★ 今年读写不出大题，只记宽长比小题！</text>
+          </svg>
+          <div class="fig-cap"><b>图 9-2：</b>6T SRAM 读写宽长比一目了然（对应 Slide 241–248）。</div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th style="width:130px;">章节</th><th>客观题 / 小题高频考点（含智慧树题库）</th><th style="width:155px;">考情减负提醒</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><b>第 1、4 章</b></td>
+                <td>德摩根定律、KCL/KVL；金属互连寄生电阻（引起 IR 压降与信号衰减）和寄生电容（引起延时与线间串扰）；短线用集总模型，长线用分布 RC 模型；三级 RC 链末端 Elmore 时间常数 = <i>R</i><sub>1</sub><i>C</i><sub>1</sub> + (<i>R</i><sub>1</sub>+<i>R</i><sub>2</sub>)<i>C</i><sub>2</sub> + (<i>R</i><sub>1</sub>+<i>R</i><sub>2</sub>+<i>R</i><sub>3</sub>)<i>C</i><sub>3</sub>。</td>
+                <td>Elmore 了解即可，不考复杂推导。</td>
+              </tr>
+              <tr>
+                <td><b>第 8 章</b></td>
+                <td>锁存器（电平敏感，有<b>透明性/竞争性</b>）vs 触发器（边沿触发，由主从两个锁存器级联构成）；<b>锁相环（PLL）</b>里鉴相器检测相位差，实现倍频与同步；时钟分布网络减小各处时钟偏斜（Skew）。</td>
+                <td>考小题：定义、波形、两条约束方向。</td>
+              </tr>
+              <tr>
+                <td><b>第 9 章</b></td>
+                <td><b>SRAM</b> 靠双稳态锁存器存数据，免刷新、快、6 管面积大；<b>DRAM</b>（1T 或 3T）靠电容存电荷，<b>都需要定期刷新</b>、密度高；<b>灵敏放大器</b>是差分放大器，实现更快读取、低噪声敏感度、省功耗；ROM 掉电不丢（EPROM 紫外线擦除，EEPROM/Flash 电擦除，SSD 用 Flash）。</td>
+                <td><span class="badge b-ok">SRAM 读写今年不出大题</span></td>
+              </tr>
+              <tr>
+                <td><b>第 10 章</b></td>
+                <td>可编程逻辑器件基本概念：<b>PLA</b>（与阵/或阵均可编程）、<b>CPLD</b>（基于乘积项/宏单元、非易失）、<b>FPGA</b>（基于查找表 LUT 与可编程互连、高密度灵活性强）。</td>
+                <td><span class="badge b-ok">明确不考具体电路</span><br><small style="color:#64748b;">11/12 章不考</small></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_208.jpg" data-cap="数电 Slide 208：D 线加延迟对 t_su / t_hold 影响">看 Slide 208</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_223.jpg" data-cap="数电 Slide 223：两级寄存器周期约束">看 Slide 223</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_254.jpg" data-cap="数电 Slide 254：SRAM vs DRAM 对比">看 Slide 254</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_255.jpg" data-cap="数电 Slide 255：3T DRAM 单元">看 Slide 255</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 10：15 题自测 ==================== -->
+      <section class="card" id="cmos-quiz">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-ok">融合课堂大题 + 智慧树高频真题</span></div>
+            <h2>15 题考前交互式自测（即时判分 + 深度解析）</h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="prog-pill" id="quizScore">得分 0 / 15</span>
+            <button type="button" class="btn btn-plain" id="quizReset">重做全部</button>
+          </div>
+        </div>
+        <div id="quizList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lb-inner">
+      <div class="lb-head">
+        <b id="lbCap">PPT 原图</b>
+        <div style="display:flex;gap:8px;">
+          <a id="lbOpen" class="btn btn-plain" target="_blank" rel="noopener" style="text-decoration:none;">新标签打开原图</a>
+          <button type="button" class="btn" id="lbClose">关闭 (ESC)</button>
+        </div>
+      </div>
+      <img id="lbImg" alt="PPT 原图预览" />
+    </div>
+  </div>
+
+  <!-- Audio Dock -->
+  <div class="audio-dock" id="audioDock">
+    <div class="dock-info" id="dockTitle">原声播放中</div>
+    <audio controls id="dockAudio"></audio>
+    <button type="button" id="dockClose">关闭</button>
+  </div>
+
+  <script>
+    // === 1. Cross-page progress ===
+    const STORE_KEY = 'ic_final_review_progress_v1';
+    const ALL_IDS = ['cmos-0','cmos-ch3','cmos-vtc','cmos-delay','cmos-buf','cmos-dynp','cmos-scp','cmos-style','cmos-tg','cmos-small'];
+    function loadP() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch { return {}; } }
+    function saveP(p) { localStorage.setItem(STORE_KEY, JSON.stringify(p)); }
+    function syncUI() {
+      const p = loadP(); let done = 0;
+      ALL_IDS.forEach(id => {
+        const ok = !!p[id]; if (ok) done++;
+        const btn = document.querySelector(`[data-done="${id}"]`);
+        if (btn) { btn.classList.toggle('checked', ok); btn.textContent = ok ? '已掌握 ✓' : '标记已掌握 ✓'; }
+        const toc = document.querySelector(`[data-toc="${id}"]`);
+        if (toc) toc.classList.toggle('done', ok);
+      });
+      document.getElementById('progPill').textContent = `已掌握 ${done} / ${ALL_IDS.length}`;
+    }
+    document.querySelectorAll('[data-done]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = loadP(); p[btn.dataset.done] = !p[btn.dataset.done]; saveP(p); syncUI();
+      });
+    });
+    syncUI();
+
+    // === 2. Reading mode ===
+    const modeBtn = document.getElementById('modeBtn');
+    modeBtn.addEventListener('click', () => {
+      const r = document.body.classList.toggle('recite');
+      modeBtn.classList.toggle('on', r);
+      modeBtn.textContent = r ? '切换到：零基础精讲模式' : '切换到：考前速背模式';
+    });
+
+    // === 3. Lightbox ===
+    const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), lbOpen = document.getElementById('lbOpen');
+    document.querySelectorAll('[data-img]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lbImg.src = btn.dataset.img; lbOpen.href = btn.dataset.img;
+        lbCap.textContent = btn.dataset.cap || 'PPT 原图';
+        lb.classList.add('open');
+      });
+    });
+    document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
+    lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+    // === 4. Audio dock ===
+    const dock = document.getElementById('audioDock'), dockAudio = document.getElementById('dockAudio'), dockTitle = document.getElementById('dockTitle');
+    document.querySelectorAll('[data-audio]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        dockTitle.textContent = btn.dataset.title || '课堂原声';
+        dockAudio.src = btn.dataset.audio;
+        dock.classList.add('show');
+        dockAudio.play().catch(() => {});
+      });
+    });
+    document.getElementById('dockClose').addEventListener('click', () => { dockAudio.pause(); dock.classList.remove('show'); });
+
+    // === 5. Interactive MOS Lab ===
+    function updateMos() {
+      const type = document.getElementById('mosType').value;
+      const vgs = +document.getElementById('mosVgs').value;
+      const vds = +document.getElementById('mosVds').value;
+      const vt = +document.getElementById('mosVt').value;
+      document.getElementById('mosVgsLbl').textContent = vgs.toFixed(2) + ' V';
+      document.getElementById('mosVdsLbl').textContent = vds.toFixed(2) + ' V';
+      document.getElementById('mosVtLbl').textContent = vt.toFixed(2) + ' V';
+      const u = vgs - vt;
+      const KWL = type === 'n' ? 300 : 120; // n: 100*3 (例3-2), p: 60*2 (例3-9)
+      let pill, eq, idVal, hint;
+      if (u <= 0) {
+        pill = '<span class="reg-pill reg-cut">截止区</span>';
+        eq = 'u ≤ 0，栅压未达阈值，无反型沟道';
+        idVal = 0;
+        hint = '提示：增大栅源压差超过阈值即可导通。';
+      } else if (vds < u) {
+        pill = '<span class="reg-pill reg-lin">非饱和 / 线性区</span>';
+        idVal = KWL * (2 * u * vds - vds * vds);
+        eq = `K(W/L)(2uv − v²) = ${KWL} × (2×${u.toFixed(2)}×${vds.toFixed(2)} − ${vds.toFixed(2)}²)`;
+        hint = '物理表现：此时 v < u，漏端未夹断，管子像一个受栅压控制的可变电阻。';
+      } else {
+        pill = '<span class="reg-pill reg-sat">饱和区</span>';
+        idVal = KWL * u * u;
+        eq = `K(W/L)u² = ${KWL} × ${u.toFixed(2)}²`;
+        hint = '物理表现：此时 v ≥ u，漏端沟道夹断，电流只由 u 决定（恒流源特性）。';
+      }
+      const gName = type === 'n' ? 'V<sub>GS</sub>' : 'V<sub>SG</sub>';
+      const dName = type === 'n' ? 'V<sub>DS</sub>' : 'V<sub>SD</sub>';
+      document.getElementById('mosOut').innerHTML =
+        `${pill} 过驱动 <b>u = ${gName} − |V<sub>t</sub>| = ${u.toFixed(2)} V</b> ｜ <b>${dName} = ${vds.toFixed(2)} V</b><br>` +
+        `按 K(W/L) = ${KWL} μA/V² 计算：${eq} = <b style="color:#5b21b6;font-size:15.5px;">${idVal.toFixed(2)} μA</b><br>` +
+        `<span style="color:#475569;font-size:13px;">${hint}</span>`;
+    }
+    ['mosType','mosVgs','mosVds','mosVt'].forEach(id => document.getElementById(id).addEventListener('input', updateMos));
+    document.getElementById('mosPre1').addEventListener('click', () => {
+      document.getElementById('mosType').value = 'n';
+      document.getElementById('mosVgs').value = 1.20;
+      document.getElementById('mosVds').value = 2.46;
+      document.getElementById('mosVt').value = 0.60;
+      updateMos();
+    });
+    document.getElementById('mosPre2').addEventListener('click', () => {
+      document.getElementById('mosType').value = 'p';
+      document.getElementById('mosVgs').value = 0.94;
+      document.getElementById('mosVds').value = 1.78;
+      document.getElementById('mosVt').value = 0.40;
+      updateMos();
+    });
+    document.getElementById('mosPre3').addEventListener('click', () => {
+      document.getElementById('mosType').value = 'n';
+      document.getElementById('mosVgs').value = 1.60;
+      document.getElementById('mosVds').value = 0.40;
+      document.getElementById('mosVt').value = 0.60;
+      updateMos();
+    });
+    updateMos();
+
+    // === 6. 15-Question Interactive Quiz ===
+    const quizData = [
+      { q: '1. nMOS 管 Vtn = 0.6 V，当 VGS = 1.4 V、VDS = 0.5 V 时，它工作在哪个区？', opts: ['截止区', '非饱和（线性）区', '饱和区', '击穿区'], ans: 1, exp: 'u = 1.4 − 0.6 = 0.8 V > 0，已开启；v = 0.5 V < u = 0.8 V，所以处于线性/非饱和区。' },
+      { q: '2. 关于例 3-9（双电阻 pMOS 裂相器，Vtp = −0.4 V，Kp = 60 μA/V²，W/L = 2），以下说法正确的是？', opts: ['该管是 nMOS，源极接地', '该管是 pMOS，源极接顶部电阻 RS，ID ≈ 35.56 μA', '直接套线性区方程无需验区', '解一元二次方程的两个正根都可以保留'], ans: 1, exp: 'pMOS 源极在高压侧（经 RS 接 2.5 V），过驱动 u = 0.9 − 10i，另一根使 u < 0 矛盾必须舍去，正解 ID ≈ 35.56 μA，VSD ≈ 1.789 V > u 饱和成立。' },
+      { q: '3. 题干给出 K′ = 200 μA/V² 且不给 W/L（如教材例 5-11），代入电流公式时 K′ 应如何处理？', opts: ['必须再除以 2', 'K′ 已打包 K(W/L)，直接代入绝不再除以 2', '乘以 2 再代入', '开根号代入'], ans: 1, exp: '只有同时给 K′ 和 W/L 时（如 Slide 119），K′ 才表示 μCox = 2K 需除以 2；单给 K′ 时已代表 K(W/L)。' },
+      { q: '4. 在 CMOS 反相器中，若逻辑翻转阈值 VM < 0.5 VDD，说明什么？', opts: ['上拉能力强于下拉，VTC 向右偏', '下拉能力强于上拉，VTC 向左偏', '两管完全对称', 'pMOS 过宽导致'], ans: 1, exp: 'nMOS 下拉更强时，输入电压还不到 VDD/2 就能把输出拉下来，因此 VM 变小、VTC 曲线向左偏移（智慧树真题）。' },
+      { q: '5. 在 CMOS 反相器的 ITC 电流转移曲线中，穿通电流 ID 在什么状态下达到最大？', opts: ['Vin = 0, Vout = VDD', 'Vin = VDD, Vout = 0', 'Vin = Vout = VM（两管均饱和）', '只有 nMOS 导通时'], ans: 2, exp: 'I、V 区一管截止电流约 0；II、IV 区一管线性限流；仅在 III 区 Vin = Vout = VM 两管双饱和时电流达最大峰值。' },
+      { q: '6. 关于 CMOS 反相器噪声容限，以下公式正确的是？', opts: ['NML = VIL − VOL，NMH = VOH − VIH', 'NML = VOL − VIL，NMH = VIH − VOH', 'NML = VIH − VIL', 'NMH = VDD − VM'], ans: 0, exp: '安全输出与安全输入之间的余量：NML = VIL − VOL > 0，NMH = VOH − VIH > 0。' },
+      { q: '7. 相对参考反相器（n=W, p=2W），二输入或非门 NOR2 按最坏通路等效后的尺寸为？', opts: ['n = 2W, p = 2W', 'n = W, p = 4W', 'n = 2W, p = 4W', 'n = W, p = 2W'], ans: 1, exp: 'NOR2 上拉有 2 只 pMOS 串联，每只必须加倍到 4W 才能等效 2W；下拉并联最坏仅 1 只通，保持 W。' },
+      { q: '8. 锥形缓冲器驱动负载比 F = CL/Cin = 250，最优每级放大倍数与取整后级数分别是？', opts: ['2，8 级', 'e，5 级', 'e，6 级', '3，4 级'], ans: 2, exp: '连续最优倍数 a_opt = e ≈ 2.718，ln(250) = 5.52，按老师要求向上取整得 6 级（自测 5-22）。' },
+      { q: '9. 二输入 NAND 门输入等概独立时，0→1 上升翻转概率 α0→1 和总翻转概率 α 分别是？', opts: ['1/4 与 1/2', '3/16 与 3/8', '1/8 与 1/4', '3/8 与 3/4'], ans: 1, exp: 'NAND2 输出为 1,1,1,0，p0=1/4, p1=3/4 ⇒ α0→1 = p0·p1 = 3/16，α = 2p0p1 = 3/8。' },
+      { q: '10. 自测 5-17：每周期 1 个高 400 μA、宽 420 ps 的矩形短路电流脉冲，f = 800 MHz，VDD = 1.2 V，短路功耗为？', opts: ['161.3 μW', '322.6 μW', '96.0 μW', '403.2 μW'], ans: 0, exp: 'T = 1/800 MHz = 1250 ps，I_mean = 400 × (420/1250) = 134.4 μA，P_sc = 1.2 × 134.4 ≈ 161.3 μW。' },
+      { q: '11. 关于动态 CMOS 与多米诺（Domino）逻辑，以下说法错误的是？', opts: ['动态逻辑无直流短路功耗且版图面积小', '基础动态逻辑存在电荷共享，且不能直接级联', '多米诺逻辑在输出端加反相器并并联弱反馈 pMOS', '多米诺逻辑弱反馈 pMOS 的栅极接全局时钟 CLK'], ans: 3, exp: '弱反馈（锁存）pMOS 源接 VDD、漏接内部动态节点，栅极接的是反相器的外输出端 out（不是 CLK！）。' },
+      { q: '12. 在 CMOS 传输门中，为什么要把 nMOS 和 pMOS 并联使用？', opts: ['为了增加面积', 'nMOS 传高电平有阈值损失，pMOS 传低电平有阈值损失，并联互补才能满摆幅传 0 和 1', '为了实现反相功能', '因为单只管子不能双向导电'], ans: 1, exp: 'nMOS 强 0 弱 1（最高 VDD−Vtn），pMOS 强 1 弱 0（最低 |Vtp|），互补并联后实现完美无损传输。' },
+      { q: '13. 在 D 触发器的 D 输入线上串联一段延迟 dD（设原 thold = 0），时序参数如何变化？', opts: ['tsu 减小，thold 增大', 'tsu 增大 dD，thold 减小 dD', '两者同时增大', '两者都不变'], ans: 1, exp: '数据变慢了，外部必须更早送到（tsu ↑），且拍完后新数据也会晚到（thold ↓）。CLK 线加延迟则正好相反。' },
+      { q: '14. 两级寄存器之间若出现保持时间（hold）违例，能否通过“增大时钟周期 T”来修复？', opts: ['可以，周期越长越安全', '不可以，保持约束与周期 T 无关，需增大快路径延时或调小时钟偏斜 δ', '只要把 T 翻倍就行', '只能提高电源电压'], ans: 1, exp: '保持违例是同一拍发射的新数据冲太快覆盖了接收端旧数据，与下一拍周期 T 毫无关系！' },
+      { q: '15. 关于 6T SRAM 存储单元与第 10 章考情，下列说法正确的是？', opts: ['读操作防误翻转看 M1 与 M5；写操作拉低高节点看 M4 与 M6；今年读写不出大题', '3T DRAM 不需要刷新操作', '第 10 章 FPGA 具体电路今年必考大题', '灵敏放大器会降低 SRAM 读取速度'], ans: 0, exp: '读看 M1/M5（M1 要强），写看 M4/M6（M6 要强）；1T/3T DRAM 均需刷新；今年 SRAM 读写不出大题、第 10 章不考具体电路。' }
+    ];
+
+    let qAns = {};
+    const qList = document.getElementById('quizList');
+    function renderQuiz() {
+      qAns = {};
+      document.getElementById('quizScore').textContent = `得分 0 / ${quizData.length}`;
+      qList.innerHTML = '';
+      quizData.forEach((item, qi) => {
+        const box = document.createElement('div');
+        box.className = 'quiz-item';
+        box.innerHTML = `<div class="quiz-q">${item.q}</div><div class="quiz-opts">${item.opts.map((o, oi) => `<button type="button" class="qopt" data-qi="${qi}" data-oi="${oi}">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}</div><div class="q-exp" id="qexp-${qi}"></div>`;
+        qList.appendChild(box);
+      });
+    }
+    qList.addEventListener('click', e => {
+      const btn = e.target.closest('.qopt'); if (!btn) return;
+      const qi = +btn.dataset.qi; if (qAns[qi] !== undefined) return;
+      const oi = +btn.dataset.oi; const item = quizData[qi]; qAns[qi] = (oi === item.ans);
+      btn.parentElement.querySelectorAll('.qopt').forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.ans) b.classList.add('correct');
+        else if (idx === oi) b.classList.add('wrong');
+      });
+      const exp = document.getElementById(`qexp-${qi}`);
+      exp.classList.add('show'); if (oi !== item.ans) exp.classList.add('bad');
+      exp.innerHTML = `<b>${oi === item.ans ? '✓ 回答正确！' : '✗ 重点再看一遍：'}</b>${item.exp}`;
+      document.getElementById('quizScore').textContent = `得分 ${Object.values(qAns).filter(Boolean).length} / ${quizData.length}`;
+    });
+    document.getElementById('quizReset').addEventListener('click', renderQuiz);
+    renderQuiz();
+  </script>
+</body>
+</html>

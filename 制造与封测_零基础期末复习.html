@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>制造与封测 · 零基础精讲与期末复习</title>
+  <style>
+    :root {
+      --bg: #f5f8fc;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #1e293b;
+      --muted: #475569;
+      --light: #64748b;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --pkg: #6d28d9;
+      --pkg-soft: #f5f3ff;
+      --pkg-border: #ddd6fe;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --hot: #b91c1c;
+      --hot-soft: #fef2f2;
+      --hot-border: #fecaca;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.78;
+      font-size: 15.2px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+    }
+    .topbar-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .nav-links, .controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; font-size: 13px; font-weight: 600;
+      padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: #fff; color: var(--muted);
+      transition: all .15s;
+    }
+    .nav-links a:hover { border-color: var(--primary-border); color: var(--primary); }
+    .nav-links a.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn {
+      cursor: pointer; font: inherit; font-size: 12.8px; font-weight: 700;
+      padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft); color: var(--primary-dark);
+      transition: all .15s;
+    }
+    .btn:hover { background: #dbeafe; }
+    .btn.on { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .btn-plain { background: #fff; border-color: var(--border); color: var(--muted); }
+    .btn-plain:hover { background: #f1f5f9; color: #0f172a; }
+    .prog-pill {
+      font-size: 12.5px; font-weight: 700; color: var(--primary-dark);
+      background: var(--primary-soft); border: 1px solid var(--primary-border);
+      border-radius: 999px; padding: 4px 12px; font-variant-numeric: tabular-nums;
+    }
+
+    /* Layout */
+    .layout {
+      max-width: 1280px; margin: 22px auto 96px; padding: 0 18px;
+      display: grid; grid-template-columns: 244px minmax(0, 1fr); gap: 24px;
+    }
+    aside.toc {
+      position: sticky; top: 68px; align-self: start;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 15px; padding: 14px 12px;
+      max-height: calc(100vh - 88px); overflow: auto;
+      box-shadow: var(--shadow);
+    }
+    .toc h4 {
+      margin: 4px 8px 8px; font-size: 12.5px; color: var(--light);
+      letter-spacing: .04em; text-transform: uppercase;
+    }
+    .toc-group { font-size: 11.5px; font-weight: 800; color: var(--primary); margin: 11px 8px 4px; }
+    .toc a {
+      display: flex; justify-content: space-between; align-items: center;
+      text-decoration: none; color: var(--muted); font-size: 13px;
+      padding: 5px 8px; border-radius: 8px; gap: 6px; transition: background .12s;
+    }
+    .toc a:hover { background: var(--primary-soft); color: var(--primary-dark); }
+    .toc a .tick { color: var(--ok); font-weight: 900; font-size: 12px; opacity: 0; }
+    .toc a.done .tick { opacity: 1; }
+    .toc a.done { color: var(--ok); font-weight: 600; }
+
+    main { min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 62%, #0284c7 100%);
+      color: #fff; border-radius: 20px; padding: 28px 32px;
+      box-shadow: 0 12px 32px rgba(29, 78, 216, 0.2);
+    }
+    .hero-tag {
+      display: inline-block; font-size: 12px; font-weight: 700;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px; padding: 3px 12px; margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.3; }
+    .hero p { margin: 0; font-size: 14.8px; opacity: .94; max-width: 860px; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px 28px;
+      box-shadow: var(--shadow); scroll-margin-top: 74px;
+    }
+    .card.pkg-accent { border-top: 4px solid var(--pkg); }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 12px; flex-wrap: wrap;
+      padding-bottom: 14px; border-bottom: 1px solid #eef2f6; margin-bottom: 16px;
+    }
+    .card-head h2 { margin: 4px 0 0; font-size: 20.5px; color: #0f172a; line-height: 1.35; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .badge { font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 6px; display: inline-block; }
+    .b-hot { background: var(--hot-soft); color: var(--hot); border: 1px solid var(--hot-border); }
+    .b-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
+    .b-mfg { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+    .b-pkg { background: var(--pkg-soft); color: var(--pkg); border: 1px solid var(--pkg-border); }
+    .b-ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok-border); }
+
+    .done-btn {
+      cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 700;
+      padding: 5px 13px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: #fff; color: var(--muted);
+      white-space: nowrap; transition: all .15s;
+    }
+    .done-btn:hover { border-color: var(--ok); color: var(--ok); }
+    .done-btn.checked { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+
+    /* Teaching blocks */
+    .intuition {
+      background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 100%);
+      border: 1px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px; padding: 14px 18px; margin: 14px 0;
+      font-size: 14.6px; color: #1e3a8a;
+    }
+    .intuition .blk-lbl {
+      display: inline-block; font-size: 12px; font-weight: 800;
+      color: var(--primary-dark); background: #dbeafe; padding: 1px 8px;
+      border-radius: 6px; margin-bottom: 6px;
+    }
+    .why-box {
+      background: #f8fafc; border: 1px solid var(--border);
+      border-left: 4px solid #334155;
+      border-radius: 12px; padding: 14px 18px; margin: 14px 0;
+      font-size: 14.5px; color: #334155;
+    }
+    .why-box .blk-lbl {
+      display: inline-block; font-size: 12px; font-weight: 800;
+      color: #0f172a; background: #e2e8f0; padding: 1px 8px;
+      border-radius: 6px; margin-bottom: 6px;
+    }
+    .exam-box {
+      background: var(--ok-soft); border: 1px solid var(--ok-border);
+      border-left: 4px solid var(--ok);
+      border-radius: 12px; padding: 15px 18px; margin: 14px 0;
+      font-size: 14.5px; color: #14532d;
+    }
+    .exam-box .blk-lbl {
+      display: inline-block; font-size: 12.2px; font-weight: 800;
+      color: var(--ok); background: #dcfce7; padding: 1px 8px;
+      border-radius: 6px; margin-bottom: 6px;
+    }
+    .pitfall {
+      background: var(--hot-soft); border: 1px solid var(--hot-border);
+      border-left: 4px solid var(--hot);
+      border-radius: 12px; padding: 13px 17px; margin: 14px 0;
+      font-size: 14.2px; color: #7f1d1d;
+    }
+    .pitfall b { color: var(--hot); }
+
+    body.recite .intuition, body.recite .why-box, body.recite .slide-strip { display: none; }
+
+    /* Typography & Formulas */
+    h3 {
+      font-size: 16.5px; color: #0f172a; margin: 20px 0 10px;
+      padding-left: 10px; border-left: 3.5px solid var(--primary);
+      line-height: 1.35;
+    }
+    .pkg-accent h3 { border-left-color: var(--pkg); }
+    p { margin: 8px 0; }
+    ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    .formula {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+      gap: 8px 14px;
+      background: #f8fafc; border: 1px solid #cbd5e1;
+      border-radius: 12px; padding: 13px 18px; margin: 12px 0;
+      font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
+      font-size: 17px; color: #0f172a; overflow-x: auto;
+    }
+    .frac {
+      display: inline-flex; flex-direction: column; align-items: center;
+      vertical-align: middle; margin: 0 3px; line-height: 1.18;
+    }
+    .frac > span:first-child { border-bottom: 1.5px solid #0f172a; padding: 0 6px 2px; }
+    .frac > span:last-child { padding: 2px 6px 0; }
+    .sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; }
+    .sqrt-sign { font-size: 1.15em; line-height: 1; padding-right: 2px; }
+    .sqrt-body { border-top: 1.4px solid #0f172a; padding: 0 4px; }
+    .big-num { font-size: 17px; font-weight: 800; color: var(--primary); }
+    .sep { color: #94a3b8; font-family: sans-serif; }
+
+    .steps-ol { counter-reset: st; list-style: none; padding-left: 0; margin: 10px 0; }
+    .steps-ol li {
+      counter-increment: st; position: relative;
+      padding: 8px 12px 8px 40px; margin-bottom: 8px;
+      background: rgba(255,255,255,0.75); border: 1px solid rgba(21,128,61,0.18);
+      border-radius: 9px; color: #1e293b;
+    }
+    .steps-ol li::before {
+      content: counter(st); position: absolute; left: 10px; top: 9px;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--ok); color: #fff; font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Figures & Slide Strip */
+    .fig-card {
+      background: #ffffff; border: 1px solid #cbd5e1;
+      border-radius: 14px; padding: 14px 16px 12px; margin: 14px 0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .fig-card svg { display: block; width: 100%; height: auto; }
+    .fig-cap {
+      margin-top: 10px; padding-top: 8px; border-top: 1px dashed #e2e8f0;
+      font-size: 13px; color: var(--muted); text-align: center;
+    }
+    .fig-cap b { color: #0f172a; }
+
+    .slide-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin: 14px 0;
+    }
+    .slide-thumb {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; cursor: pointer; transition: transform .15s, border-color .15s;
+      text-align: left; padding: 0; font: inherit;
+    }
+    .slide-thumb:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: 0 6px 16px rgba(29,78,216,0.1); }
+    .slide-thumb img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; border-bottom: 1px solid #eef2f6; background: #f8fafc; }
+    .slide-thumb .st-cap { padding: 7px 10px; font-size: 12.5px; font-weight: 700; color: #334155; display: flex; justify-content: space-between; align-items: center; }
+    .slide-thumb .st-cap span { font-size: 11px; color: var(--primary); font-weight: 700; }
+
+    /* Tables & Grids */
+    .tbl-wrap { overflow-x: auto; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid #e2e8f0; padding: 9px 12px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 12px 0; }
+    .mini-box {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px; font-size: 14px;
+    }
+    .mini-box h4 { margin: 0 0 8px; font-size: 15px; color: #0f172a; }
+
+    /* Stepper */
+    .stepper {
+      background: #f8fafc; border: 1px solid #cbd5e1;
+      border-radius: 14px; padding: 16px 18px; margin: 14px 0;
+    }
+    .step-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .step-pill {
+      cursor: pointer; font: inherit; font-size: 12.2px; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px;
+      border: 1px solid #cbd5e1; background: #fff; color: var(--muted);
+    }
+    .step-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .step-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .stepper-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+    .svg-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; }
+    .step-info { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; }
+    .step-info h4 { margin: 0 0 8px; font-size: 16px; color: var(--primary-dark); }
+    .step-info p { margin: 6px 0; font-size: 13.8px; line-height: 1.65; }
+    .step-tag { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; margin-bottom: 6px; }
+    .step-tag.no-etch { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+    .step-nav { display: flex; gap: 8px; margin-top: 12px; }
+
+    /* Calculators */
+    .calc-box {
+      background: #f8fafc; border: 1px solid #cbd5e1;
+      border-radius: 14px; padding: 16px 18px; margin: 14px 0;
+    }
+    .calc-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .calc-head b { font-size: 14.8px; color: #0f172a; }
+    .preset-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .calc-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .calc-row label { display: flex; flex-direction: column; font-size: 12.5px; color: var(--muted); font-weight: 700; gap: 3px; }
+    .calc-row input, .calc-row select {
+      font: inherit; font-size: 13.8px; padding: 6px 9px; border-radius: 8px;
+      border: 1px solid #cbd5e1; background: #fff; color: #0f172a;
+    }
+    .calc-out {
+      margin-top: 10px; background: #fff; border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--primary); border-radius: 10px;
+      padding: 11px 15px; font-size: 13.8px; line-height: 1.7;
+    }
+
+    /* Refs */
+    .refs {
+      display: flex; flex-wrap: wrap; gap: 7px;
+      margin-top: 14px; padding-top: 12px; border-top: 1px dashed #e2e8f0;
+    }
+    .ref-link {
+      cursor: pointer; font: inherit; font-size: 12.2px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .ref-img { background: #eff6ff; color: var(--primary); border: 1px solid var(--primary-border); }
+    .ref-img:hover { background: #dbeafe; }
+    .ref-aud { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+    .ref-aud:hover { background: #ffedd5; }
+    .ref-doc { background: #f8fafc; color: #475569; border: 1px solid #cbd5e1; }
+    .ref-doc:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* Quiz */
+    .quiz-item { border: 1px solid var(--border); border-radius: 12px; padding: 15px 17px; margin-bottom: 12px; background: #fff; }
+    .quiz-q { font-weight: 700; color: #0f172a; margin-bottom: 9px; font-size: 14.6px; }
+    .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+    .qopt {
+      cursor: pointer; font: inherit; font-size: 13.6px; text-align: left;
+      padding: 9px 12px; border-radius: 9px; border: 1px solid #cbd5e1;
+      background: #f8fafc; color: #1e293b; transition: all .12s;
+    }
+    .qopt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .qopt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+    .qopt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .q-exp { display: none; margin-top: 10px; padding: 10px 13px; border-radius: 9px; background: #f0fdf4; border: 1px solid #bbf7d0; font-size: 13.6px; color: #14532d; }
+    .q-exp.show { display: block; }
+    .q-exp.bad { background: #fef2f2; border-color: #fecaca; color: #7f1d1d; }
+
+    /* Lightbox & Audio */
+    .lightbox { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.82); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+    .lightbox.open { display: flex; }
+    .lb-inner { background: #fff; border-radius: 15px; padding: 16px; max-width: 980px; width: 100%; max-height: 92vh; display: flex; flex-direction: column; gap: 10px; }
+    .lb-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .lb-inner img { max-width: 100%; max-height: 76vh; object-fit: contain; border-radius: 8px; border: 1px solid #e2e8f0; }
+
+    .audio-dock {
+      position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+      width: min(680px, calc(100% - 24px)); background: #0f172a; color: #fff;
+      border-radius: 14px; padding: 9px 14px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.3);
+      display: none; align-items: center; gap: 10px; z-index: 90;
+    }
+    .audio-dock.show { display: flex; }
+    .audio-dock .dock-info { font-size: 12.5px; min-width: 130px; max-width: 220px; }
+    .audio-dock audio { flex: 1; height: 34px; }
+    .audio-dock button { cursor: pointer; border: none; background: rgba(255,255,255,0.16); color: #fff; border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.toc { position: static; max-height: none; }
+      .stepper-grid, .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar, aside.toc, .audio-dock, .lightbox, .done-btn, .refs, .slide-strip, .calc-box button { display: none !important; }
+      .layout { display: block; margin: 0; padding: 0; }
+      .card { box-shadow: none; break-inside: avoid; margin-bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="nav-links">
+        <a href="index.html">← 总览作战图</a>
+        <a href="制造与封测_零基础期末复习.html" class="active">制造与封测</a>
+        <a href="数字CMOS_零基础期末复习.html">数字 CMOS</a>
+      </nav>
+      <div class="controls">
+        <span class="prog-pill" id="progPill">已掌握 0 / 13</span>
+        <button type="button" class="btn" id="modeBtn">切换到：考前速背模式</button>
+        <button type="button" class="btn btn-plain" onclick="window.print()">打印本页</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="章节导航">
+      <h4>制造与封测精讲目录</h4>
+      <div class="toc-group">入门与综合大题</div>
+      <a href="#mfg-0" data-toc="mfg-0"><span>0. 芯片制造与封装全景图</span><span class="tick">✓</span></a>
+      <a href="#mfg-npn" data-toc="mfg-npn"><span>1. NPN 9 步工艺综合大题</span><span class="tick">✓</span></a>
+      <a href="#mfg-cmos" data-toc="mfg-cmos"><span>2. CMOS 工艺流程迁移</span><span class="tick">✓</span></a>
+      <div class="toc-group">三大必练计算方向</div>
+      <a href="#mfg-ox" data-toc="mfg-ox"><span>3. 热氧化 Deal-Grove 计算</span><span class="tick">✓</span></a>
+      <a href="#mfg-litho-calc" data-toc="mfg-litho-calc"><span>4. 光刻 CD/NA/EL 与思考题11</span><span class="tick">✓</span></a>
+      <a href="#mfg-diff" data-toc="mfg-diff"><span>5. 两步热扩散与结深计算</span><span class="tick">✓</span></a>
+      <div class="toc-group">制造 1–5 章核心简答</div>
+      <a href="#mfg-ch1" data-toc="mfg-ch1"><span>6. 第1章 单晶硅、CZ 与外延</span><span class="tick">✓</span></a>
+      <a href="#mfg-ch2" data-toc="mfg-ch2"><span>7. 第2章 光刻流程与 OPC</span><span class="tick">✓</span></a>
+      <a href="#mfg-ch3" data-toc="mfg-ch3"><span>8. 第3章 刻蚀、BOE 与 RIE</span><span class="tick">✓</span></a>
+      <a href="#mfg-ch4" data-toc="mfg-ch4"><span>9. 第4章 CVD/PVD 与磁控溅射</span><span class="tick">✓</span></a>
+      <a href="#mfg-ch5" data-toc="mfg-ch5"><span>10. 第5章 离子注入与退火</span><span class="tick">✓</span></a>
+      <div class="toc-group">封装 6 章高频考点</div>
+      <a href="#mfg-pkg13" data-toc="mfg-pkg13"><span>11. 封装 1–3 章（四要素/可靠性）</span><span class="tick">✓</span></a>
+      <a href="#mfg-pkg46" data-toc="mfg-pkg46"><span>12. 封装 4–6 章（热管理/扇入出）</span><span class="tick">✓</span></a>
+      <div class="toc-group">考前验收</div>
+      <a href="#mfg-quiz"><span>13. 15 题考前交互自测</span></a>
+    </aside>
+
+    <main>
+      <section class="hero">
+        <span class="hero-tag">严格按校对后的课堂原声（M01–M29）+ 课件原图 + 教材与作业重构</span>
+        <h1>《集成电路制造与封装》零基础精讲与期末通关</h1>
+        <p>试卷结构：单选约 10 道 + 填空 + 判断 + 简答约 5 道 + 计算约 2 小题（<b>热氧化 100% 必考</b>、光刻、扩散三选二）+ 最后 1 道工艺综合题。期末占比 50%，难度不高但知识点碎——先看懂每一张工艺图背后的物理逻辑，不用死记硬背就能稳拿高分！</p>
+      </section>
+
+      <!-- ==================== 模块 0 ==================== -->
+      <section class="card" id="mfg-0">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-mfg">第 0 模块 · 3 分钟建立全局观</span></div>
+            <h2>把芯片工厂拆成“4 个循环动作 + 1 套穿铠甲工序”</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="mfg-0">标记已掌握 ✓</button>
+        </div>
+
+        <div class="intuition">
+          <span class="blk-lbl">生活类比</span><br>
+          造一颗芯片就像在指甲盖大小的圆硅片上<b>盖几十层纳米级摩天大楼</b>：<b>前道制造</b>就是反复执行“刷墙（长膜）→ 晒蓝图（光刻）→ 挖窗户（刻蚀）→ 塞材料改导电性（掺杂）”这 4 个动作；造完后裸芯片极其脆弱、引脚细如发丝，于是<b>后道封装</b>把它切下来，装上坚固外壳、拉出金属引脚并装上散热通道，才能焊到手机或电脑主板上！
+        </div>
+
+        <!-- SVG 1: 四大金刚循环 + 制造到封装全景图 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 186" aria-label="芯片制造四大核心单项工艺循环与封测全景图">
+            <defs>
+              <marker id="ma-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#1d4ed8"/>
+              </marker>
+              <marker id="ma-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#6d28d9"/>
+              </marker>
+            </defs>
+
+            <!-- Front-end Frame -->
+            <rect x="10" y="10" width="528" height="166" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+            <text x="274" y="31" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">前道晶圆制造（第 1–6 章）：在单晶硅片上反复循环 4 大动作</text>
+
+            <!-- 4 boxes -->
+            <rect x="26" y="48" width="110" height="78" rx="10" fill="#fff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="81" y="70" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">① 长膜/氧化</text>
+            <text x="81" y="90" text-anchor="middle" font-size="11" fill="#334155">热氧化 SiO<tspan dy="2" font-size="8.5">2</tspan></text>
+            <text x="81" y="108" text-anchor="middle" font-size="11" fill="#64748b">CVD / PVD 铺层</text>
+
+            <line x1="136" y1="87" x2="156" y2="87" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ma-b)"/>
+
+            <rect x="160" y="48" width="110" height="78" rx="10" fill="#fff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="215" y="70" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">② 光刻晒图</text>
+            <text x="215" y="90" text-anchor="middle" font-size="11" fill="#334155">涂胶→曝光→显影</text>
+            <text x="215" y="108" text-anchor="middle" font-size="11" fill="#64748b">定出“在哪开口”</text>
+
+            <line x1="270" y1="87" x2="290" y2="87" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ma-b)"/>
+
+            <rect x="294" y="48" width="110" height="78" rx="10" fill="#fff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="349" y="70" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">③ 刻蚀开窗</text>
+            <text x="349" y="90" text-anchor="middle" font-size="11" fill="#334155">湿法 BOE / RIE</text>
+            <text x="349" y="108" text-anchor="middle" font-size="11" fill="#64748b">真正挖出窗口</text>
+
+            <line x1="404" y1="87" x2="424" y2="87" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ma-b)"/>
+
+            <rect x="428" y="48" width="96" height="78" rx="10" fill="#fff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="476" y="70" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">④ 掺杂改型</text>
+            <text x="476" y="90" text-anchor="middle" font-size="11" fill="#334155">热扩散/注入</text>
+            <text x="476" y="108" text-anchor="middle" font-size="11" fill="#64748b">做出 PN 结</text>
+
+            <!-- Loopback arrow -->
+            <path d="M476 126 V154 H81 V131" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ma-b)"/>
+            <rect x="192" y="142" width="176" height="22" rx="11" fill="#dbeafe"/>
+            <text x="280" y="157" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1e3a8a">逐层循环十几次～上百次</text>
+
+            <!-- Arrow to Packaging -->
+            <line x1="538" y1="92" x2="564" y2="92" stroke="#6d28d9" stroke-width="2.6" marker-end="url(#ma-p)"/>
+
+            <!-- Back-end Packaging Frame -->
+            <rect x="568" y="10" width="202" height="166" rx="14" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+            <text x="669" y="31" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4c1d95">后道封装（封测 1–6 章）</text>
+            <rect x="584" y="46" width="170" height="116" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="1.6"/>
+            <text x="669" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">四大功能</text>
+            <text x="669" y="87" text-anchor="middle" font-size="11.5" fill="#334155">供电 · 保护 · 热管理 · 信号</text>
+            <line x1="600" y1="98" x2="738" y2="98" stroke="#ede9fe"/>
+            <text x="669" y="117" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">传统 → 先进封装</text>
+            <text x="669" y="136" text-anchor="middle" font-size="11.2" fill="#334155">引线键合 → 倒装/WLP</text>
+            <text x="669" y="152" text-anchor="middle" font-size="11.2" fill="#6d28d9" font-weight="700">Bump·RDL·TSV·Wafer</text>
+          </svg>
+          <div class="fig-cap"><b>图 0-1：</b>全书 12 章的底层逻辑一张图串起来。记住口诀：<b>光刻只画图在胶上，刻蚀才真正把膜挖开，掺杂才改变硅的 P/N 导电类型！</b></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-box">
+            <h4>先扫清 4 个高频黑话</h4>
+            <ul>
+              <li><b>单晶 vs 多晶：</b>单晶像阅兵方阵（整块晶格朝向完全一致，电子跑得顺畅）；多晶像一堆方向杂乱的小砖块拼在一起（原材料或多晶硅栅）。</li>
+              <li><b>N 型 / P 型 / 反型：</b>硅掺五价磷（多电子）变 N 型，掺三价硼（多空穴）变 P 型；在 P 区局部重掺磷盖过原有硼，翻成 N⁺ 型，叫<b>反型</b>。</li>
+              <li><b>SiO<sub>2</sub>（二氧化硅）：</b>硅最天然的“透明盾牌”。既能绝缘，又能挡住硼/磷杂质乱钻，只允许杂质从刻开的窗口进入硅里。</li>
+              <li><b>等离子体（Plasma）：</b>通高压电把反应气体打碎成“带电离子 + 活性自由基”的辉光气体，能像纳米喷砂机一样垂直向下精准刻蚀。</li>
+            </ul>
+          </div>
+          <div class="mini-box">
+            <h4>制造第 1 章必背概念定义（Slide 10 · M04）</h4>
+            <ul>
+              <li><b>集成电路工艺：</b>将晶体管、电阻、电容等元器件及其互连按电路要求集成制造在一块半导体衬底上的全套技术。</li>
+              <li><b>单项工艺：</b>构成完整 IC 工艺流程的各个独立基本工序（如氧化、光刻、刻蚀、掺杂、薄膜沉积、平坦化等）。</li>
+              <li><b>平面工艺核心思想：</b>所有窗口和 PN 结都在硅片<b>同一平面</b>上靠光刻和 SiO<sub>2</sub> 掩膜批量制造，让芯片成本暴降、集成度暴增！</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch1_slide_010.jpg" data-cap="制造第1章 Slide 10：集成电路工艺与单项工艺定义">看原图 · Slide 10</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 1：NPN 9 步综合题 ==================== -->
+      <section class="card" id="mfg-npn">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-hot">最后一道综合大题</span><span class="badge b-mfg">制造第 1 章 Slide 12</span></div>
+            <h2>交互式剖面图解：NPN 三极管 9 步制造流程（含隐含光刻胶与刻蚀！）</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="mfg-npn">标记已掌握 ✓</button>
+        </div>
+
+        <div class="intuition">
+          <span class="blk-lbl">老师原话得分关键（M05 / M06）</span><br>
+          “这种题这次考试是考的！”同一张图里<b>光刻会出现 4 次</b>，阅卷老师重点看你能不能答出 3 件事：<br>
+          ① <b>每一次光刻的目的各是什么？</b>（第 1 次开基区窗、第 2 次开发射区窗、第 3 次开引线接触孔、第 4 次图形化分离 b/e 金属电极）；<br>
+          ② <b>把图上省略掉的“刻蚀”补出来！</b>（光刻只是在光刻胶上画图，后面紧跟刻蚀才把 SiO<sub>2</sub> 或金属挖掉，最后去胶）；<br>
+          ③ <b>哪几步改变了硅的导电类型？</b>（第 ④ 步硼掺杂在 n 层形成 p 基区和集电结；第 ⑥ 步磷掺杂在 p 基区内反型形成 n⁺ 发射区和发射结）。
+        </div>
+
+        <div class="stepper" id="npnStepper">
+          <div class="step-pills" id="npnPills"></div>
+          <div class="stepper-grid">
+            <div class="svg-box">
+              <svg id="npnSvg" viewBox="0 0 500 264" width="100%" aria-label="NPN制造流程9步剖面图"></svg>
+            </div>
+            <div class="step-info" id="npnInfo"></div>
+          </div>
+        </div>
+
+        <div class="exam-box">
+          <span class="blk-lbl">考场综合题万能满分答题模板（照顺序写绝不丢分）</span>
+          <ol class="steps-ol">
+            <li><b>① n/n⁺ 外延：</b>在重掺杂 (111) n⁺ 衬底上生长轻掺杂 n 型单晶硅外延层（作集电区 c，既耐高压又减小串联电阻）。</li>
+            <li><b>② 热氧化：</b>高温通氧在硅片表面长出致密 SiO<sub>2</sub> 绝缘掩膜层（当“挡箭牌”，防止杂质进入非目标区）。</li>
+            <li><b>③ 第一次光刻（含隐含刻蚀 SiO<sub>2</sub> 与去胶）：</b>在 SiO<sub>2</sub> 上定义并刻出<b>基区窗口</b>，露出下方 n 外延层。</li>
+            <li><b>④ 硼掺杂（扩散或注入）：</b>硼原子从窗口进入 n 层形成 <b>p 型基区</b>，构成<b>集电结（p–n 结）</b>；同时窗口表面重新长出较薄 SiO<sub>2</sub> 保护/掩膜层。</li>
+            <li><b>⑤ 第二次光刻（含隐含刻蚀 SiO<sub>2</sub> 与去胶）：</b>在 p 基区正上方再刻出一个更小的<b>发射区窗口</b>（必须落在基区内部！）。</li>
+            <li><b>⑥ 磷掺杂（扩散或注入）：</b>高浓度磷进入 p 基区使其局部<b>反型</b>形成 <b>n⁺ 发射区</b>，构成<b>发射结</b>，表面重新长出保护 SiO<sub>2</sub>。</li>
+            <li><b>⑦ 第三次光刻（含隐含刻蚀 SiO<sub>2</sub>）：</b>在基区和发射区对应的 SiO<sub>2</sub> 上分别刻出<b>引线孔（接触孔）</b>，决定“金属在哪里接触硅”。</li>
+            <li><b>⑧ 金属化：</b>整面淀积导电金属（如铝），填满引线孔。</li>
+            <li><b>⑨ 第四次光刻（含隐含刻蚀金属）：</b>刻掉多余金属，分离出互不短路的<b>基极 b 和发射极 e</b>（集电极 c 从硅片背面引出）。</li>
+          </ol>
+        </div>
+
+        <div class="slide-strip">
+          <button type="button" class="slide-thumb" data-img="assets/slides/mfg_ch1_slide_012.jpg" data-cap="制造第1章 Slide 12：NPN 晶体管 9 步平面工艺原图">
+            <img src="assets/slides/mfg_ch1_slide_012.jpg" alt="Slide 12" loading="lazy"/>
+            <div class="st-cap">制造第1章 Slide 12 · NPN 原图<span>点击放大</span></div>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 2：CMOS 流程迁移 ==================== -->
+      <section class="card" id="mfg-cmos">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-warn">综合题迁移必备</span><span class="badge b-mfg">制造第 6 章 · Slide 7–18</span></div>
+            <h2>如果综合题换成了 CMOS 剖面图，怎么一样拿满分？</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="mfg-cmos">标记已掌握 ✓</button>
+        </div>
+
+        <!-- SVG 3: CMOS 4 大模块剖面图 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 198" aria-label="CMOS核心制造流程四步剖面图">
+            <!-- Step 1: STI -->
+            <rect x="8" y="8" width="182" height="182" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="99" y="28" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">① STI 浅沟槽隔离</text>
+            <rect x="22" y="96" width="154" height="58" fill="#dbeafe" stroke="#2563eb"/>
+            <text x="99" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">p-Si 衬底</text>
+            <!-- STI trenches filled with SiO2 -->
+            <polygon points="22,96 42,96 38,118 22,118" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+            <polygon points="88,96 110,96 106,118 92,118" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+            <polygon points="156,96 176,96 176,118 160,118" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+            <text x="99" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">SiO<tspan dy="2" font-size="8">2</tspan><tspan dy="-2"> 绝缘沟槽+CMP抛平</tspan></text>
+            <text x="99" y="176" text-anchor="middle" font-size="10.5" fill="#475569">隔开相邻管子防串电</text>
+
+            <!-- Step 2: Twin Wells -->
+            <rect x="202" y="8" width="182" height="182" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="293" y="28" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">② 双阱注入 (N阱/P阱)</text>
+            <rect x="216" y="96" width="154" height="58" fill="#e2e8f0" stroke="#64748b"/>
+            <rect x="234" y="96" width="54" height="44" rx="5" fill="#fecaca" stroke="#dc2626"/>
+            <text x="261" y="123" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">P 阱</text>
+            <rect x="298" y="96" width="54" height="44" rx="5" fill="#bfdbfe" stroke="#1d4ed8"/>
+            <text x="325" y="123" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">N 阱</text>
+            <polygon points="282,96 304,96 300,114 286,114" fill="#dcfce7" stroke="#15803d"/>
+            <text x="293" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">两次光刻分别离子注入</text>
+            <text x="293" y="85" text-anchor="middle" font-size="10.5" fill="#475569">P阱做 nMOS｜N阱做 pMOS</text>
+            <text x="293" y="176" text-anchor="middle" font-size="10.5" fill="#475569">提供各自独立体区</text>
+
+            <!-- Step 3: Gate + Self-aligned S/D + Spacer -->
+            <rect x="396" y="8" width="182" height="182" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="487" y="28" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">③ 栅极与自对准源漏</text>
+            <rect x="410" y="106" width="154" height="48" fill="#fecaca" stroke="#dc2626"/>
+            <text x="487" y="143" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">P 阱 (以 nMOS 为例)</text>
+            <!-- S/D n+ regions -->
+            <rect x="424" y="106" width="40" height="18" rx="4" fill="#fde68a" stroke="#d97706"/>
+            <text x="444" y="119" text-anchor="middle" font-size="10" font-weight="800" fill="#78350f">n⁺ 源</text>
+            <rect x="510" y="106" width="40" height="18" rx="4" fill="#fde68a" stroke="#d97706"/>
+            <text x="530" y="119" text-anchor="middle" font-size="10" font-weight="800" fill="#78350f">n⁺ 漏</text>
+            <!-- Gate oxide + Poly gate + Spacers -->
+            <rect x="470" y="100" width="34" height="6" fill="#22c55e"/>
+            <rect x="470" y="72" width="34" height="28" fill="#6366f1" stroke="#3730a3"/>
+            <text x="487" y="90" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">多晶栅</text>
+            <path d="M462 106 Q464 80 470 76 V106 Z" fill="#cbd5e1" stroke="#64748b"/>
+            <path d="M512 106 Q510 80 504 76 V106 Z" fill="#cbd5e1" stroke="#64748b"/>
+            <text x="487" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4338ca">栅当挡板自对准+侧墙</text>
+            <text x="487" y="176" text-anchor="middle" font-size="10.5" fill="#475569">防对歪 + 抗短沟道效应</text>
+
+            <!-- Step 4: Dual Damascene Cu -->
+            <rect x="590" y="8" width="182" height="182" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="681" y="28" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">④ 铜双大马士革互连</text>
+            <rect x="606" y="74" width="150" height="80" fill="#e2e8f0" stroke="#64748b"/>
+            <text x="628" y="146" font-size="10" fill="#475569">介质层</text>
+            <!-- T-shaped Cu via + trench -->
+            <path d="M636 74 H726 V104 H694 V154 H668 V104 H636 Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.8"/>
+            <text x="681" y="93" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">电镀 Cu 沟槽</text>
+            <text x="681" y="132" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">通孔</text>
+            <line x1="600" y1="74" x2="762" y2="74" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="681" y="62" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">CMP 磨平多余铜</text>
+            <text x="681" y="176" text-anchor="middle" font-size="10.5" fill="#475569">铜难干法刻蚀→先挖槽再填</text>
+          </svg>
+          <div class="fig-cap"><b>图 2-1：</b>CMOS 核心工艺四帧演进。记牢两个高频“为什么”：① <b>自对准</b>是用多晶硅栅自己挡住离子注入，避免套刻偏差导致栅漏重叠电容暴增；② <b>大马士革工艺</b>是因为铜的卤化物难挥发、无法像铝一样直接干法刻蚀，只能先在介质里挖槽、再电镀填铜、最后 CMP 磨平！</div>
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch6_slide_007.jpg" data-cap="制造第6章 Slide 7：STI 浅沟槽刻蚀">看 Slide 7</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch6_slide_010.jpg" data-cap="制造第6章 Slide 10：N 阱 / P 阱注入">看 Slide 10</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch6_slide_013.jpg" data-cap="制造第6章 Slide 13：多晶硅栅形成">看 Slide 13</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 3：热氧化 Deal-Grove ==================== -->
+      <section class="card" id="mfg-ox">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-hot">100% 必考计算</span><span class="badge b-mfg">制造第 4 章 · 式 (4-2-9)</span></div>
+            <h2>计算方向 ①：硅的热氧化（Deal-Grove 模型推导、近似判据与例题）</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="mfg-ox">标记已掌握 ✓</button>
+        </div>
+
+        <div class="intuition">
+          <span class="blk-lbl">物理图像：氧气钻进旧壳里“啃”硅</span><br>
+          把硅片放进 900～1200 ℃ 的氧气/水蒸气炉管里，Si 会变成 SiO<sub>2</sub>。<b>必考结论：新生成的 SiO<sub>2</sub> 是在「Si / SiO<sub>2</sub> 内界面」生成的</b>，氧气必须先穿过外面的旧 SiO<sub>2</sub> 才能见到新鲜硅！所以膜越厚，氧气跋涉越难，长膜速度就越慢。而且每长出 1 μm 厚的 SiO<sub>2</sub>，会<b>向下吃掉 0.44 μm 的硅</b>！
+        </div>
+
+        <!-- SVG 4: Deal-Grove 三步物理模型 + 厚度-时间曲线 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 242" aria-label="热氧化Deal-Grove三步通量模型与线性抛物线生长曲线">
+            <defs>
+              <marker id="ao-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#dc2626"/>
+              </marker>
+              <marker id="ao-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#1d4ed8"/>
+              </marker>
+              <marker id="ao-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#334155"/>
+              </marker>
+            </defs>
+
+            <!-- Left: Deal-Grove 3-step physical diagram (Slide 25) -->
+            <rect x="8" y="8" width="420" height="226" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="218" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">① Deal-Grove 三步稳态模型（Slide 25）</text>
+
+            <!-- Gas boundary layer -->
+            <rect x="24" y="46" width="120" height="122" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+            <text x="84" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">气相滞流层</text>
+            <!-- Existing SiO2 -->
+            <rect x="144" y="46" width="176" height="122" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+            <text x="232" y="64" text-anchor="middle" font-size="12.5" font-weight="800" fill="#14532d">已有 SiO<tspan dy="2.5" font-size="9">2</tspan><tspan dy="-2.5"> (厚 x)</tspan></text>
+            <!-- Original Si surface line (44% consumed) -->
+            <line x1="242" y1="46" x2="242" y2="168" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="242" y="182" text-anchor="middle" font-size="9.8" fill="#64748b">原硅表面 (吃掉 44% Si)</text>
+            <!-- Fresh Si substrate -->
+            <rect x="320" y="46" width="92" height="122" fill="#1e3a8a" stroke="#0f172a" stroke-width="2"/>
+            <text x="366" y="112" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">Si 衬底</text>
+
+            <!-- Concentration profile -->
+            <line x1="36" y1="86" x2="144" y2="104" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="36" cy="86" r="3.5" fill="#dc2626"/>
+            <text x="36" y="79" font-size="11" font-weight="800" fill="#b91c1c">C<tspan dy="2" font-size="8">G</tspan></text>
+            <circle cx="144" cy="104" r="3.5" fill="#dc2626"/>
+            <text x="136" y="100" text-anchor="end" font-size="10.5" font-weight="800" fill="#b91c1c">C<tspan dy="2" font-size="8">S</tspan></text>
+            <circle cx="144" cy="116" r="3.5" fill="#dc2626"/>
+            <line x1="144" y1="116" x2="320" y2="146" stroke="#dc2626" stroke-width="2.5"/>
+            <circle cx="320" cy="146" r="4" fill="#dc2626"/>
+            <text x="152" y="131" font-size="10.5" font-weight="800" fill="#b91c1c">C<tspan dy="2" font-size="8">0</tspan></text>
+            <text x="312" y="142" text-anchor="end" font-size="10.5" font-weight="800" fill="#b91c1c">C<tspan dy="2" font-size="8">i</tspan></text>
+
+            <!-- Flux arrows F1, F2, F3 -->
+            <line x1="56" y1="198" x2="112" y2="198" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#ao-b)"/>
+            <text x="84" y="218" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">F<tspan dy="2" font-size="8">1</tspan><tspan dy="-2"> 气体传质</tspan></text>
+
+            <line x1="194" y1="198" x2="254" y2="198" stroke="#15803d" stroke-width="2.2" marker-end="url(#ao-b)"/>
+            <text x="224" y="218" text-anchor="middle" font-size="11" font-weight="800" fill="#14532d">F<tspan dy="2" font-size="8">2</tspan><tspan dy="-2"> 膜内扩散</tspan></text>
+
+            <line x1="306" y1="198" x2="366" y2="198" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ao-r)"/>
+            <text x="342" y="218" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">F<tspan dy="2" font-size="8">3</tspan><tspan dy="-2"> 界面反应★</tspan></text>
+
+            <!-- Right: Growth Curve (Linear vs Parabolic) -->
+            <rect x="442" y="8" width="330" height="226" rx="12" fill="#fff" stroke="#cbd5e1"/>
+            <text x="607" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">② 两种近似与过渡区判据</text>
+
+            <!-- Axes -->
+            <line x1="486" y1="186" x2="752" y2="186" stroke="#334155" stroke-width="1.6" marker-end="url(#ao-k)"/>
+            <line x1="486" y1="186" x2="486" y2="48" stroke="#334155" stroke-width="1.6" marker-end="url(#ao-k)"/>
+            <text x="754" y="201" text-anchor="end" font-size="11.5" font-weight="700">氧化时间 t</text>
+            <text x="480" y="55" text-anchor="end" font-size="11.5" font-weight="700">膜厚 x</text>
+
+            <!-- Shaded regimes -->
+            <rect x="487" y="56" width="58" height="129" fill="#eff6ff" opacity="0.7"/>
+            <rect x="545" y="56" width="84" height="129" fill="#fef3c7" opacity="0.55"/>
+            <rect x="629" y="56" width="110" height="129" fill="#f0fdf4" opacity="0.7"/>
+
+            <!-- Exact Deal-Grove curve -->
+            <path d="M486 186 Q532 138 590 108 T736 74" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+            <!-- Linear tangent dashed (contained neatly in linear zone) -->
+            <line x1="486" y1="186" x2="546" y2="118" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+            <text x="516" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">线性区</text>
+            <text x="516" y="87" text-anchor="middle" font-size="9.5" fill="#1d4ed8">x ≪ A</text>
+            <text x="516" y="102" text-anchor="middle" font-size="9.5" fill="#475569">反应控制</text>
+
+            <text x="587" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">过渡区</text>
+            <text x="587" y="87" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">必须完整式!</text>
+
+            <text x="684" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d">抛物线区</text>
+            <text x="684" y="129" text-anchor="middle" font-size="9.5" fill="#15803d">x ≫ A (x≈√Bt)</text>
+            <text x="684" y="144" text-anchor="middle" font-size="9.5" fill="#475569">扩散控制</text>
+
+            <text x="607" y="216" text-anchor="middle" font-size="11.2" font-weight="700" fill="#334155">判断控制环节看分母 (A + 2x) 中 2x 与 A 的相对大小！</text>
+          </svg>
+          <div class="fig-cap"><b>图 3-1：</b>稳态下三步通量相等 <i>F</i><sub>1</sub> = <i>F</i><sub>2</sub> = <i>F</i><sub>3</sub> = <i>N</i><sub>1</sub>(<i>dx</i>/<i>dt</i>)，消去中间浓度 <i>C</i><sub>0</sub>、<i>C</i><sub>i</sub> 即得到教材式 (4-2-9) 生长速率方程！</div>
+        </div>
+
+        <div class="why-box">
+          <span class="blk-lbl">知其所以然：怎么 3 行积分出 Deal-Grove 完整方程？</span><br>
+          由生长速率 <i>dx</i>/<i>dt</i> = <i>B</i>/(<i>A</i> + 2<i>x</i>)，把含 <i>x</i> 的移到左边、<i>dt</i> 移到右边直接积分（从初始膜厚 <i>x</i><sub>i</sub> 积到最终膜厚 <i>x</i>，时间从 0 到 <i>t</i>）：
+          <div class="formula" style="margin:8px 0;">
+            <span>∫<sub><i>x</i><sub>i</sub></sub><sup><i>x</i></sup> (<i>A</i> + 2<i>u</i>) <i>du</i> = ∫<sub>0</sub><sup><i>t</i></sup> <i>B dt</i></span>
+            <span class="sep">⇒</span>
+            <span><b><i>x</i><sup>2</sup> + <i>Ax</i> = <i>x</i><sub>i</sub><sup>2</sup> + <i>Ax</i><sub>i</sub> + <i>Bt</i></b></span>
+          </div>
+          • <b>已知膜厚求时间：</b>直接移项除 <i>B</i> ⇒ <b><i>t</i> = (<i>x</i><sup>2</sup> + <i>Ax</i> − <i>x</i><sub>i</sub><sup>2</sup> − <i>Ax</i><sub>i</sub>) / <i>B</i></b>。<br>
+          • <b>已知时间求膜厚：</b>定义等效初始时间 <b><i>τ</i> = (<i>x</i><sub>i</sub><sup>2</sup> + <i>Ax</i><sub>i</sub>) / <i>B</i></b>（含义：若用本段工艺从零开始长，长出旧膜 <i>x</i><sub>i</sub> 相当于花了多久），解一元二次方程取正根 ⇒ <b><i>x</i> = [√(<i>A</i><sup>2</sup> + 4<i>B</i>(<i>t</i> + <i>τ</i>)) − <i>A</i>] / 2</b>。<br>
+          • <b>多步氧化（改温度或干氧换湿氧）怎么算？</b>第一步结束后的总膜厚直接作为第二步的 <i>x</i><sub>i</sub>，<b>用第二步的新常数 <i>A</i><sub>2</sub>、<i>B</i><sub>2</sub> 重新计算等效时间 <i>τ</i><sub>2</sub></b>！
+        </div>
+
+        <div class="formula">
+          <span><i>t</i> = <span class="frac"><span><i>x</i><sup>2</sup> + <i>Ax</i> − <i>x</i><sub>i</sub><sup>2</sup> − <i>Ax</i><sub>i</sub></span><span><i>B</i></span></span></span>
+          <span class="sep">｜</span>
+          <span><i>x</i> = <span class="frac"><span><span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body"><i>A</i><sup>2</sup> + 4<i>B</i>(<i>t</i> + <i>τ</i>)</span></span> − <i>A</i></span><span>2</span></span></span>
+          <span class="sep">｜</span>
+          <span>薄氧线性：<i>x</i> ≈ (<span class="frac"><span><i>B</i></span><span><i>A</i></span></span>)<i>t</i></span>
+          <span class="sep">｜</span>
+          <span>厚氧抛物线：<i>x</i> ≈ <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body"><i>Bt</i></span></span></span>
+        </div>
+
+        <div class="pitfall">
+          <b>两个丢分重灾区：</b>① <b>单位换算：</b>1 Å（埃）= 0.1 nm = 10<sup>−4</sup> μm ⇒ <b>1000 Å = 0.10 μm</b>；② <b>别乱套近似：</b>只要 2<i>x</i> 和 <i>A</i> 在同一数量级（过渡区），线性与抛物线误差都极大，<b>必须用完整二次方程！</b>
+        </div>
+
+        <div class="exam-box">
+          <span class="blk-lbl">第 3 次作业第 5 题 + 封测第 5 章 Slide 61 选做题全解</span>
+          <ol class="steps-ol">
+            <li><b>作业 3-5（1000 ℃ 干氧，长 1000 Å，<i>x</i><sub>i</sub>=0）：</b><i>A</i>=0.165 μm，<i>B</i>=1.95×10<sup>−4</sup> μm<sup>2</sup>/min。先换单位 <i>x</i>=0.10 μm（2<i>x</i>/<i>A</i>=1.21，过渡区用完整式）⇒ <i>t</i> = (0.10<sup>2</sup> + 0.165×0.10)/(1.95×10<sup>−4</sup>) = <b>135.90 min ≈ 2.26 h</b>（直接用 135.897/60，不要先四舍五入再除得到 2.27 h！）。</li>
+            <li><b>Slide 61 第 4 题（给定线性区）：</b><i>x</i> = (<i>B</i>/<i>A</i>)<i>t</i> = 0.02×3 = <b>0.060 μm = 60 nm</b>。</li>
+            <li><b>Slide 61 第 5 题（<i>A</i>=0.2, <i>B</i>=0.01, <i>t</i>=2 h, <i>x</i><sub>i</sub>=0）：</b><i>x</i><sup>2</sup> + 0.2<i>x</i> = 0.02 ⇒ 取正根 <b><i>x</i> = 0.0732 μm</b>。</li>
+            <li><b>Slide 61 第 6 题（<i>A</i>=0.4, <i>B</i>=0.05, <i>t</i>=4 h, <i>x</i><sub>i</sub>=0）：</b><i>x</i><sup>2</sup> + 0.4<i>x</i> = 0.20 ⇒ <b><i>x</i> = 0.2899 μm</b>；此时 2<i>x</i> = 0.5798 &gt; <i>A</i> = 0.4，扩散项占比更大但仍在过渡区，仍必须用完整式。</li>
+          </ol>
+        </div>
+
+        <div class="calc-box">
+          <div class="calc-head">
+            <b>交互验算器：Deal-Grove 热氧化计算器（支持一键载入全部作业题）</b>
+            <div class="preset-row">
+              <button type="button" class="btn btn-plain" id="oxPre1">作业 3-5 (2.26 h)</button>
+              <button type="button" class="btn btn-plain" id="oxPre2">Slide 61 第 5 题</button>
+              <button type="button" class="btn btn-plain" id="oxPre3">Slide 61 第 6 题</button>
+            </div>
+          </div>
+          <div class="calc-row">
+            <label>求解模式
+              <select id="oxMode">
+                <option value="time">已知目标膜厚 x → 求时间 t</option>
+                <option value="thick">已知时间 t → 求膜厚 x</option>
+              </select>
+            </label>
+            <label>A (μm)<input type="number" step="any" id="oxA" value="0.165" /></label>
+            <label>B (μm²/单位时间)<input type="number" step="any" id="oxB" value="0.000195" /></label>
+            <label>初始膜厚 x<sub>i</sub> (μm)<input type="number" step="any" id="oxXi" value="0" /></label>
+            <label id="oxTargetLabel">目标膜厚 x (μm)<input type="number" step="any" id="oxVal" value="0.1" /></label>
+          </div>
+          <button type="button" class="btn" id="oxCalcBtn">立即计算并对比近似误差</button>
+          <div class="calc-out" id="oxOut">点击按钮或上方预设按钮查看精确解、线性/抛物线近似误差与控制环节判定。</div>
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch4_slide_025.jpg" data-cap="制造第4章 Slide 25：热氧化三步动力学">看 Slide 25</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch4_slide_029.jpg" data-cap="制造第4章 Slide 29：Deal-Grove 模型">看 Slide 29</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch5_slide_061.jpg" data-cap="封测第5章 Slide 61：选做复习题 4–7">看补充题 Slide 61</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 4：光刻计算 ==================== -->
+      <section class="card" id="mfg-litho-calc">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-warn">高频计算方向 ②</span><span class="badge b-mfg">制造第 2 章 · p.26–30 / p.51</span></div>
+            <h2>计算方向 ②：光刻分辨率 CD、浸没式 NA 与曝光容忍度 EL</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="mfg-litho-calc">标记已掌握 ✓</button>
+        </div>
+
+        <div class="intuition">
+          <span class="blk-lbl">投影仪 + 加水变清晰</span><br>
+          光穿过微小的掩模缝隙时会发生<b>衍射</b>（光线散开，细节藏在高阶衍射角里）。投影物镜必须把这些散开的衍射光收进来才能印出清晰线条！想把线宽 <b>CD</b> 做得更细：要么换<b>波长 <i>λ</i> 更短的光</b>（365 nm → 193 nm DUV → 13.5 nm EUV），要么提高物镜的<b>数值孔径 <i>NA</i> = <i>n</i><sub>0</sub> sin<i>α</i></b>（浸没式光刻在镜头和硅片间充纯水，折射率 <i>n</i><sub>0</sub> 从空气的 1.0 跃升到水的 <b>1.44</b>，等价于收进了更多细节光！）。
+        </div>
+
+        <!-- SVG 5: 浸没式光刻 + 思考题 11 EL 图解 + 正负胶对比 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 242" aria-label="浸没式光刻原理、思考题11曝光容忍度EL曲线与正负胶对比三联图">
+            <defs>
+              <marker id="al-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#334155"/>
+              </marker>
+              <marker id="al-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#dc2626"/>
+              </marker>
+            </defs>
+
+            <!-- Panel 1: Immersion Lithography -->
+            <rect x="8" y="8" width="234" height="226" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+            <text x="125" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">① 浸没式光刻（增大 NA）</text>
+            <!-- Mask -->
+            <rect x="46" y="42" width="52" height="10" fill="#334155"/>
+            <rect x="114" y="42" width="22" height="10" fill="#334155"/>
+            <rect x="152" y="42" width="52" height="10" fill="#334155"/>
+            <text x="125" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">掩模版 (周期 p = 2·CD)</text>
+            <!-- Lens -->
+            <ellipse cx="125" cy="106" rx="64" ry="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="125" y="110" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">投影物镜</text>
+            <!-- Water layer -->
+            <rect x="52" y="128" width="146" height="40" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+            <!-- Rays -->
+            <line x1="74" y1="124" x2="125" y2="176" stroke="#dc2626" stroke-width="1.6"/>
+            <line x1="176" y1="124" x2="125" y2="176" stroke="#dc2626" stroke-width="1.6"/>
+            <line x1="125" y1="124" x2="125" y2="176" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <rect x="76" y="137" width="98" height="18" rx="9" fill="#ffffff" fill-opacity="0.88"/>
+            <text x="125" y="150" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0369a1">纯水层 n<tspan dy="2" font-size="8">0</tspan><tspan dy="-2"> ≈ 1.44</tspan></text>
+            <text x="148" y="170" font-size="10.5" font-weight="800" fill="#b91c1c">α</text>
+            <!-- Wafer -->
+            <rect x="34" y="176" width="182" height="14" fill="#64748b"/>
+            <text x="125" y="187" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">光刻胶 + 硅片</text>
+            <text x="125" y="210" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">NA = n<tspan dy="2" font-size="8">0</tspan><tspan dy="-2"> sinα ↑ ⇒ CD ↓</tspan></text>
+            <text x="125" y="226" text-anchor="middle" font-size="10.2" fill="#475569">等效波长缩为 λ/n<tspan dy="2" font-size="7.5">0</tspan><tspan dy="-2"> ≈ 134 nm</tspan></text>
+
+            <!-- Panel 2: Problem 11 EL Diagram -->
+            <rect x="254" y="8" width="272" height="226" rx="12" fill="#fff" stroke="#cbd5e1"/>
+            <text x="390" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">② 思考题 11：EL = ΔE / E<tspan dy="2" font-size="9">0</tspan></text>
+            <!-- Axes -->
+            <line x1="302" y1="184" x2="508" y2="184" stroke="#334155" stroke-width="1.5" marker-end="url(#al-k)"/>
+            <line x1="302" y1="184" x2="302" y2="48" stroke="#334155" stroke-width="1.5" marker-end="url(#al-k)"/>
+            <text x="510" y="198" text-anchor="end" font-size="10.5" font-weight="700">曝光量 E</text>
+            <text x="296" y="55" text-anchor="end" font-size="10.5" font-weight="700">CD(nm)</text>
+
+            <!-- Tolerance band 81..99 nm -->
+            <rect x="303" y="76" width="194" height="72" fill="#dcfce7" opacity="0.55"/>
+            <line x1="302" y1="76" x2="497" y2="76" stroke="#15803d" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="302" y1="112" x2="497" y2="112" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="302" y1="148" x2="497" y2="148" stroke="#15803d" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="297" y="80" text-anchor="end" font-size="10" font-weight="800" fill="#15803d">99</text>
+            <text x="297" y="116" text-anchor="end" font-size="10" font-weight="800" fill="#0f172a">90</text>
+            <text x="297" y="152" text-anchor="end" font-size="10" font-weight="800" fill="#15803d">81</text>
+
+            <!-- Slope line (CD decreases with E for positive resist) -->
+            <line x1="336" y1="58" x2="466" y2="170" stroke="#1d4ed8" stroke-width="2.6"/>
+            <circle cx="358" cy="76" r="3.5" fill="#dc2626"/>
+            <circle cx="400" cy="112" r="4" fill="#1d4ed8"/>
+            <circle cx="442" cy="148" r="3.5" fill="#dc2626"/>
+            <line x1="358" y1="76" x2="358" y2="184" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <line x1="400" y1="112" x2="400" y2="184" stroke="#1d4ed8" stroke-width="1.1" stroke-dasharray="3 2"/>
+            <line x1="442" y1="148" x2="442" y2="184" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <text x="400" y="198" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">E<tspan dy="2" font-size="8">0</tspan><tspan dy="-2">=25</tspan></text>
+
+            <!-- Delta E dimension -->
+            <line x1="362" y1="168" x2="438" y2="168" stroke="#dc2626" stroke-width="1.8" marker-start="url(#al-r)" marker-end="url(#al-r)"/>
+            <text x="400" y="162" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b91c1c">ΔE = 3</text>
+            <text x="462" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">斜率 6 nm</text>
+            <text x="462" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">/(mJ/cm²)</text>
+            <text x="390" y="220" text-anchor="middle" font-size="11.2" font-weight="800" fill="#14532d">总宽 18 nm ÷ 6 = 3 ⇒ EL = 3/25 = 12%</text>
+
+            <!-- Panel 3: Positive vs Negative Resist -->
+            <rect x="538" y="8" width="234" height="226" rx="12" fill="#fafaff" stroke="#ddd6fe"/>
+            <text x="655" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#4c1d95">③ 正胶 vs 负胶（必考！）</text>
+            <!-- UV + Mask -->
+            <text x="655" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">▼ ▼ ▼ UV 光照 ▼ ▼ ▼</text>
+            <rect x="562" y="54" width="52" height="10" fill="#334155"/>
+            <rect x="696" y="54" width="52" height="10" fill="#334155"/>
+            <rect x="614" y="54" width="82" height="10" fill="#fef08a" opacity="0.5"/>
+            <text x="655" y="76" text-anchor="middle" font-size="10" fill="#64748b">中间透光，两侧遮光</text>
+
+            <!-- Positive resist result -->
+            <text x="554" y="98" font-size="11.2" font-weight="800" fill="#1d4ed8">正胶（见光溶解去掉）：</text>
+            <rect x="562" y="104" width="52" height="18" fill="#60a5fa" stroke="#1d4ed8"/>
+            <rect x="696" y="104" width="52" height="18" fill="#60a5fa" stroke="#1d4ed8"/>
+            <rect x="562" y="122" width="186" height="14" fill="#94a3b8"/>
+            <text x="655" y="117" text-anchor="middle" font-size="10" font-weight="800" fill="#b91c1c">被洗掉</text>
+
+            <!-- Negative resist result -->
+            <text x="554" y="160" font-size="11.2" font-weight="800" fill="#6d28d9">负胶（见光交联留下）：</text>
+            <rect x="614" y="166" width="82" height="18" fill="#a78bfa" stroke="#5b21b6"/>
+            <rect x="562" y="184" width="186" height="14" fill="#94a3b8"/>
+            <text x="655" y="179" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">留下来</text>
+            <text x="655" y="220" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">正胶分辨率高，是先进制程主力</text>
+          </svg>
+          <div class="fig-cap"><b>图 4-1：</b>一图掌握第 2 章全部计算与概念核心。注意思考题 11 问的是<b>总曝光容忍度 EL（用总跨度 99−81=18 nm）</b>，答 <b>12%</b>，别漏乘 2 写成单侧 6%！</div>
+        </div>
+
+        <div class="formula">
+          <span>式 (2-1-1)：<i>n</i><sub>0</sub> <i>p</i> sin<i>α</i> = <i>p·NA</i> = <i>mλ</i>，<i>NA</i> = <i>n</i><sub>0</sub> sin<i>α</i></span>
+          <span class="sep">｜</span>
+          <span>式 (2-1-2)：<b><i>CD</i> = <span class="frac"><span><i>k</i><sub>1</sub> <i>λ</i></span><span><i>NA</i></span></span></b></span>
+          <span class="sep">｜</span>
+          <span>式 (2-1-6)：<b><i>EL</i> = <span class="frac"><span>Δ<i>E</i></span><span><i>E</i><sub>0</sub></span></span> × 100%</b></span>
+        </div>
+
+        <div class="exam-box">
+          <span class="blk-lbl">老师点名思考题 11 规范解（教材 p.51–52）</span><br>
+          目标线宽 90 nm，允许误差 ±10%，斜率绝对值 6 nm/(mJ/cm<sup>2</sup>)，最佳曝光能量 <i>E</i><sub>0</sub> = 25 mJ/cm<sup>2</sup>：<br>
+          ① 线宽上下界：81 nm ～ 99 nm ⇒ 允许总宽度 = 99 − 81 = <b>18 nm</b>；<br>
+          ② 曝光能量允许总跨度：Δ<i>E</i> = 18 ÷ 6 = <b>3 mJ/cm<sup>2</sup></b>（写成中心对称即 25 ± 1.5 mJ/cm<sup>2</sup>）；<br>
+          ③ <b><i>EL</i> = (3 / 25) × 100% = <span class="big-num">12%</span></b>。（工艺窗口中，横向看焦深 DOF、纵向看曝光量范围 EL，多图形取窗口重叠区。）
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch2_slide_013.jpg" data-cap="制造第2章 Slide 13：分辨率 CD 与 NA">看 Slide 13</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch2_slide_018.jpg" data-cap="制造第2章 Slide 18：曝光容忍度 EL">看 Slide 18</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch2_slide_020.jpg" data-cap="制造第2章 Slide 20：DOF 与 EL 工艺窗口">看 Slide 20</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 5：两步热扩散计算 ==================== -->
+      <section class="card" id="mfg-diff">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-warn">高频计算方向 ③</span><span class="badge b-mfg">制造第 5 章 · p.100–103</span></div>
+            <h2>计算方向 ③：两步热扩散（预淀积 erfc vs 再分布高斯 + 结深计算）</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="mfg-diff">标记已掌握 ✓</button>
+        </div>
+
+        <div class="intuition">
+          <span class="blk-lbl">“滴墨水”一秒懂两步扩散的区别</span><br>
+          • <b>第一步 · 预淀积（恒定表面源）：</b>开着墨水龙头一直往硅表面灌，表面浓度死死钉在固溶度 <i>C</i><sub>s</sub>，越泡越深、总杂质数 <i>Q</i> 越囤越多。<br>
+          • <b>第二步 · 再分布（有限源）：</b>关掉墨水龙头，只加热把刚囤进来的那批固定总量 <i>Q</i> 往深处推！因为总量 <i>Q</i> 守恒（曲线下面积不变），所以<b>越往深处晕开，表面峰值浓度 <i>C</i><sub>s2</sub> 一定会越降越低</b>，同时结深 <i>x</i><sub>j2</sub> 越推越深！<br>
+          • <b>什么是结深 <i>x</i><sub>j</sub>？</b>往 P 型硅（底色浓度 <i>C</i><sub>B</sub>）里扩散 N 型磷，在深度 <i>x</i><sub>j</sub> 处磷浓度刚好降到等于本底硼浓度 <b><i>C</i>(<i>x</i><sub>j</sub>) = <i>C</i><sub>B</sub></b>，这里就是 PN 结分界线！
+        </div>
+
+        <!-- SVG 6: 两步热扩散浓度分布曲线对比图 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 236" aria-label="两步热扩散预淀积erfc与再分布高斯浓度分布对比图">
+            <defs>
+              <marker id="ad-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#334155"/>
+              </marker>
+            </defs>
+
+            <!-- Left: Step 1 Predep (erfc) -->
+            <rect x="8" y="8" width="374" height="220" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+            <text x="195" y="29" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">① 预淀积（恒定表面源 · erfc 分布）</text>
+            <line x1="60" y1="184" x2="358" y2="184" stroke="#334155" stroke-width="1.6" marker-end="url(#ad-k)"/>
+            <line x1="60" y1="184" x2="60" y2="46" stroke="#334155" stroke-width="1.6" marker-end="url(#ad-k)"/>
+            <text x="360" y="198" text-anchor="end" font-size="11" font-weight="700">深度 x</text>
+            <text x="54" y="54" text-anchor="end" font-size="10.5" font-weight="700">浓度 C</text>
+
+            <!-- Fixed C_s point -->
+            <circle cx="60" cy="68" r="4.2" fill="#dc2626"/>
+            <text x="52" y="72" text-anchor="end" font-size="11" font-weight="900" fill="#b91c1c">C<tspan dy="2" font-size="8">s</tspan></text>
+            <!-- Background C_B line -->
+            <line x1="60" y1="152" x2="348" y2="152" stroke="#15803d" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <text x="52" y="156" text-anchor="end" font-size="11" font-weight="800" fill="#15803d">C<tspan dy="2" font-size="8">B</tspan></text>
+            <text x="346" y="146" text-anchor="end" font-size="10" font-weight="700" fill="#15803d">衬底本底浓度 C<tspan dy="2" font-size="7.5">B</tspan></text>
+
+            <!-- Two erfc curves (t_a < t_b) -->
+            <path d="M60 68 C94 74 114 146 156 178" fill="none" stroke="#93c5fd" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M60 68 C118 72 152 142 230 180 L60 180 Z" fill="#bfdbfe" opacity="0.45"/>
+            <path d="M60 68 C118 72 152 142 230 180" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+            <!-- x_j1 intersection -->
+            <circle cx="174" cy="152" r="4" fill="#dc2626"/>
+            <line x1="174" y1="152" x2="174" y2="184" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <text x="174" y="199" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">x<tspan dy="2" font-size="8.5">j1</tspan></text>
+            <text x="108" y="142" text-anchor="middle" font-size="10.8" font-weight="800" fill="#1e3a8a">面积 = 剂量 Q</text>
+            <text x="242" y="88" font-size="10.8" font-weight="700" fill="#1d4ed8">表面 C<tspan dy="2" font-size="8">s</tspan><tspan dy="-2"> 固定不变</tspan></text>
+            <text x="242" y="106" font-size="10.5" fill="#475569">时间越长，Q 越大</text>
+            <text x="195" y="218" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1e3a8a">Q = 2C<tspan dy="2" font-size="8">s</tspan><tspan dy="-2">L</tspan><tspan dy="2" font-size="8">1</tspan><tspan dy="-2">/√π ｜ x</tspan><tspan dy="2" font-size="8">j1</tspan><tspan dy="-2"> = 2L</tspan><tspan dy="2" font-size="8">1</tspan><tspan dy="-2">·erfc</tspan><tspan dy="-3" font-size="8">−1</tspan><tspan dy="3">(C</tspan><tspan dy="2" font-size="8">B</tspan><tspan dy="-2">/C</tspan><tspan dy="2" font-size="8">s</tspan><tspan dy="-2">)</tspan></text>
+
+            <!-- Right: Step 2 Drive-in (Gaussian) -->
+            <rect x="398" y="8" width="374" height="220" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+            <text x="585" y="29" text-anchor="middle" font-size="13.5" font-weight="800" fill="#14532d">② 再分布（有限源 · 高斯分布，Q 守恒！）</text>
+            <line x1="450" y1="184" x2="748" y2="184" stroke="#334155" stroke-width="1.6" marker-end="url(#ad-k)"/>
+            <line x1="450" y1="184" x2="450" y2="46" stroke="#334155" stroke-width="1.6" marker-end="url(#ad-k)"/>
+            <text x="750" y="198" text-anchor="end" font-size="11" font-weight="700">深度 x</text>
+            <text x="444" y="54" text-anchor="end" font-size="10.5" font-weight="700">浓度 C</text>
+
+            <!-- Background C_B -->
+            <line x1="450" y1="152" x2="738" y2="152" stroke="#15803d" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <text x="442" y="156" text-anchor="end" font-size="11" font-weight="800" fill="#15803d">C<tspan dy="2" font-size="8">B</tspan></text>
+
+            <!-- Original thin predep dashed -->
+            <path d="M450 64 C478 72 496 144 522 180" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <text x="488" y="64" font-size="9.8" fill="#64748b">原预淀积层</text>
+
+            <!-- Gaussian drive-in curve: lower peak C_s2, deeper x_j2 -->
+            <path d="M450 98 C545 98 612 138 712 182 L450 182 Z" fill="#bbf7d0" opacity="0.55"/>
+            <path d="M450 98 C545 98 612 138 712 182" fill="none" stroke="#15803d" stroke-width="3"/>
+            <circle cx="450" cy="98" r="4.2" fill="#b45309"/>
+            <text x="442" y="102" text-anchor="end" font-size="11" font-weight="900" fill="#b45309">C<tspan dy="2" font-size="8">s2</tspan></text>
+            <!-- Down arrow showing C_s drops -->
+            <line x1="460" y1="68" x2="460" y2="92" stroke="#dc2626" stroke-width="1.8"/>
+            <polygon points="460,96 456,88 464,88" fill="#dc2626"/>
+
+            <!-- x_j2 intersection -->
+            <circle cx="634" cy="152" r="4.2" fill="#dc2626"/>
+            <line x1="634" y1="152" x2="634" y2="184" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <text x="634" y="199" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">x<tspan dy="2" font-size="8.5">j2</tspan><tspan dy="-2"> (更深!)</tspan></text>
+
+            <text x="634" y="88" text-anchor="middle" font-size="10.8" font-weight="800" fill="#b45309">表面浓度 C<tspan dy="2" font-size="8">s2</tspan><tspan dy="-2"> 必然下降！</tspan></text>
+            <text x="634" y="105" text-anchor="middle" font-size="10.5" fill="#14532d">面积 Q 保持不变，往深处摊平</text>
+            <text x="585" y="218" text-anchor="middle" font-size="10.8" font-weight="700" fill="#14532d">C<tspan dy="2" font-size="8">s2</tspan><tspan dy="-2"> = Q/(√π·L</tspan><tspan dy="2" font-size="8">2</tspan><tspan dy="-2">) ｜ x</tspan><tspan dy="2" font-size="8">j2</tspan><tspan dy="-2"> = 2L</tspan><tspan dy="2" font-size="8">2</tspan><tspan dy="-2">√[ln(C</tspan><tspan dy="2" font-size="8">s2</tspan><tspan dy="-2">/C</tspan><tspan dy="2" font-size="8">B</tspan><tspan dy="-2">)]</tspan></text>
+          </svg>
+          <div class="fig-cap"><b>图 5-1：</b>两步热扩散浓度分布与结深物理含义（对应制造第 5 章 Slide 27）。考场高频陷阱：第二步算结深 <i>x</i><sub>j2</sub> 时，对数里必须用降低后的 <b><i>C</i><sub>s2</sub></b>，千万不能套第一步的 <i>C</i><sub>s</sub>！</div>
+        </div>
+
+        <div class="formula">
+          <span>菲克第一定律：<i>J</i> = −<i>D</i> ∂<i>C</i>/∂<i>x</i></span>
+          <span class="sep">｜</span>
+          <span>式 (5-2-14) 扩散系数：<b><i>D</i> = <i>D</i><sub>0</sub> exp(−Δ<i>E</i> / <i>kT</i>)</b></span>
+          <span class="sep">｜</span>
+          <span>特征扩散尺度：<b><i>L</i> = √(<i>Dt</i>)</b></span>
+        </div>
+
+        <div class="exam-box">
+          <span class="blk-lbl">第 4 次作业第 4 题完整验算（记住这 4 个单位换算！）</span><br>
+          题意：p-Si（0.3 Ω·cm），磷预淀积 975 ℃ / 30 min，再分布 1100 ℃ / 50 min。教材 p.101 磷行查得 <i>D</i><sub>0</sub>=10.5 cm<sup>2</sup>/s，Δ<i>E</i>=3.69 eV。（演示沿用作业读数 <i>C</i><sub>B</sub>=6.0×10<sup>16</sup>、<i>C</i><sub>s</sub>=8.5×10<sup>20</sup> cm<sup>−3</sup>，考场以题给值为准。）
+          <ol class="steps-ol">
+            <li><b>统一单位（错一个全题崩！）：</b>温度 <b>K = ℃ + 273.15</b> ⇒ <i>T</i><sub>1</sub> = 1248.15 K，<i>T</i><sub>2</sub> = 1373.15 K；时间 <b>s = min × 60</b> ⇒ <i>t</i><sub>1</sub> = 1800 s，<i>t</i><sub>2</sub> = 3000 s；玻尔兹曼常数 <b><i>k</i> = 8.617×10<sup>−5</sup> eV/K</b>。</li>
+            <li><b>求扩散系数：</b><i>D</i><sub>1</sub> = 10.5·e<sup>−3.69/(8.617×10<sup>−5</sup>×1248.15)</sup> = <b>1.322×10<sup>−14</sup> cm<sup>2</sup>/s</b>；同理 <i>D</i><sub>2</sub> = <b>3.003×10<sup>−13</sup> cm<sup>2</sup>/s</b>（温度只高 125 ℃，<i>D</i> 暴涨 23 倍！所以高温比拉长时间更有效）。</li>
+            <li><b>第一步（预淀积）：</b><i>L</i><sub>1</sub> = √(<i>D</i><sub>1</sub><i>t</i><sub>1</sub>) = 4.878×10<sup>−6</sup> cm；比值 <i>C</i><sub>B</sub>/<i>C</i><sub>s</sub> = 7.06×10<sup>−5</sup>，查表 erfc<sup>−1</sup>(7.06×10<sup>−5</sup>) ≈ 2.810（若只有 erf 表，查 1−比值）⇒ <b><i>x</i><sub>j1</sub> = 2<i>L</i><sub>1</sub>×2.810 ≈ 0.274 μm</b>，总剂量 <b><i>Q</i> = 2<i>C</i><sub>s</sub><i>L</i><sub>1</sub>/√π ≈ 4.68×10<sup>15</sup> cm<sup>−2</sup></b>。</li>
+            <li><b>第二步（再分布）：</b><i>L</i><sub>2</sub> = √(<i>D</i><sub>2</sub><i>t</i><sub>2</sub>) = 3.001×10<sup>−5</sup> cm ⇒ 新表面浓度 <b><i>C</i><sub>s2</sub> = <i>Q</i>/(√π·<i>L</i><sub>2</sub>) ≈ 8.79×10<sup>19</sup> cm<sup>−3</sup></b>，结深 <b><i>x</i><sub>j2</sub> = 2<i>L</i><sub>2</sub>√ln(<i>C</i><sub>s2</sub>/<i>C</i><sub>B</sub>) ≈ 1.62 μm</b>（最后 cm 换 μm 乘 <b>10<sup>4</sup></b>！）。</li>
+          </ol>
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch5_slide_016.jpg" data-cap="制造第5章 Slide 16：菲克第一、第二定律">看 Slide 16</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch5_slide_022.jpg" data-cap="制造第5章 Slide 22：扩散系数与温度">看 Slide 22</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch5_slide_027.jpg" data-cap="制造第5章 Slide 27：恒定源与有限源扩散方程">看 Slide 27</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 6：制造第 1 章 ==================== -->
+      <section class="card" id="mfg-ch1">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-mfg">制造第 1 章 · 书外红框补充</span></div>
+            <h2>单晶硅红框参数、CZ / MCZ / FZ 生长法、硅片加工与气相外延</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="mfg-ch1">标记已掌握 ✓</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-box">
+            <h4>单晶硅必背特性（PPT 红框数字！）</h4>
+            <ul>
+              <li>晶体结构：<b>金刚石型</b>（共价键，硬而脆、各向异性）</li>
+              <li>熔点 <b>1417 ℃</b>｜莫氏硬度 <b>7.0</b>｜<b>间接带隙 1.12 eV</b>（因此硅发光效率极低，不能直接做激光器）</li>
+              <li>密度 <b>2.33 g/cm<sup>3</sup></b>｜热导率 <b>1.50 W/(cm·℃)</b>｜热膨胀系数 <b>2.5×10<sup>−6</sup> ℃<sup>−1</sup></b></li>
+              <li>晶体缺陷四分类：<b>点缺陷</b>（空位/间隙）、<b>线缺陷</b>（位错）、<b>面缺陷</b>（层错/晶界）、<b>体缺陷</b>（沉淀/空洞）。</li>
+            </ul>
+          </div>
+          <div class="mini-box">
+            <h4>CZ 缩颈原理、硅片 11 步与气相外延</h4>
+            <ul>
+              <li><b>籽晶：</b>单晶“种子”，插进硅液引导整根晶棒按相同<b>晶向</b>生长。</li>
+              <li><b>引晶 → 缩颈：</b>先高速拉出细长“细颈”，让籽晶带下来的位错倾斜延伸并<b>终止在细颈外表面</b>，之后再放肩、等径、收尾得到<b>无位错单晶</b>！</li>
+              <li><b>硅片加工 11 步：</b>切断、滚磨、定晶向（前 3 步合称<b>整形</b>）→ 切片 → 倒角 → 研磨 → 腐蚀 → 抛光 → 清洗 → 检验 → 封装（包装）。</li>
+              <li><b>气相外延（VPE）表面 4 步：</b>反应气体<b>吸附 → 分解 → 表面迁移</b>（找到晶格位置长齐）→ 副产物<b>解吸</b>。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>生长方法</th><th>坩埚与核心机制</th><th>优点 / 缺点与应用场景</th></tr></thead>
+            <tbody>
+              <tr><td><b>CZ（直拉法）</b> <span class="badge b-hot">最核心</span></td><td>有石英坩埚，靠籽晶提拉旋转生长</td><td>工艺最成熟、能拉 300 mm 大直径（IC 绝对主力）；缺点是石英坩埚溶出带来氧/杂质污染。</td></tr>
+              <tr><td><b>MCZ（磁控直拉法）</b></td><td>有坩埚 + <b>外加磁场</b></td><td>磁场洛伦兹力抑制熔体热对流 ⇒ <b>氧含量低、掺杂更均匀</b>；缺点是磁场设备成本高。</td></tr>
+              <tr><td><b>FZ（悬浮区熔法）</b></td><td><b>无坩埚</b>，靠液体表面张力托住悬浮熔区</td><td><b>彻底免除坩埚污染、纯度极高</b>（功率器件/高阻硅）；缺点是直径受表面张力限制难做大。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch1_slide_035.jpg" data-cap="制造第1章 Slide 35：单晶硅红框物理参数">看红框 Slide 35</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch1_slide_060.jpg" data-cap="制造第1章 Slide 60：CZ / MCZ / FZ 对比">看 Slide 60</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch1_slide_096.jpg" data-cap="制造第1章 Slide 96：硅片加工完整流程">看 Slide 96</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch1_slide_136.jpg" data-cap="制造第1章 Slide 136：气相外延表面生长 4 步">看 Slide 136</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 7：制造第 2 章（流程与 OPC） ==================== -->
+      <section class="card" id="mfg-ch2">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-mfg">制造第 2 章 · 流程与计算光刻</span></div>
+            <h2>光刻完整流程（先曝光后显影！）、三大设备与光学邻近效应 OPC</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="mfg-ch2">标记已掌握 ✓</button>
+        </div>
+
+        <ul>
+          <li><b>完整 7 步流程（千万别把显影写到曝光前面！）：</b>硅片清洗烘干 → <b>涂胶</b>（高速旋转甩均匀）→ <b>软烘/前烘</b>（赶走溶剂防粘连）→ <b>对准曝光</b>（掩模图形投影进胶里）→ <b>曝光后烘焙（PEB）</b>（消除驻波效应）→ <b>显影冲洗</b>（溶解去掉多余胶）→ <b>坚膜/后烘</b>（硬化光刻胶，扛住下一步刻蚀！）。</li>
+          <li><b>三大核心对象：</b><b>掩模版</b>（带图形的光学底片，分二元掩模 BIM 与利用相位抵消增强对比度的相移掩模 PSM）、<b>光刻机</b>（核心成像曝光，含双工件台提高产率）、<b>匀胶显影机</b>（负责涂胶、烘焙和显影）。</li>
+          <li><b>光学邻近效应（OPE）与 OPC：</b>线条密到接近光波长时，相邻图形衍射相互干扰，直角会印成圆角、线端变短；<b>OPC（光学邻近修正）</b>就是提前在掩模版拐角加上“小耳朵/衬线”，经过光学模糊后刚好变成干脆利落的直角！</li>
+        </ul>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch2_slide_022.jpg" data-cap="制造第2章 Slide 22：光刻完整工艺流程">看 Slide 22</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch2_slide_048.jpg" data-cap="制造第2章 Slide 48：二元掩模与相移掩模">看 Slide 48</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch2_slide_054.jpg" data-cap="制造第2章 Slide 54：光学邻近效应与 OPC">看 Slide 54</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 8：制造第 3 章 刻蚀 ==================== -->
+      <section class="card" id="mfg-ch3">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-mfg">制造第 3 章 · 简答与小计算</span></div>
+            <h2>刻蚀工艺：各向同性钻蚀 vs RIE 各向异性、评价参数、BOE 与过刻</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="mfg-ch3">标记已掌握 ✓</button>
+        </div>
+
+        <!-- SVG 7A: 湿法钻蚀 vs 干法 RIE 对比图 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 198" aria-label="湿法各向同性钻蚀与干法RIE各向异性刻蚀对比图">
+            <defs>
+              <marker id="ae-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#1d4ed8"/>
+              </marker>
+            </defs>
+
+            <!-- Left: Wet Isotropic Undercut -->
+            <rect x="8" y="8" width="374" height="182" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+            <text x="195" y="29" text-anchor="middle" font-size="13.5" font-weight="800" fill="#991b1b">① 湿法刻蚀（各向同性 → 产生钻蚀 Under-cut！）</text>
+            <!-- Substrate -->
+            <rect x="34" y="132" width="322" height="24" fill="#94a3b8" stroke="#475569"/>
+            <text x="195" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">硅衬底（下层停止层）</text>
+            <!-- Film with curved undercut -->
+            <path d="M34 86 H134 Q102 96 116 132 H34 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+            <path d="M356 86 H256 Q288 96 274 132 H356 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+            <text x="70" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">SiO<tspan dy="2" font-size="8">2</tspan></text>
+            <!-- Photoresist overhang -->
+            <rect x="34" y="64" width="100" height="22" fill="#f59e0b" stroke="#b45309" stroke-width="1.6"/>
+            <rect x="256" y="64" width="100" height="22" fill="#f59e0b" stroke="#b45309" stroke-width="1.6"/>
+            <text x="84" y="79" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">光刻胶掩膜</text>
+            <!-- Undercut callout -->
+            <text x="195" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">← 药水向两侧乱挖 (钻蚀) →</text>
+            <text x="195" y="123" text-anchor="middle" font-size="10.2" fill="#7f1d1d">横向速率 r<tspan dy="2" font-size="8">L</tspan><tspan dy="-2"> ≈ 纵向速率 r</tspan><tspan dy="2" font-size="8">V</tspan></text>
+            <text x="195" y="177" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">优点：选择比极高、成本低；缺点：特征尺寸失真！</text>
+
+            <!-- Right: Dry RIE Anisotropic -->
+            <rect x="398" y="8" width="374" height="182" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+            <text x="585" y="29" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">② 干法 RIE 反应离子刻蚀（各向异性 → 陡直侧壁！）</text>
+            <!-- Ion bombardment arrows -->
+            <text x="585" y="48" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">等离子体离子垂直轰击 + 化学反应</text>
+            <line x1="548" y1="56" x2="548" y2="104" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ae-b)"/>
+            <line x1="585" y1="56" x2="585" y2="104" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ae-b)"/>
+            <line x1="622" y1="56" x2="622" y2="104" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ae-b)"/>
+            <!-- Substrate -->
+            <rect x="424" y="132" width="322" height="24" fill="#94a3b8" stroke="#475569"/>
+            <text x="585" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">硅衬底</text>
+            <!-- Vertical etched film -->
+            <rect x="424" y="86" width="100" height="46" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+            <rect x="646" y="86" width="100" height="46" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+            <!-- Photoresist -->
+            <rect x="424" y="64" width="100" height="22" fill="#f59e0b" stroke="#b45309" stroke-width="1.6"/>
+            <rect x="646" y="64" width="100" height="22" fill="#f59e0b" stroke="#b45309" stroke-width="1.6"/>
+            <text x="474" y="79" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">光刻胶掩膜</text>
+            <text x="585" y="121" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">侧壁近 90° 垂直</text>
+            <text x="585" y="177" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">兼具化学反应选择性 + 物理轰击方向性（先进主力）</text>
+          </svg>
+          <div class="fig-cap"><b>图 8-1：</b>为什么先进芯片必须用干法 RIE？因为线宽只有几纳米，湿法横向钻蚀会把整个线条直接掏空塌掉！</div>
+        </div>
+
+        <div class="formula">
+          <span>选择比：<b><i>S</i> = <i>r</i><sub>1</sub> / <i>r</i><sub>2</sub></b></span>
+          <span class="sep">｜</span>
+          <span>均匀性：<b><i>U</i> = (<i>R</i><sub>S</sub> − <i>R</i><sub>F</sub>) / (<i>R</i><sub>S</sub> + <i>R</i><sub>F</sub>)</b></span>
+          <span class="sep">｜</span>
+          <span>各向异性度：<b><i>A</i> = 1 − <i>r</i><sub>横向</sub> / <i>r</i><sub>纵向</sub></b></span>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-box">
+            <h4>BOE 缓冲液与过刻（Over-etch）</h4>
+            <ul>
+              <li><b>BOE（缓冲氧化物刻蚀液 = HF + NH<sub>4</sub>F）：</b>纯 HF 刻蚀 SiO<sub>2</sub> 时 H<sup>+</sup>/F<sup>−</sup> 越消耗越慢且容易掀翻光刻胶；加入 <b>NH<sub>4</sub>F</b> 当“后备仓库”不断补充 F<sup>−</sup>，维持 HF 有效浓度与刻蚀速率稳定！</li>
+              <li><b>过刻（Over-etch）：</b>芯片不同位置膜厚或刻蚀速度有偏差，为把慢区残膜彻底清干净而故意延长刻蚀时间；代价是先刻穿的区域下方底层会被多消耗、钻蚀加剧（所以需要高选择比！）。</li>
+            </ul>
+          </div>
+          <div class="exam-box" style="margin:0;">
+            <span class="blk-lbl">顺手练：第 2 次作业思考题 2（p.72）</span><br>
+            刻蚀时间 40 s，纵向刻深 80 nm、横向钻蚀 20 nm、光刻胶被消耗 5 nm：<br>
+            • 纵向速率 <i>r</i><sub>V</sub> = 80 / 40 = <b>2 nm/s</b>；<br>
+            • 横向速率 <i>r</i><sub>L</sub> = 20 / 40 = <b>0.5 nm/s</b>；<br>
+            • 方向性（各向异性）<i>A</i> = 1 − 0.5/2 = <b>0.75</b>；<br>
+            • 选择比（目标膜对光刻胶）<i>S</i> = 80 / 5 = <b>16</b>。
+          </div>
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch3_slide_009.jpg" data-cap="制造第3章 Slide 9：刻蚀评价参数与钻蚀">看 Slide 9</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch3_slide_033.jpg" data-cap="制造第3章 Slide 33：反应离子刻蚀 RIE">看 Slide 33</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 9：制造第 4 章（CVD/PVD/溅射） ==================== -->
+      <section class="card" id="mfg-ch4">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-mfg">制造第 4 章 · 非计算重点</span></div>
+            <h2>薄膜沉积：PVD vs CVD、射频溅射与磁控溅射的物理直觉</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="mfg-ch4">标记已掌握 ✓</button>
+        </div>
+
+        <!-- SVG 7B: 磁控溅射原理 + PVD 阴影效应 vs CVD 保形台阶覆盖 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 206" aria-label="磁控溅射原理图与PVD阴影效应对CVD台阶覆盖对比图">
+            <defs>
+              <marker id="af-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#dc2626"/>
+              </marker>
+            </defs>
+
+            <!-- Left: Magnetron Sputtering -->
+            <rect x="8" y="8" width="374" height="190" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="195" y="29" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">① 磁控溅射（磁场锁住电子大幅提速！）</text>
+            <!-- Magnets behind target -->
+            <rect x="86" y="42" width="44" height="18" fill="#ef4444" stroke="#991b1b"/>
+            <text x="108" y="55" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">N</text>
+            <rect x="173" y="42" width="44" height="18" fill="#3b82f6" stroke="#1e3a8a"/>
+            <text x="195" y="55" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">S</text>
+            <rect x="260" y="42" width="44" height="18" fill="#ef4444" stroke="#991b1b"/>
+            <text x="282" y="55" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">N</text>
+            <!-- Target -->
+            <rect x="64" y="60" width="262" height="18" fill="#64748b" stroke="#334155"/>
+            <text x="195" y="73" text-anchor="middle" font-size="10.8" font-weight="800" fill="#fff">阴极靶材（被 Ar⁺ 撞出金属原子）</text>
+            <!-- Magnetic field arcs trapping spiraling electrons -->
+            <path d="M108 78 Q151 124 195 78" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <path d="M195 78 Q238 124 282 78" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <!-- Spiraling electrons -->
+            <circle cx="136" cy="96" r="4" fill="#f59e0b"/>
+            <circle cx="164" cy="98" r="4" fill="#f59e0b"/>
+            <circle cx="226" cy="98" r="4" fill="#f59e0b"/>
+            <circle cx="254" cy="96" r="4" fill="#f59e0b"/>
+            <text x="195" y="118" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">电子被磁场锁在靶面附近打转 → 疯狂电离 Ar 气体！</text>
+            <!-- Sputtered atoms flying down -->
+            <line x1="150" y1="124" x2="150" y2="150" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="3 2"/>
+            <line x1="240" y1="124" x2="240" y2="150" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="3 2"/>
+            <!-- Wafer -->
+            <rect x="74" y="154" width="242" height="16" fill="#94a3b8" stroke="#475569"/>
+            <text x="195" y="166" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">硅片（接收溅射原子成膜）</text>
+            <text x="195" y="187" text-anchor="middle" font-size="10.8" fill="#1e3a8a" font-weight="700">效果：等离子体密度大增 → 溅射速率高、气压低、纯度高</text>
+
+            <!-- Right: PVD Shadowing vs CVD Conformal -->
+            <rect x="398" y="8" width="374" height="190" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="585" y="29" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">② 台阶覆盖：PVD 阴影效应 vs CVD 保形覆盖</text>
+
+            <!-- PVD subpanel -->
+            <text x="492" y="50" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">PVD（直线飞行→瓶颈/阴影）</text>
+            <path d="M418 82 H458 V142 H526 V82 H566 V160 H418 Z" fill="#cbd5e1" stroke="#475569"/>
+            <!-- Thick overhang on top corners, thin bottom/sidewalls -->
+            <path d="M418 68 H464 Q470 76 462 84 H458 V142 H454 V86 H418 Z" fill="#ef4444" opacity="0.8"/>
+            <path d="M566 68 H520 Q514 76 522 84 H526 V142 H530 V86 H566 Z" fill="#ef4444" opacity="0.8"/>
+            <rect x="470" y="136" width="44" height="6" fill="#ef4444" opacity="0.8"/>
+            <text x="492" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">沟槽口堆积</text>
+            <text x="492" y="128" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">侧壁极薄!</text>
+
+            <!-- CVD subpanel -->
+            <text x="678" y="50" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">CVD（气体钻入→均匀保形）</text>
+            <path d="M604 82 H644 V142 H712 V82 H752 V160 H604 Z" fill="#cbd5e1" stroke="#475569"/>
+            <!-- Uniform conformal coating -->
+            <path d="M604 70 H656 V130 H700 V70 H752 V82 H712 V142 H644 V82 H604 Z" fill="#22c55e" opacity="0.8"/>
+            <text x="678" y="112" text-anchor="middle" font-size="10.2" font-weight="800" fill="#14532d">侧壁/槽底</text>
+            <text x="678" y="126" text-anchor="middle" font-size="10.2" font-weight="800" fill="#14532d">厚度均匀!</text>
+
+            <text x="585" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">另记：射频（RF）溅射用交变电场防电荷堆积 → 可溅射绝缘靶材！</text>
+          </svg>
+          <div class="fig-cap"><b>图 9-1：</b>PVD（蒸发/溅射）原子像直线子弹一样飞下来，易被沟槽口挡住；CVD 是气体分子钻进沟槽各个角落发生化学反应，保形性好（ALD 原子层沉积更是极致均匀）。另记：<b>热氧化湿法比干法快</b>，因为 H<sub>2</sub>O 在 SiO<sub>2</sub> 中溶解度大且生成氢使氧化层疏松、扩散快！</div>
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch4_slide_034.jpg" data-cap="制造第4章 Slide 34：PVD 与 CVD 分类">看 Slide 34</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch4_slide_046.jpg" data-cap="制造第4章 Slide 46：射频溅射绝缘靶材">看 Slide 46</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch4_slide_048.jpg" data-cap="制造第4章 Slide 48：磁控溅射原理">看 Slide 48</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 10：制造第 5 章（注入与退火） ==================== -->
+      <section class="card" id="mfg-ch5">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-mfg">制造第 5 章 · 高频简答</span></div>
+            <h2>热扩散 vs 离子注入、沟道效应与退火的双重目的</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="mfg-ch5">标记已掌握 ✓</button>
+        </div>
+
+        <!-- SVG 7C: 离子注入损伤 → 热退火修复与替位激活 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 166" aria-label="离子注入晶格损伤与退火修复激活对比图">
+            <defs>
+              <marker id="ai-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#15803d"/>
+              </marker>
+            </defs>
+
+            <!-- Left: As-implanted damaged lattice -->
+            <rect x="10" y="10" width="332" height="146" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+            <text x="176" y="31" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b">刚离子注入完（高能轰击→晶格撞乱）</text>
+            <!-- Messy silicon atoms + interstitial dopants -->
+            <g fill="#94a3b8" stroke="#475569">
+              <circle cx="62" cy="64" r="8"/><circle cx="118" cy="58" r="8"/><circle cx="182" cy="70" r="8"/><circle cx="236" cy="56" r="8"/><circle cx="294" cy="66" r="8"/>
+              <circle cx="56" cy="108" r="8"/><circle cx="128" cy="116" r="8"/><circle cx="194" cy="102" r="8"/><circle cx="250" cy="114" r="8"/><circle cx="298" cy="106" r="8"/>
+            </g>
+            <!-- Interstitial dopant (red) stuck between atoms -->
+            <circle cx="150" cy="84" r="7" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+            <circle cx="216" cy="86" r="7" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+            <text x="176" y="144" text-anchor="middle" font-size="11.2" font-weight="700" fill="#b91c1c">红球(杂质)卡在缝隙里 → 不导电 + 晶格损伤！</text>
+
+            <!-- Arrow: Thermal Annealing -->
+            <line x1="348" y1="82" x2="424" y2="82" stroke="#15803d" stroke-width="3" marker-end="url(#ai-g)"/>
+            <text x="386" y="68" text-anchor="middle" font-size="12" font-weight="900" fill="#15803d">热退火</text>
+            <text x="386" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">(RTA 快退)</text>
+
+            <!-- Right: Annealed crystal with substitutional dopants -->
+            <rect x="434" y="10" width="336" height="146" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+            <text x="602" y="31" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d">退火后（晶格排齐 + 杂质替位激活！）</text>
+            <!-- Grid bonds -->
+            <line x1="484" y1="64" x2="720" y2="64" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="484" y1="108" x2="720" y2="108" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="484" y1="64" x2="484" y2="108" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="543" y1="64" x2="543" y2="108" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="602" y1="64" x2="602" y2="108" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="661" y1="64" x2="661" y2="108" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="720" y1="64" x2="720" y2="108" stroke="#cbd5e1" stroke-width="1.5"/>
+            <!-- Ordered Si atoms -->
+            <g fill="#60a5fa" stroke="#1d4ed8">
+              <circle cx="484" cy="64" r="8"/><circle cx="602" cy="64" r="8"/><circle cx="720" cy="64" r="8"/>
+              <circle cx="484" cy="108" r="8"/><circle cx="543" cy="108" r="8"/><circle cx="602" cy="108" r="8"/><circle cx="720" cy="108" r="8"/>
+            </g>
+            <!-- Substitutional active dopants -->
+            <circle cx="543" cy="64" r="8" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+            <circle cx="661" cy="108" r="8" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+            <text x="602" y="144" text-anchor="middle" font-size="11.2" font-weight="700" fill="#14532d">① 修复晶格损伤 ② 杂质进入替位发挥电活性！</text>
+          </svg>
+          <div class="fig-cap"><b>图 10-1：</b>简答必背题！同时记住权衡：退火温度过高或时间过长会让掺杂轮廓过度展宽（热预算超标），所以现代工艺常用快速热退火（RTA）。</div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>对比维度</th><th>热扩散</th><th>离子注入（现代芯片主力）</th></tr></thead>
+            <tbody>
+              <tr><td>温度与机制</td><td>高温（900–1200 ℃）靠热运动扩散，<b>表面浓度最高</b></td><td>常温用高压电场把离子打入硅片，<b>峰值在硅内部（高斯分布）</b></td></tr>
+              <tr><td>控制精度</td><td>剂量和结深控制较粗，有明显横向扩散</td><td><b>剂量（看束流积分）和结深（看加速能量）极精确</b>，横向展宽小</td></tr>
+              <tr><td>特有问题</td><td>高温热预算大、不能穿过已做好的金属层</td><td><b>晶格损伤（需退火）</b> + <b>沟道效应</b>（顺晶格缝隙钻太深，常靠硅片倾斜 7° 抑制）</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch5_slide_069.jpg" data-cap="制造第5章 Slide 69：热扩散与离子注入对比">看 Slide 69</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch5_slide_073.jpg" data-cap="制造第5章 Slide 73：热退火修复与激活">看 Slide 73</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 11：封装 1–3 章 ==================== -->
+      <section class="card pkg-accent" id="mfg-pkg13">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-pkg">封装第 1–3 章</span><span class="badge b-hot">封装第 1 章最核心</span></div>
+            <h2>封装四大功能、先进封装四要素、SI/PI 与可靠性浴盆曲线</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="mfg-pkg13">标记已掌握 ✓</button>
+        </div>
+
+        <!-- SVG 8: 先进封装四要素 + 浴盆曲线 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 228" aria-label="先进封装四要素剖面结构与可靠性浴盆曲线三阶段图">
+            <defs>
+              <marker id="ap-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#334155"/>
+              </marker>
+            </defs>
+
+            <!-- Left: 4 Elements of Advanced Packaging -->
+            <rect x="8" y="8" width="388" height="212" rx="12" fill="#f5f3ff" stroke="#ddd6fe"/>
+            <text x="202" y="29" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4c1d95">① 先进封装四要素（满足其一即先进封装！）</text>
+
+            <!-- Top Dies -->
+            <rect x="52" y="48" width="124" height="28" rx="4" fill="#ef4444" stroke="#991b1b"/>
+            <text x="114" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">芯片 A (Chiplet)</text>
+            <rect x="218" y="48" width="124" height="28" rx="4" fill="#3b82f6" stroke="#1e3a8a"/>
+            <text x="280" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">芯片 B (HBM)</text>
+
+            <!-- Micro Bumps -->
+            <circle cx="80" cy="84" r="6" fill="#f59e0b" stroke="#b45309"/>
+            <circle cx="114" cy="84" r="6" fill="#f59e0b" stroke="#b45309"/>
+            <circle cx="148" cy="84" r="6" fill="#f59e0b" stroke="#b45309"/>
+            <circle cx="246" cy="84" r="6" fill="#f59e0b" stroke="#b45309"/>
+            <circle cx="280" cy="84" r="6" fill="#f59e0b" stroke="#b45309"/>
+            <circle cx="314" cy="84" r="6" fill="#f59e0b" stroke="#b45309"/>
+            <text x="197" y="88" text-anchor="middle" font-size="10.2" font-weight="800" fill="#b45309">① 凸点 Bump</text>
+
+            <!-- RDL layer -->
+            <rect x="38" y="92" width="328" height="22" fill="#dbeafe" stroke="#2563eb"/>
+            <line x1="80" y1="95" x2="246" y2="95" stroke="#1d4ed8" stroke-width="2.5"/>
+            <text x="202" y="109" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">② 重布线层 RDL（平面重新排布互连）</text>
+
+            <!-- Silicon Interposer with TSVs -->
+            <rect x="38" y="112" width="328" height="48" fill="#cbd5e1" stroke="#475569"/>
+            <rect x="86" y="112" width="12" height="48" fill="#f59e0b" stroke="#92400e"/>
+            <rect x="196" y="112" width="12" height="48" fill="#f59e0b" stroke="#92400e"/>
+            <rect x="306" y="112" width="12" height="48" fill="#f59e0b" stroke="#92400e"/>
+            <text x="148" y="140" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0f172a">③ 硅通孔 TSV</text>
+            <text x="260" y="140" text-anchor="middle" font-size="10.2" font-weight="700" fill="#334155">(垂直打通!)</text>
+
+            <!-- C4 Bumps + Substrate -->
+            <circle cx="92" cy="170" r="9" fill="#7c3aed"/>
+            <circle cx="202" cy="170" r="9" fill="#7c3aed"/>
+            <circle cx="312" cy="170" r="9" fill="#7c3aed"/>
+            <rect x="38" y="180" width="328" height="16" fill="#15803d"/>
+            <text x="202" y="192" text-anchor="middle" font-size="10.2" font-weight="700" fill="#fff">封装基板 / ④ 晶圆级加工技术 (Wafer)</text>
+            <text x="202" y="212" text-anchor="middle" font-size="10.8" font-weight="800" fill="#4c1d95">四大功能：供电 · 保护 · 热管理 · 信号分配</text>
+
+            <!-- Right: Bathtub Curve (Chapter 3) -->
+            <rect x="408" y="8" width="364" height="212" rx="12" fill="#fff" stroke="#cbd5e1"/>
+            <text x="590" y="29" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">② 可靠性浴盆曲线（失效率 λ(t) 三阶段）</text>
+
+            <line x1="452" y1="176" x2="750" y2="176" stroke="#334155" stroke-width="1.6" marker-end="url(#ap-k)"/>
+            <line x1="452" y1="176" x2="452" y2="48" stroke="#334155" stroke-width="1.6" marker-end="url(#ap-k)"/>
+            <text x="752" y="191" text-anchor="end" font-size="11" font-weight="700">时间 t</text>
+            <text x="446" y="56" text-anchor="end" font-size="11" font-weight="700">λ(t)</text>
+
+            <!-- 3 shaded zones -->
+            <rect x="453" y="58" width="76" height="117" fill="#fee2e2" opacity="0.55"/>
+            <rect x="529" y="58" width="128" height="117" fill="#dcfce7" opacity="0.55"/>
+            <rect x="657" y="58" width="84" height="117" fill="#fef3c7" opacity="0.6"/>
+
+            <!-- Bathtub curve -->
+            <path d="M458 64 Q474 144 529 146 L657 146 Q712 144 736 64" fill="none" stroke="#6d28d9" stroke-width="3.2"/>
+
+            <text x="498" y="84" text-anchor="middle" font-size="10.8" font-weight="800" fill="#991b1b">早期失效</text>
+            <text x="498" y="100" text-anchor="middle" font-size="9.6" fill="#7f1d1d">λ(t) 下降</text>
+            <text x="498" y="115" text-anchor="middle" font-size="9.3" fill="#7f1d1d">(制造缺陷)</text>
+
+            <text x="593" y="84" text-anchor="middle" font-size="10.8" font-weight="800" fill="#14532d">偶然/稳定期</text>
+            <text x="593" y="100" text-anchor="middle" font-size="9.6" fill="#15803d">λ(t) 常数最低</text>
+            <text x="593" y="115" text-anchor="middle" font-size="9.3" fill="#15803d">(有效寿命期)</text>
+
+            <text x="692" y="84" text-anchor="middle" font-size="10.8" font-weight="800" fill="#92400e">耗损失效</text>
+            <text x="692" y="100" text-anchor="middle" font-size="9.6" fill="#b45309">λ(t) 上升</text>
+            <text x="692" y="115" text-anchor="middle" font-size="9.3" fill="#b45309">(疲劳/老化)</text>
+
+            <text x="590" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">F(t)=1−R(t) ｜ f(t)=dF/dt ｜ λ(t)=f(t)/R(t)</text>
+          </svg>
+          <div class="fig-cap"><b>图 11-1：</b>封装第 1 章与第 3 章核心图解。另记第 3 章<b>爆米花现象</b>：塑封体吸潮后过高温回流焊，水汽急剧汽化膨胀撑裂封装！</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-box">
+            <h4>第 2 章 · 信号完整性（SI）vs 电源完整性（PI）</h4>
+            <ul>
+              <li><b>信号完整性（SI）：</b>关心高速信号送到接收端时<b>波形是否失真、是否按时到达</b>（反射、串扰、趋肤效应、时延）。</li>
+              <li><b>电源完整性（PI）：</b>关心芯片供电电压稳不稳——走线电阻引起直流 <b>IR 压降</b>，高速开关电流突变引起电感同步开关噪声 <b><i>L</i>·<i>di</i>/<i>dt</i></b>（靠去耦电容和电源/地平面抑制）。</li>
+            </ul>
+          </div>
+          <div class="mini-box">
+            <h4>第 3 章 · 可靠度与失效率定义（封测作业 6 必做题）</h4>
+            <ul>
+              <li><b>可靠度 <i>R</i>(<i>t</i>)：</b>在规定条件和规定时间内完成规定功能的概率。</li>
+              <li><b>失效分布函数：</b><i>F</i>(<i>t</i>) = 1 − <i>R</i>(<i>t</i>)；<b>失效密度函数：</b><i>f</i>(<i>t</i>) = <i>dF</i>(<i>t</i>)/<i>dt</i>。</li>
+              <li><b>失效率 <i>λ</i>(<i>t</i>) = <i>f</i>(<i>t</i>) / <i>R</i>(<i>t</i>)：</b>工作到时刻 <i>t</i> 仍未失效的产品，在单位时间内的瞬时失效速率。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch1_slide_010.jpg" data-cap="封测第1章 Slide 10：封装四大核心功能">看四大功能</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch1_slide_032.jpg" data-cap="封测第1章 Slide 32：先进封装四要素判据">看四要素</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch3_slide_004.jpg" data-cap="封测第3章 Slide 4：可靠度与失效率定义">看 Slide 4</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch3_slide_019.jpg" data-cap="封测第3章 Slide 19：爆米花失效机理">看爆米花</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 12：封装 4–6 章 ==================== -->
+      <section class="card pkg-accent" id="mfg-pkg46">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-pkg">封装第 4–6 章</span><span class="badge b-hot">必考填空与比较</span></div>
+            <h2>三级热管理层级、单/多芯片对比、常规键合与扇入 vs 扇出 WLP</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="mfg-pkg46">标记已掌握 ✓</button>
+        </div>
+
+        <!-- SVG 9: 三级热管理层级 + 扇入 vs 扇出截面对比 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 242" aria-label="三级热管理层级与扇入扇出晶圆级封装截面对比图">
+            <defs>
+              <marker id="ah-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#dc2626"/>
+              </marker>
+            </defs>
+
+            <!-- Left: 3-Level Thermal Management (Slide 5) -->
+            <rect x="8" y="8" width="356" height="226" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+            <text x="186" y="29" text-anchor="middle" font-size="13.5" font-weight="800" fill="#92400e">① 热管理三级层级（明确会出填空题！）</text>
+
+            <!-- Level 3: System -->
+            <rect x="28" y="42" width="316" height="46" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="42" y="61" font-size="12.5" font-weight="900" fill="#991b1b">3. 系统级</text>
+            <text x="42" y="79" font-size="11.2" fill="#7f1d1d">风扇、机箱散热器、液冷 → 最终排到环境</text>
+
+            <line x1="186" y1="106" x2="186" y2="91" stroke="#dc2626" stroke-width="2.4" marker-end="url(#ah-r)"/>
+
+            <!-- Level 2: Board -->
+            <rect x="48" y="108" width="276" height="46" rx="9" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+            <text x="62" y="127" font-size="12.5" font-weight="900" fill="#9a3412">2. 板卡级</text>
+            <text x="62" y="145" font-size="11.2" fill="#7c2d12">PCB、热通孔、金属基板(IMS) → 摊开传热</text>
+
+            <line x1="186" y1="172" x2="186" y2="157" stroke="#dc2626" stroke-width="2.4" marker-end="url(#ah-r)"/>
+
+            <!-- Level 1: Chip -->
+            <rect x="68" y="174" width="236" height="46" rx="9" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>
+            <text x="82" y="193" font-size="12.5" font-weight="900" fill="#854d0e">1. 芯片级（封装级）</text>
+            <text x="82" y="211" font-size="11.2" fill="#713f12">TIM 导热界面、微通道 → 芯片内部排热</text>
+
+            <!-- Right: Fan-In vs Fan-Out WLP (Slide 23 & 25) -->
+            <rect x="378" y="8" width="394" height="226" rx="12" fill="#f5f3ff" stroke="#ddd6fe"/>
+            <text x="575" y="29" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4c1d95">② 扇入型 (Fan-In) vs 扇出型 (Fan-Out) 必考对比！</text>
+
+            <!-- Top: Fan-In -->
+            <text x="394" y="54" font-size="12" font-weight="900" fill="#1d4ed8">扇入型 Fan-In (WLCSP)</text>
+            <rect x="460" y="62" width="160" height="22" rx="3" fill="#ef4444" stroke="#991b1b"/>
+            <text x="540" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">裸芯片 Si Chip</text>
+            <!-- Projection dashed lines -->
+            <line x1="460" y1="84" x2="460" y2="112" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <line x1="620" y1="84" x2="620" y2="112" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <!-- Balls strictly inside chip footprint -->
+            <circle cx="488" cy="95" r="10" fill="#7c3aed"/>
+            <circle cx="540" cy="95" r="10" fill="#7c3aed"/>
+            <circle cx="592" cy="95" r="10" fill="#7c3aed"/>
+            <text x="634" y="77" font-size="10.8" font-weight="700" fill="#1e3a8a">焊球全在片内</text>
+            <text x="634" y="95" font-size="10.5" fill="#475569">体积最小，适合</text>
+            <text x="634" y="110" font-size="10.5" font-weight="700" fill="#1d4ed8">I/O 较少芯片</text>
+
+            <line x1="394" y1="122" x2="756" y2="122" stroke="#ddd6fe"/>
+
+            <!-- Bottom: Fan-Out -->
+            <text x="394" y="141" font-size="12" font-weight="900" fill="#6d28d9">扇出型 Fan-Out (eWLB)</text>
+            <!-- EMC Mold compound wider than chip -->
+            <rect x="410" y="148" width="260" height="26" rx="3" fill="#94a3b8" stroke="#475569"/>
+            <text x="434" y="165" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">塑封料</text>
+            <text x="646" y="165" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">EMC</text>
+            <rect x="466" y="150" width="148" height="22" rx="3" fill="#ef4444" stroke="#991b1b"/>
+            <text x="540" y="165" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">裸芯片 Si Chip</text>
+            <!-- RDL routing extending outside -->
+            <rect x="410" y="174" width="260" height="8" fill="#2563eb"/>
+            <!-- Balls extending OUTSIDE chip footprint -->
+            <circle cx="430" cy="193" r="10" fill="#7c3aed" stroke="#dc2626" stroke-width="2"/>
+            <circle cx="485" cy="193" r="10" fill="#7c3aed"/>
+            <circle cx="540" cy="193" r="10" fill="#7c3aed"/>
+            <circle cx="595" cy="193" r="10" fill="#7c3aed"/>
+            <circle cx="650" cy="193" r="10" fill="#7c3aed" stroke="#dc2626" stroke-width="2"/>
+            <text x="680" y="164" font-size="10.8" font-weight="800" fill="#5b21b6">借 RDL 扩出</text>
+            <text x="680" y="182" font-size="10.5" font-weight="700" fill="#15803d">支持更多 I/O</text>
+            <text x="680" y="200" font-size="10.2" fill="#b91c1c">难控偏移/翘曲</text>
+            <text x="575" y="224" text-anchor="middle" font-size="10.8" font-weight="700" fill="#4c1d95">核心判断标准：外部焊球是否超出裸芯片投影面积！</text>
+          </svg>
+          <div class="fig-cap"><b>图 12-1：</b>左图直接拿第 4 章填空分；右图直击第 6 章开头与结尾双强调的扇入 vs 扇出比较题！</div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th style="width:170px;">对比主题</th><th>前者</th><th>后者</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><b>第 5 章：单芯片 vs 多芯片（MCM）</b></td>
+                <td>单芯片封装：1 个壳只封 1 颗芯片，芯片间靠 PCB 长线通信。</td>
+                <td><b>多芯片模块 MCM</b>：同一基板（陶瓷/有机/硅）互连多颗裸片 ⇒ <b>互连更短、时延更小、封装效率高</b>；难点是集中散热。</td>
+              </tr>
+              <tr>
+                <td><b>第 6 章：常规键合方式</b></td>
+                <td><b>引线键合（WB）</b>：利用<b>超声、热、压力</b>三大机制把金/铜/铝细丝焊到引脚，灵活成熟、成本低。</td>
+                <td><b>倒装焊（FC）</b>：芯片<b>面朝下</b>通过焊料凸点直接连到基板，路径最短、高频寄生小、I/O 密度高（需底填胶 CUF 抗热失配）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="slide-strip">
+          <button type="button" class="slide-thumb" data-img="assets/slides/pkg_ch4_slide_005.jpg" data-cap="封测第4章 Slide 5：热管理三级封装层级">
+            <img src="assets/slides/pkg_ch4_slide_005.jpg" alt="热管理 Slide 5" loading="lazy"/>
+            <div class="st-cap">封测第4章 Slide 5 · 三级热管理<span>点击放大</span></div>
+          </button>
+          <button type="button" class="slide-thumb" data-img="assets/slides/pkg_ch6_slide_023.jpg" data-cap="封测第6章 Slide 23：扇入型与扇出型 WLP 结构对照">
+            <img src="assets/slides/pkg_ch6_slide_023.jpg" alt="WLP Slide 23" loading="lazy"/>
+            <div class="st-cap">封测第6章 Slide 23 · 扇入/扇出对照<span>点击放大</span></div>
+          </button>
+          <button type="button" class="slide-thumb" data-img="assets/slides/pkg_ch6_slide_025.jpg" data-cap="封测第6章 Slide 25：晶圆级扇出型封装产品结构">
+            <img src="assets/slides/pkg_ch6_slide_025.jpg" alt="Fan-Out Slide 25" loading="lazy"/>
+            <div class="st-cap">封测第6章 Slide 25 · 扇出型结构<span>点击放大</span></div>
+          </button>
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch5_slide_017.jpg" data-cap="封测第5章 Slide 17：多芯片模块 MCM">看 MCM Slide 17</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch6_slide_024.jpg" data-cap="封测第6章 Slide 24：晶圆级扇入型工艺流程">看扇入流程 Slide 24</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 13：15 题自测 ==================== -->
+      <section class="card" id="mfg-quiz">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-ok">覆盖全部必考计算与简答</span></div>
+            <h2>15 题考前交互式自测（即时判分 + 深度解析）</h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="prog-pill" id="quizScore">得分 0 / 15</span>
+            <button type="button" class="btn btn-plain" id="quizReset">重做全部</button>
+          </div>
+        </div>
+        <div id="quizList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lb-inner">
+      <div class="lb-head">
+        <b id="lbCap">PPT 原图</b>
+        <div style="display:flex;gap:8px;">
+          <a id="lbOpen" class="btn btn-plain" target="_blank" rel="noopener" style="text-decoration:none;">新标签打开原图</a>
+          <button type="button" class="btn" id="lbClose">关闭 (ESC)</button>
+        </div>
+      </div>
+      <img id="lbImg" alt="PPT 原图预览" />
+    </div>
+  </div>
+
+  <!-- Audio Dock -->
+  <div class="audio-dock" id="audioDock">
+    <div class="dock-info" id="dockTitle">原声播放中</div>
+    <audio controls id="dockAudio"></audio>
+    <button type="button" id="dockClose">关闭</button>
+  </div>
+
+  <script>
+    // === 1. Cross-page progress ===
+    const STORE_KEY = 'ic_final_review_progress_v1';
+    const ALL_IDS = ['mfg-0','mfg-npn','mfg-cmos','mfg-ox','mfg-litho-calc','mfg-diff','mfg-ch1','mfg-ch2','mfg-ch3','mfg-ch4','mfg-ch5','mfg-pkg13','mfg-pkg46'];
+    function loadP() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch { return {}; } }
+    function saveP(p) { localStorage.setItem(STORE_KEY, JSON.stringify(p)); }
+    function syncUI() {
+      const p = loadP(); let done = 0;
+      ALL_IDS.forEach(id => {
+        const ok = !!p[id]; if (ok) done++;
+        const btn = document.querySelector(`[data-done="${id}"]`);
+        if (btn) { btn.classList.toggle('checked', ok); btn.textContent = ok ? '已掌握 ✓' : '标记已掌握 ✓'; }
+        const toc = document.querySelector(`[data-toc="${id}"]`);
+        if (toc) toc.classList.toggle('done', ok);
+      });
+      document.getElementById('progPill').textContent = `已掌握 ${done} / ${ALL_IDS.length}`;
+    }
+    document.querySelectorAll('[data-done]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = loadP(); p[btn.dataset.done] = !p[btn.dataset.done]; saveP(p); syncUI();
+      });
+    });
+    syncUI();
+
+    // === 2. Reading mode ===
+    const modeBtn = document.getElementById('modeBtn');
+    modeBtn.addEventListener('click', () => {
+      const recite = document.body.classList.toggle('recite');
+      modeBtn.classList.toggle('on', recite);
+      modeBtn.textContent = recite ? '切换到：零基础精讲模式' : '切换到：考前速背模式';
+    });
+
+    // === 3. Lightbox ===
+    const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), lbOpen = document.getElementById('lbOpen');
+    document.querySelectorAll('[data-img]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lbImg.src = btn.dataset.img; lbOpen.href = btn.dataset.img;
+        lbCap.textContent = btn.dataset.cap || 'PPT 原图';
+        lb.classList.add('open');
+      });
+    });
+    document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
+    lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+    // === 4. Audio Dock ===
+    const dock = document.getElementById('audioDock'), dockAudio = document.getElementById('dockAudio'), dockTitle = document.getElementById('dockTitle');
+    document.querySelectorAll('[data-audio]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        dockTitle.textContent = btn.dataset.title || '课堂原声';
+        dockAudio.src = btn.dataset.audio;
+        dock.classList.add('show');
+        dockAudio.play().catch(() => {});
+      });
+    });
+    document.getElementById('dockClose').addEventListener('click', () => { dockAudio.pause(); dock.classList.remove('show'); });
+
+    // === 5. Upgraded Interactive NPN 9-Step SVG Stepper ===
+    const npnSteps = [
+      { n: 1, label: '① 外延', title: '① n / n⁺ 外延生长', did: '在重掺杂 (111) n⁺ 硅衬底上生长一层轻掺杂 n 型单晶硅外延层。', why: '作为集电区 c：轻掺杂 n 层保证高耐压，底层重掺 n⁺ 衬底降低集电极串联电阻。', etch: '无隐含刻蚀', hasEtch: false },
+      { n: 2, label: '② 氧化', title: '② 热氧化长 SiO₂ 掩膜', did: '高温氧化，在硅片表面（含背面）生长致密的 SiO₂ 绝缘阻挡层。', why: '给硅片穿上“挡箭牌”，防止后续硼掺杂时整片硅都被掺成 p 型。', etch: '无隐含刻蚀', hasEtch: false },
+      { n: 3, label: '③ 第1次光刻', title: '③ 第一次光刻 → 刻蚀开基区窗', did: '涂光刻胶并曝光显影定出图形，再通过刻蚀把中间 SiO₂ 窗口挖穿、去胶。', why: '精准露出准备掺硼的位置。原图省略了刻蚀与去胶步骤，答题必须写出来！', etch: '隐含刻蚀：刻蚀 SiO₂ 开基区窗口', hasEtch: true },
+      { n: 4, label: '④ 硼掺杂', title: '④ 硼掺杂（形成 p 基区与集电结）', did: '硼原子从窗口进入 n 外延层形成 p 型基区 b，并在窗口表面重新长出较薄的 SiO₂ 掩膜层。', why: '正式改变导电类型，做出集电结（p–n 结）；重长 SiO₂ 是为了给下一步发射区光刻当新挡板。', etch: '无隐含刻蚀', hasEtch: false },
+      { n: 5, label: '⑤ 第2次光刻', title: '⑤ 第二次光刻 → 刻蚀开发射区窗', did: '在 p 基区内部对应的新 SiO₂ 上光刻并刻蚀出一个更小的发射区窗口。', why: '窗口必须严格落在 p 基区内部，保证发射区与集电区之间留有薄薄的基区！', etch: '隐含刻蚀：刻蚀 SiO₂ 开发射区窗口', hasEtch: true },
+      { n: 6, label: '⑥ 磷掺杂', title: '⑥ 磷掺杂（反型形成 n⁺ 发射区）', did: '高浓度磷进入 p 基区使其局部反型变成 n⁺ 发射区 e，表面再次重长保护 SiO₂。', why: '构成发射结（n⁺–p 结），至此核心 n⁺–p–n 三层结构全部成形！', etch: '无隐含刻蚀', hasEtch: false },
+      { n: 7, label: '⑦ 第3次光刻', title: '⑦ 第三次光刻 → 刻蚀开引线孔', did: '在基区和发射区上方的 SiO₂ 上分别光刻并刻出两个小接触孔（引线孔）。', why: '决定“金属在哪里真正接触硅”，其他区域由 SiO₂ 绝缘隔开。', etch: '隐含刻蚀：刻蚀 SiO₂ 开接触孔', hasEtch: true },
+      { n: 8, label: '⑧ 金属化', title: '⑧ 整面金属化（淀积铝等）', did: '通过 PVD（溅射/蒸发）整面淀积金属层，并填进基区和发射区的引线孔里。', why: '先把电极材料铺满并和硅接触好（此时整片金属连在一起，尚不能通电工作）。', etch: '无隐含刻蚀', hasEtch: false },
+      { n: 9, label: '⑨ 第4次光刻', title: '⑨ 第四次光刻 → 刻蚀分离 b / e 电极', did: '光刻保护 b、e 电极区域，刻掉中间与外围多余金属，背面引出集电极 c。', why: '决定“哪些电极相互分开”，否则 b、e 短路！至此完成一颗完整 NPN 晶体管。', etch: '隐含刻蚀：刻蚀多余金属分离电极', hasEtch: true }
+    ];
+    let curStep = 0;
+    const npnPills = document.getElementById('npnPills');
+    const npnSvg = document.getElementById('npnSvg');
+    const npnInfo = document.getElementById('npnInfo');
+    npnSteps.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'step-pill'; b.textContent = s.label;
+      b.addEventListener('click', () => { curStep = i; renderNpn(); });
+      npnPills.appendChild(b);
+    });
+    function renderNpn() {
+      const s = npnSteps[curStep];
+      const n = s.n;
+      Array.from(npnPills.children).forEach((b, i) => b.classList.toggle('active', i === curStep));
+      let h = '';
+      // Header bar inside SVG
+      h += `<rect x="10" y="6" width="480" height="28" rx="7" fill="#eff6ff" stroke="#bfdbfe"/>`;
+      h += `<text x="250" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">${s.title}</text>`;
+
+      // n+ Substrate
+      h += `<rect x="46" y="184" width="408" height="44" fill="#cbd5e1" stroke="#475569" stroke-width="1.6"/>`;
+      h += `<text x="250" y="211" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">(111) n⁺ 硅衬底（重掺杂）</text>`;
+
+      // Bottom SiO2 (step 2..8) or Bottom Collector c electrode (step 9)
+      if (n >= 2 && n <= 8) {
+        h += `<rect x="46" y="228" width="408" height="7" fill="#86efac" stroke="#15803d"/>`;
+      }
+      if (n === 9) {
+        h += `<rect x="46" y="228" width="408" height="8" fill="#475569" stroke="#0f172a"/>`;
+        h += `<line x1="250" y1="236" x2="250" y2="248" stroke="#0f172a" stroke-width="2.2"/>`;
+        h += `<text x="250" y="260" text-anchor="middle" font-size="12" font-weight="900" fill="#0f172a">集电极 c（背面引出）</text>`;
+      }
+
+      // n Epi Layer
+      h += `<rect x="46" y="112" width="408" height="72" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>`;
+      h += `<text x="86" y="154" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">n 外延层</text>`;
+
+      // p Base (step >= 4)
+      if (n >= 4) {
+        h += `<path d="M138 112 H362 V146 Q362 164 340 164 H160 Q138 164 138 146 Z" fill="#fecaca" stroke="#dc2626" stroke-width="1.8"/>`;
+        h += `<text x="176" y="152" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">p 基区</text>`;
+        if (n === 4) {
+          h += `<text x="318" y="177" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">▲ 集电结 (p–n)</text>`;
+        }
+      }
+
+      // n+ Emitter (step >= 6)
+      if (n >= 6) {
+        h += `<path d="M226 112 H334 V128 Q334 140 318 140 H242 Q226 140 226 128 Z" fill="#fde68a" stroke="#d97706" stroke-width="1.8"/>`;
+        h += `<text x="280" y="130" text-anchor="middle" font-size="11.2" font-weight="800" fill="#78350f">n⁺ 发射区</text>`;
+        if (n === 6) {
+          h += `<text x="318" y="155" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">▲ 发射结</text>`;
+        }
+      }
+
+      // SiO2 layer variants
+      if (n === 2) {
+        h += `<rect x="46" y="92" width="408" height="20" fill="#86efac" stroke="#15803d" stroke-width="1.5"/>`;
+        h += `<text x="250" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="#14532d">SiO₂ 绝缘掩膜层</text>`;
+      } else if (n === 3) {
+        // SiO2 opened + PR mask shown above
+        h += `<rect x="46" y="92" width="98" height="20" fill="#86efac" stroke="#15803d"/>`;
+        h += `<rect x="356" y="92" width="98" height="20" fill="#86efac" stroke="#15803d"/>`;
+        h += `<rect x="46" y="76" width="98" height="16" fill="#fbbf24" stroke="#b45309" stroke-dasharray="3 2"/>`;
+        h += `<rect x="356" y="76" width="98" height="16" fill="#fbbf24" stroke="#b45309" stroke-dasharray="3 2"/>`;
+        h += `<text x="95" y="88" text-anchor="middle" font-size="9.5" font-weight="800" fill="#78350f">光刻胶 PR</text>`;
+        h += `<text x="250" y="88" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">▼ 刻蚀开出基区窗口 ▼</text>`;
+      } else if (n === 4) {
+        h += `<rect x="46" y="92" width="98" height="20" fill="#86efac" stroke="#15803d"/>`;
+        h += `<rect x="356" y="92" width="98" height="20" fill="#86efac" stroke="#15803d"/>`;
+        h += `<rect x="144" y="100" width="212" height="12" fill="#bbf7d0" stroke="#15803d"/>`;
+        h += `<text x="250" y="88" text-anchor="middle" font-size="10.8" font-weight="700" fill="#14532d">窗口内再生新 SiO₂ 掩膜</text>`;
+      } else if (n === 5) {
+        h += `<rect x="46" y="92" width="98" height="20" fill="#86efac" stroke="#15803d"/>`;
+        h += `<rect x="144" y="100" width="88" height="12" fill="#bbf7d0" stroke="#15803d"/>`;
+        h += `<rect x="328" y="100" width="28" height="12" fill="#bbf7d0" stroke="#15803d"/>`;
+        h += `<rect x="356" y="92" width="98" height="20" fill="#86efac" stroke="#15803d"/>`;
+        h += `<rect x="46" y="76" width="186" height="16" fill="#fbbf24" stroke="#b45309" stroke-dasharray="3 2"/>`;
+        h += `<rect x="328" y="76" width="126" height="16" fill="#fbbf24" stroke="#b45309" stroke-dasharray="3 2"/>`;
+        h += `<text x="115" y="88" text-anchor="middle" font-size="9.5" font-weight="800" fill="#78350f">光刻胶 PR</text>`;
+        h += `<text x="280" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">▼ 发射区窗</text>`;
+      } else if (n === 6) {
+        h += `<rect x="46" y="92" width="98" height="20" fill="#86efac" stroke="#15803d"/>`;
+        h += `<rect x="144" y="100" width="88" height="12" fill="#bbf7d0" stroke="#15803d"/>`;
+        h += `<rect x="232" y="103" width="96" height="9" fill="#dcfce7" stroke="#15803d"/>`;
+        h += `<rect x="328" y="100" width="28" height="12" fill="#bbf7d0" stroke="#15803d"/>`;
+        h += `<rect x="356" y="92" width="98" height="20" fill="#86efac" stroke="#15803d"/>`;
+        h += `<text x="280" y="88" text-anchor="middle" font-size="10.8" font-weight="700" fill="#14532d">重长保护 SiO₂</text>`;
+      } else if (n >= 7) {
+        // Two contact holes: b hole (164..204) over p-base, e hole (262..302) over n+ emitter
+        h += `<rect x="46" y="92" width="98" height="20" fill="#86efac" stroke="#15803d"/>`;
+        h += `<rect x="144" y="98" width="20" height="14" fill="#bbf7d0" stroke="#15803d"/>`;
+        h += `<rect x="204" y="98" width="58" height="14" fill="#bbf7d0" stroke="#15803d"/>`;
+        h += `<rect x="302" y="98" width="54" height="14" fill="#bbf7d0" stroke="#15803d"/>`;
+        h += `<rect x="356" y="92" width="98" height="20" fill="#86efac" stroke="#15803d"/>`;
+        if (n === 7) {
+          h += `<text x="184" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">▼ b 孔</text>`;
+          h += `<text x="282" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">▼ e 孔</text>`;
+        }
+      }
+
+      // Metalization (step 8)
+      if (n === 8) {
+        h += `<path d="M46 66 H454 V92 H356 V98 H302 V112 H262 V98 H204 V112 H164 V98 H144 V92 H46 Z" fill="#64748b" stroke="#1e293b" stroke-width="1.6"/>`;
+        h += `<text x="250" y="83" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">整面金属层（尚未分开 b、e！）</text>`;
+      }
+
+      // Patterned electrodes (step 9)
+      if (n === 9) {
+        h += `<path d="M148 66 H220 V98 H204 V112 H164 V98 H148 Z" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>`;
+        h += `<path d="M246 66 H318 V98 H302 V112 H262 V98 H246 Z" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>`;
+        h += `<line x1="184" y1="50" x2="184" y2="66" stroke="#0f172a" stroke-width="2.2"/>`;
+        h += `<line x1="282" y1="50" x2="282" y2="66" stroke="#0f172a" stroke-width="2.2"/>`;
+        h += `<text x="184" y="46" text-anchor="middle" font-size="12.5" font-weight="900" fill="#991b1b">基极 b</text>`;
+        h += `<text x="282" y="46" text-anchor="middle" font-size="12.5" font-weight="900" fill="#b45309">发射极 e</text>`;
+      }
+
+      npnSvg.innerHTML = h;
+      npnInfo.innerHTML = `
+        <span class="step-tag ${s.hasEtch ? '' : 'no-etch'}">${s.etch}</span>
+        <h4>${s.title}</h4>
+        <p><b>这一步做了什么：</b>${s.did}</p>
+        <p><b>为什么不能省：</b>${s.why}</p>
+        <div class="step-nav">
+          <button type="button" class="btn btn-plain" id="npnPrev" ${curStep===0?'disabled':''}>← 上一步</button>
+          <button type="button" class="btn" id="npnNext" ${curStep===npnSteps.length-1?'disabled':''}>下一步 →</button>
+        </div>
+      `;
+      document.getElementById('npnPrev').addEventListener('click', () => { if (curStep > 0) { curStep--; renderNpn(); } });
+      document.getElementById('npnNext').addEventListener('click', () => { if (curStep < npnSteps.length - 1) { curStep++; renderNpn(); } });
+    }
+    renderNpn();
+
+    // === 6. Deal-Grove Calculator with Presets ===
+    const oxMode = document.getElementById('oxMode');
+    const oxTargetLabel = document.getElementById('oxTargetLabel');
+    function syncOxLabel() {
+      oxTargetLabel.firstChild.textContent = oxMode.value === 'time' ? '目标膜厚 x (μm)' : '氧化时间 t (同 B 单位)';
+    }
+    oxMode.addEventListener('change', syncOxLabel);
+    function runOxCalc() {
+      const mode = oxMode.value;
+      const A = parseFloat(document.getElementById('oxA').value);
+      const B = parseFloat(document.getElementById('oxB').value);
+      const xi = parseFloat(document.getElementById('oxXi').value) || 0;
+      const val = parseFloat(document.getElementById('oxVal').value);
+      const out = document.getElementById('oxOut');
+      if (!(A > 0 && B > 0 && val >= 0 && xi >= 0)) {
+        out.innerHTML = '请输入合法的正数参数（A、B 须大于 0）。'; return;
+      }
+      const tau = (xi * xi + A * xi) / B;
+      if (mode === 'time') {
+        const t = (val * val + A * val - xi * xi - A * xi) / B;
+        const ratio = (2 * val) / A;
+        const regime = ratio < 0.2 ? '偏线性区（反应控制）' : (ratio > 5 ? '偏抛物线区（扩散控制）' : '过渡区（必须保留两项用完整式！）');
+        out.innerHTML = `<b>精确时间 t = ${t.toFixed(4)}</b>（若 B 单位为 μm²/min，即 <b>${(t/60).toFixed(2)} h</b>）<br>等效初始时间 τ = ${tau.toFixed(4)} ｜ 2x / A = ${ratio.toFixed(2)} ⇒ <b>${regime}</b>`;
+      } else {
+        const x = (Math.sqrt(A * A + 4 * B * (val + tau)) - A) / 2;
+        const xLin = xi + (B / A) * val;
+        const xPar = Math.sqrt(xi * xi + B * val);
+        const ratio = (2 * x) / A;
+        const regime = ratio < 0.2 ? '线性区' : (ratio > 5 ? '抛物线区' : '过渡区（线性与抛物线误差都大，必须用完整式！）');
+        out.innerHTML = `<b>精确膜厚 x = ${x.toFixed(5)} μm (${(x*1000).toFixed(2)} nm)</b><br>误差对比：线性近似 ≈ ${xLin.toFixed(5)} μm ｜ 抛物线近似 ≈ ${xPar.toFixed(5)} μm<br>2x / A = ${ratio.toFixed(2)} ⇒ <b>${regime}</b>`;
+      }
+    }
+    document.getElementById('oxCalcBtn').addEventListener('click', runOxCalc);
+    document.getElementById('oxPre1').addEventListener('click', () => {
+      oxMode.value = 'time'; syncOxLabel();
+      document.getElementById('oxA').value = 0.165;
+      document.getElementById('oxB').value = 0.000195;
+      document.getElementById('oxXi').value = 0;
+      document.getElementById('oxVal').value = 0.1;
+      runOxCalc();
+    });
+    document.getElementById('oxPre2').addEventListener('click', () => {
+      oxMode.value = 'thick'; syncOxLabel();
+      document.getElementById('oxA').value = 0.2;
+      document.getElementById('oxB').value = 0.01;
+      document.getElementById('oxXi').value = 0;
+      document.getElementById('oxVal').value = 2;
+      runOxCalc();
+    });
+    document.getElementById('oxPre3').addEventListener('click', () => {
+      oxMode.value = 'thick'; syncOxLabel();
+      document.getElementById('oxA').value = 0.4;
+      document.getElementById('oxB').value = 0.05;
+      document.getElementById('oxXi').value = 0;
+      document.getElementById('oxVal').value = 4;
+      runOxCalc();
+    });
+    runOxCalc();
+
+    // === 7. 15-Question Interactive Quiz ===
+    const quizData = [
+      { q: '1. 在制造第 1 章 NPN 三极管 9 步工艺中，第 3 次光刻和第 4 次光刻的根本区别是？', opts: ['第 3 次开引线孔决定“金属在哪接触硅”，第 4 次刻蚀金属分离 b/e 电极', '第 3 次做基区，第 4 次做发射区', '两者完全相同', '第 4 次用来长外延层'], ans: 0, exp: 'NPN 4 次光刻分别是：①开基区窗、②开发射区窗、③开引线接触孔、④图形化分离 b/e 金属电极。' },
+      { q: '2. 硅的热氧化反应究竟发生在哪个位置？', opts: ['SiO₂ 的最外表面', 'Si / SiO₂ 内界面处（并消耗约 44% 硅）', '石英炉管内壁', '空气主体内部'], ans: 1, exp: '氧化剂先传质，再穿过已有 SiO₂ 扩散，最终在 Si/SiO₂ 界面与新鲜硅反应（制造第 4 章 Slide 25）。' },
+      { q: '3. 第 3 次作业第 5 题：1000 ℃ 干氧长 1000 Å，xᵢ=0，A=0.165 μm，B=1.95×10⁻⁴ μm²/min，所需时间最接近？', opts: ['1.02 h', '2.26 h', '3.50 h', '0.68 h'], ans: 1, exp: '1000 Å = 0.10 μm；t = (0.10² + 0.165×0.10)/(1.95×10⁻⁴) = 135.897 min ≈ 2.26 h。' },
+      { q: '4. 热氧化中，为什么湿氧氧化速率远大于干氧氧化？', opts: ['湿氧温度更高', 'H₂O 在 SiO₂ 中溶解度远大于 O₂，且生成的氢使氧化层更疏松、扩散更快', '干氧不能和硅反应', '湿氧不消耗硅'], ans: 1, exp: '湿氧溶解度高且膜更疏松，扩散快得多；干氧虽然慢但膜更致密高质量，常用来做关键栅氧。' },
+      { q: '5. 思考题 11：目标 CD = 90 nm ±10%，斜率 6 nm/(mJ/cm²)，最佳能量 E₀ = 25 mJ/cm²，总曝光容忍度 EL 为？', opts: ['6%', '10%', '12%', '18%'], ans: 2, exp: '总允许线宽范围 99 − 81 = 18 nm；ΔE = 18 / 6 = 3 mJ/cm²；EL = 3 / 25 × 100% = 12%。' },
+      { q: '6. 浸没式光刻在物镜与硅片之间充入纯水（n₀ ≈ 1.44），直接目的是？', opts: ['清洗光刻胶', '增大折射率 n₀，提高数值孔径 NA，从而减小最小分辨率 CD', '代替掩模版', '防止硅片氧化'], ans: 1, exp: '由 NA = n₀ sinα 和 CD = k₁λ/NA 可知，纯水将 NA 提高 1.44 倍，能收进更多高阶衍射光。' },
+      { q: '7. 光刻工艺中，下列哪个先后顺序是正确的？', opts: ['涂胶 → 显影 → 曝光 → 软烘', '涂胶 → 软烘 → 对准曝光 → 曝光后烘 → 显影 → 坚膜', '软烘 → 涂胶 → 显影 → 曝光', '曝光 → 涂胶 → 坚膜 → 显影'], ans: 1, exp: '牢记铁律：先曝光、后显影，最后坚膜硬化光刻胶以扛住刻蚀！' },
+      { q: '8. 两步热扩散中，第二步“有限源再分布”守恒的物理量是什么？表面浓度如何变化？', opts: ['表面浓度 Cₛ 守恒，结深不变', '总剂量 Q 守恒，表面浓度 Cₛ₂ 随推进逐渐下降，结深变深', '扩散系数 D 守恒', '温度与时间乘积守恒'], ans: 1, exp: '第二步关掉外源，总杂质原子数 Q 守恒（高斯曲线下面积不变），摊开后表面峰值浓度必然下降。' },
+      { q: '9. 单晶硅的红框物理参数与生长法中，下列说法正确的是？', opts: ['CZ 直拉法无坩埚污染', 'FZ 悬浮区熔法无坩埚污染纯度极高；单晶硅为间接带隙 1.12 eV、密度 2.33 g/cm³', 'MCZ 加磁场是为了提高氧含量', '单晶硅是直接带隙半导体'], ans: 1, exp: 'CZ/MCZ 有石英坩埚（MCZ 靠磁场抑制对流降氧）；FZ 无坩埚纯度最高；硅为间接带隙 1.12 eV。' },
+      { q: '10. 湿法刻蚀 SiO₂ 使用 BOE 溶液时，加入 NH₄F 的核心作用是？', opts: ['把硅变成多晶', '缓冲补充 F⁻，维持 HF 有效浓度与刻蚀速率稳定均匀', '产生等离子体轰击', '加速钻蚀'], ans: 1, exp: 'NH₄F 作为缓冲剂维持 HF 有效浓度，保证刻蚀速率稳定并减轻光刻胶脱落（M18 / 教材 p.59）。' },
+      { q: '11. 薄膜沉积中，哪种溅射能溅射绝缘体靶材？哪种靠磁场把电子束缚在靶面大幅提速？', opts: ['热蒸发 / 电子束蒸发', '射频（RF）溅射 / 磁控溅射', 'LPCVD / PECVD', '湿法 / RIE'], ans: 1, exp: '射频溅射避免绝缘靶电荷积累；磁控溅射用磁场锁住二次电子密集电离 Ar，大幅提高溅射速率。' },
+      { q: '12. 离子注入后必须进行热退火，它的双重核心目的是？', opts: ['清洗硅片并涂光刻胶', '① 修复高能离子撞击造成的晶格损伤；② 让杂质原子进入替位实现电激活', '增加氧化层厚度', '制造沟道效应'], ans: 1, exp: '刚注入的杂质大多卡在晶格间隙不导电且晶格受损，必须退火修复并替位激活，同时用 RTA 控制热预算防展宽。' },
+      { q: '13. 封装第 1 章先进封装的“四要素”是？', opts: ['引线、塑料、散热片、螺丝', '凸点（bump）、重布线（RDL）、硅通孔（TSV）、晶圆技术（wafer）', '光刻、刻蚀、氧化、扩散', '单选、填空、判断、简答'], ans: 1, exp: '满足凸点、RDL、TSV、晶圆技术四要素之一即可称为先进封装（封测第 1 章 Slide 32）。' },
+      { q: '14. 老师反复强调封测第 4 章“会出填空题”的热管理三级封装层级是？', opts: ['芯片级（封装级）、板卡级、系统级', '前道级、中道级、后道级', '导热级、对流级、辐射级', '一级、二级、零级'], ans: 0, exp: 'M27 / M28 明确强调：底层芯片级、中间板卡级、顶层系统级。' },
+      { q: '15. 晶圆级封装中，扇出型（Fan-Out）相对扇入型（Fan-In）的关键区别是？', opts: ['焊球只能排在裸片投影以内', '借模塑材料和 RDL 把焊球排到裸片投影外，可容纳更多 I/O，但需控制芯片偏移与翘曲', '完全不需要 RDL 重布线', '只适用于 I/O 极少的简单芯片'], ans: 1, exp: '判断扇入/扇出就看焊球是否超出裸芯片投影面积；扇出突破面积限制支持高 I/O，代价是芯片偏移与翘曲控制。' }
+    ];
+
+    let qAnswered = {};
+    const qList = document.getElementById('quizList');
+    function renderQuiz() {
+      qAnswered = {};
+      document.getElementById('quizScore').textContent = `得分 0 / ${quizData.length}`;
+      qList.innerHTML = '';
+      quizData.forEach((item, qi) => {
+        const box = document.createElement('div');
+        box.className = 'quiz-item';
+        box.innerHTML = `<div class="quiz-q">${item.q}</div><div class="quiz-opts">${item.opts.map((o, oi) => `<button type="button" class="qopt" data-qi="${qi}" data-oi="${oi}">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}</div><div class="q-exp" id="qexp-${qi}"></div>`;
+        qList.appendChild(box);
+      });
+    }
+    qList.addEventListener('click', e => {
+      const btn = e.target.closest('.qopt'); if (!btn) return;
+      const qi = +btn.dataset.qi; if (qAnswered[qi] !== undefined) return;
+      const oi = +btn.dataset.oi; const item = quizData[qi]; qAnswered[qi] = (oi === item.ans);
+      btn.parentElement.querySelectorAll('.qopt').forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.ans) b.classList.add('correct');
+        else if (idx === oi) b.classList.add('wrong');
+      });
+      const exp = document.getElementById(`qexp-${qi}`);
+      exp.classList.add('show'); if (oi !== item.ans) exp.classList.add('bad');
+      exp.innerHTML = `<b>${oi === item.ans ? '✓ 回答正确！' : '✗ 重点再看一遍：'}</b>${item.exp}`;
+      document.getElementById('quizScore').textContent = `得分 ${Object.values(qAnswered).filter(Boolean).length} / ${quizData.length}`;
+    });
+    document.getElementById('quizReset').addEventListener('click', renderQuiz);
+    renderQuiz();
+  </script>
+</body>
+</html>
