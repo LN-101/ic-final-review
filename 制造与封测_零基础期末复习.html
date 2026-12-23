@@ -424,10 +424,10 @@
       <a href="#mfg-ch4" data-toc="mfg-ch4"><span>9. 第4章 CVD/PVD 与磁控溅射</span><span class="tick">✓</span></a>
       <a href="#mfg-ch5" data-toc="mfg-ch5"><span>10. 第5章 离子注入与退火</span><span class="tick">✓</span></a>
       <div class="toc-group">封装 6 章高频考点</div>
-      <a href="#mfg-pkg13" data-toc="mfg-pkg13"><span>11. 封装 1–3 章（四要素/可靠性）</span><span class="tick">✓</span></a>
-      <a href="#mfg-pkg46" data-toc="mfg-pkg46"><span>12. 封装 4–6 章（热管理/扇入出）</span><span class="tick">✓</span></a>
+      <a href="#mfg-pkg13" data-toc="mfg-pkg13"><span>11. 封装 1–3 章（缩写/MCM/可靠性）</span><span class="tick">✓</span></a>
+      <a href="#mfg-pkg46" data-toc="mfg-pkg46"><span>12. 封装 4–6 章（材料/TIM/扇入出）</span><span class="tick">✓</span></a>
       <div class="toc-group">考前验收</div>
-      <a href="#mfg-quiz"><span>13. 15 题考前交互自测</span></a>
+      <a href="#mfg-quiz"><span>13. 20 题考前交互自测</span></a>
     </aside>
 
     <main>
@@ -1526,27 +1526,104 @@
 
         <div class="grid-2">
           <div class="mini-box">
-            <h4>第 2 章 · 信号完整性（SI）vs 电源完整性（PI）</h4>
+            <h4>第 2 章 · 电路设计核心目标与 SI / PI</h4>
             <ul>
+              <li><b>设计核心目标：</b>实现芯片与外部电路的连接与有效通信，重点是实现<b>信号分配与电源分配</b>，并保证<b>信号完整性（SI）、电源完整性（PI）</b>与电磁兼容（EMC）。</li>
               <li><b>信号完整性（SI）：</b>关心高速信号送到接收端时<b>波形是否失真、是否按时到达</b>（反射、串扰、趋肤效应、时延）。</li>
               <li><b>电源完整性（PI）：</b>关心芯片供电电压稳不稳——走线电阻引起直流 <b>IR 压降</b>，高速开关电流突变引起电感同步开关噪声 <b><i>L</i>·<i>di</i>/<i>dt</i></b>（靠去耦电容和电源/地平面抑制）。</li>
+              <li><b>减负提示（补充录音 02:26）：</b>电磁兼容（EMC/EMI）做了解即可，<b>大概率不考</b>。</li>
             </ul>
           </div>
           <div class="mini-box">
-            <h4>第 3 章 · 可靠度与失效率定义（封测作业 6 必做题）</h4>
+            <h4>第 3 章 · 可靠度、失效率与浴盆曲线陷阱</h4>
             <ul>
               <li><b>可靠度 <i>R</i>(<i>t</i>)：</b>在规定条件和规定时间内完成规定功能的概率。</li>
               <li><b>失效分布函数：</b><i>F</i>(<i>t</i>) = 1 − <i>R</i>(<i>t</i>)；<b>失效密度函数：</b><i>f</i>(<i>t</i>) = <i>dF</i>(<i>t</i>)/<i>dt</i>。</li>
               <li><b>失效率 <i>λ</i>(<i>t</i>) = <i>f</i>(<i>t</i>) / <i>R</i>(<i>t</i>)：</b>工作到时刻 <i>t</i> 仍未失效的产品，在单位时间内的瞬时失效速率。</li>
+              <li><b>浴盆曲线三阶段特征：</b>① 早期失效期（制造工艺缺陷，<i>λ</i> 下降）；② 稳定服务期（失效率最小且近似常数）；③ <b>加速耗损期</b>（老化疲劳，<i>λ</i> 快速上升）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pitfall">
+          <b>🔥 补充录音重点提醒（02:55）：浴盆曲线高频易错点！</b><br>
+          稳定服务期失效率最低；因此<b>通常长期服役的芯片最容易在哪个区间发生失效？</b>答案是最后的<b>加速耗损期</b>（不要误选早期或稳定期）！另外，老师特别指出<b>第 3 章考得会比较多</b>，下面的四大加速模型、六大失效类型与失效分析原则务必背熟。
+        </div>
+
+        <h3>【补缺必背】第 1 章 · 常见封装类型英文缩写全称对照（00:38 必区分）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th style="width:95px;">缩写</th><th style="width:185px;">中文名称 &amp; 英文全称</th><th>核心结构特点（选择题秒识别关键词）</th></tr></thead>
+            <tbody>
+              <tr><td><b>DIP</b></td><td>双列直插式封装<br><small>Dual In-line Package</small></td><td><b>通孔插装（THT）</b>，引脚分列两侧，成本低、牢固，但引脚密度低、体积大。</td></tr>
+              <tr><td><b>PGA</b></td><td>针栅阵列封装<br><small>Pin Grid Array</small></td><td>底部密集<b>针状引脚</b>，配合插座<b>可重复插拔</b>、散热好、高引脚密度。</td></tr>
+              <tr><td><b>QFP</b></td><td>四侧引脚扁平封装<br><small>Quad Flat Package</small></td><td><b>表面贴装（SMT）</b>，引脚从<b>四侧</b>平行引出，几十至数百引脚，散热优于 DIP。</td></tr>
+              <tr><td><b>SOP</b></td><td>小外形封装<br><small>Small Outline Package</small></td><td><b>SMT</b>，体积紧凑小巧，海鸥翼（L 形）引脚从两侧/四侧引出，适合便携设备。</td></tr>
+              <tr><td><b>BGA</b></td><td>焊球阵列封装<br><small>Ball Grid Array</small></td><td>底部铺满<b>焊球阵列</b>，高 I/O 密度、寄生小、高频与散热优越（CPU/GPU 常用）。</td></tr>
+              <tr><td><b>LGA</b></td><td>焊盘阵列封装<br><small>Land Grid Array</small></td><td>底部为平坦<b>金属焊盘</b>（无焊球/插针），相比 BGA <b>更易更换处理器</b>。</td></tr>
+              <tr><td><b>CSP</b></td><td>芯片级封装<br><small>Chip Size/Scale Package</small></td><td>封装体体积<b>几乎与裸芯片本身相当</b>，超小型化、路径短、低寄生。</td></tr>
+              <tr><td><b>SiP / SIP</b></td><td>系统级封装<br><small>System in a Package</small></td><td>同一封装内集成多颗不同功能芯片与无源器件构成完整系统（注：传统直插语境下 SIP 亦指单列直插 Single In-line Package，按题干语境区分）。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>【补缺必背】第 2 &amp; 5 章双考 · MCM-L / MCM-C / MCM-D 三类基板对比（02:04）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th style="width:110px;">类型</th><th>基板与工艺路线（看后缀字母秒记！）</th><th>互连密度</th><th>成本</th><th>典型优势 / 定位</th></tr></thead>
+            <tbody>
+              <tr><td><b>MCM-L</b><br><small>Laminate 层压</small></td><td>有机塑料<b>层压板</b> + 铜导体（先进 PCB/PWB 工艺）</td><td>低</td><td><b>最低</b></td><td>便宜、量产成熟；热性能与可靠性一般</td></tr>
+              <tr><td><b>MCM-C</b><br><small>Ceramic 陶瓷</small></td><td><b>共烧陶瓷</b> / 玻璃陶瓷基板 + <b>厚膜</b>丝网印刷金属</td><td>中</td><td>中等</td><td>耐高温、<b>可气密</b>、可埋无源器件、高可靠</td></tr>
+              <tr><td><b>MCM-D</b><br><small>Deposited 薄膜</small></td><td>硅/陶瓷/金属底板上交替<b>薄膜沉积</b>金属与介质层</td><td><b>最高</b></td><td>最高</td><td>细线宽、高速低寄生、热/可靠性最优</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>【补缺必背】第 3 章 · 四大可靠性加速模型（03:27 必分清对应应力！）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th style="width:165px;">模型名称</th><th style="width:140px;">针对的应力类型</th><th style="width:210px;">课件公式（Slide 10）</th><th>核心记忆抓手</th></tr></thead>
+            <tbody>
+              <tr><td><b>Arrhenius 模型</b><br><small>阿伦尼乌斯模型</small></td><td><b>高温</b>（热激活老化）</td><td><i>L</i> = <i>A</i> · <i>e</i><sup>−<i>E</i><sub>a</sub>/(<i>kT</i>)</sup></td><td>只含温度 <i>T</i> 与激活能 <i>E</i><sub>a</sub>，最常用高温耐久性模型</td></tr>
+              <tr><td><b>Coffin-Manson 模型</b><br><small>科芬-曼森模型</small></td><td><b>高低温循环</b>（热疲劳）</td><td><i>N</i><sub>f</sub> = ½ (Δ<i>γ</i><sub>τ</sub> / 2<i>ε</i><sub>f</sub>)<sup>1/<i>c</i></sup></td><td>算温度循环下的<b>低周疲劳循环次数 <i>N</i><sub>f</sub></b>（焊点热疲劳）</td></tr>
+              <tr><td><b>Peck 模型</b><br><small>佩克模型</small></td><td><b>湿度 + 高温</b>（湿热）</td><td><i>t</i> = <i>A</i> · (RH)<sup>−<i>n</i></sup> · <i>e</i><sup><i>E</i><sub>a</sub>/(<i>kT</i>)</sup></td><td>式中有相对湿度 <b>RH</b>，预测湿热环境腐蚀/分层寿命</td></tr>
+              <tr><td><b>Black 模型</b><br><small>布莱克模型</small></td><td><b>电迁移</b>（大电流+高温）</td><td>MTTF = <i>A</i> · (1/<i>J</i><sup><i>n</i></sup>) · <i>e</i><sup><i>E</i><sub>a</sub>/(<i>kT</i>)</sup></td><td>式中有电流密度 <b><i>J</i></b>，预测金属互连电迁移平均失效时间</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>【补缺必背】第 3 章 · 封装六大失效类型与失效分析原则（03:54）</h3>
+        <div class="grid-2">
+          <div class="mini-box">
+            <h4>六大主要封装失效类型（按机理分 · Slide 17）</h4>
+            <ul>
+              <li><b>① 疲劳失效：</b>循环载荷累积损伤致裂（金属/聚合物常见，<b>陶瓷最不易疲劳</b>）。</li>
+              <li><b>② 分层（剥离）：</b>不同材料界面出现缝隙，<b>湿气</b>是诱发分层的关键因素。</li>
+              <li><b>③ 气相诱导裂缝（爆米花现象）：</b>塑封吸湿后经回流焊高温，水汽急剧汽化撑裂封装。</li>
+              <li><b>④ 脆性断裂：</b>几乎无塑性变形骤然断裂（陶瓷、玻璃、硅），按最大主应力判断。</li>
+              <li><b>⑤ 韧性断裂：</b>先发生显著不可逆塑性变形后断裂（多见于金属）。</li>
+              <li><b>⑥ 翘曲引起的失效：</b>不同 CTE 材料黏结受温变弯曲，引发焊点裂纹/键合失效/分层。</li>
+            </ul>
+          </div>
+          <div class="mini-box">
+            <h4>封装失效分析流程与基本原则（Slide 24）</h4>
+            <ul>
+              <li><b>🔥 铁律基本原则：</b><b>先外部分析，后内部分析；先非破坏性分析，后破坏性分析！</b></li>
+              <li><b>前半程（外部 + 非破坏性）：</b>失效发生 → 样品情况调查 → 外观检查 → 电特性测试（确认失效模式）→ <b>检漏、X 射线检查、超声波显微镜扫描（SAT）</b>。</li>
+              <li><b>后半程（内部 + 破坏性）：</b><b>内部气氛检测 → 开封 → 电镜（SEM）内部观察</b> → 失效定位分析 → 物理分析 → 确认失效原因 → 出具失效分析报告。</li>
             </ul>
           </div>
         </div>
 
         <div class="refs">
           <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch1_slide_010.jpg" data-cap="封测第1章 Slide 10：封装四大核心功能">看四大功能</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch1_slide_012.jpg" data-cap="封测第1章 Slide 12：常见封装类型缩写演进">看封装缩写</button>
           <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch1_slide_032.jpg" data-cap="封测第1章 Slide 32：先进封装四要素判据">看四要素</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch2_slide_023.jpg" data-cap="封测第2章 Slide 23：MCM-L / MCM-C / MCM-D 分类">看 MCM 分类</button>
           <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch3_slide_004.jpg" data-cap="封测第3章 Slide 4：可靠度与失效率定义">看 Slide 4</button>
-          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch3_slide_019.jpg" data-cap="封测第3章 Slide 19：爆米花失效机理">看爆米花</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch3_slide_010.jpg" data-cap="封测第3章 Slide 10：四大可靠性加速模型">看加速模型</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch3_slide_017.jpg" data-cap="封测第3章 Slide 17：封装六大失效类型">看六大失效</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch3_slide_024.jpg" data-cap="封测第3章 Slide 24：封装失效分析方法与原则">看失效分析</button>
         </div>
       </section>
 
@@ -1637,28 +1714,67 @@
           <div class="fig-cap"><b>图 12-1：</b>左图直接拿第 4 章填空分；右图直击第 6 章开头与结尾双强调的扇入 vs 扇出比较题！</div>
         </div>
 
+        <h3>【补缺必背】第 4 章 · 三大封装材料优缺点 &amp; TIM1 / TIM2（04:30）</h3>
         <div class="tbl-wrap">
           <table>
-            <thead><tr><th style="width:170px;">对比主题</th><th>前者</th><th>后者</th></tr></thead>
+            <thead><tr><th style="width:125px;">材料类别</th><th>核心优点</th><th>主要缺点 / 注意点</th><th>典型应用与常考问法</th></tr></thead>
             <tbody>
               <tr>
-                <td><b>第 5 章：单芯片 vs 多芯片（MCM）</b></td>
-                <td>单芯片封装：1 个壳只封 1 颗芯片，芯片间靠 PCB 长线通信。</td>
-                <td><b>多芯片模块 MCM</b>：同一基板（陶瓷/有机/硅）互连多颗裸片 ⇒ <b>互连更短、时延更小、封装效率高</b>；难点是集中散热。</td>
+                <td><b>金属材料</b><br><small>Cu / Al / Cu-W / Al-SiC</small></td>
+                <td><b>高导热、高机械强度、优异电磁屏蔽</b>、加工精度高、气密性好</td>
+                <td>纯 Cu/Al <b>CTE 过高</b>（与 Si 不匹配）且较重，需用复合材料（铜钨/铝碳化硅/铜金刚石）调 CTE</td>
+                <td>高可靠/军工气密外壳、金属基板 IMS、散热盖</td>
               </tr>
               <tr>
-                <td><b>第 6 章：常规键合方式</b></td>
-                <td><b>引线键合（WB）</b>：利用<b>超声、热、压力</b>三大机制把金/铜/铝细丝焊到引脚，灵活成熟、成本低。</td>
-                <td><b>倒装焊（FC）</b>：芯片<b>面朝下</b>通过焊料凸点直接连到基板，路径最短、高频寄生小、I/O 密度高（需底填胶 CUF 抗热失配）。</td>
+                <td><b>陶瓷材料</b><br><small>Al₂O₃ / AlN / BeO / SiC</small></td>
+                <td><b>介电常数低、强度高、高热导率、低 CTE 匹配硅、气密性与防潮性优异</b></td>
+                <td>较脆、加工难度和成本高于塑料（注：Al₂O₃ 最常用；<b>AlN 高导热且 CTE 匹配 Si</b>；BeO 粉末剧毒）</td>
+                <td>高可靠气密封装、高端基板（MCM-C）</td>
+              </tr>
+              <tr>
+                <td><b>聚合物 / 塑料</b><br><small>EMC 环氧模塑料</small></td>
+                <td><b>成本极低、重量轻、绝缘好、加热易成型/可塑性强、方便大批量制造</b></td>
+                <td><b>气密性不如陶瓷/金属</b>（易吸潮爆米花）；本征导热极低（≈0.2 W/m·K），需加高导热填料改性</td>
+                <td><b>🔥 民用封装绝对主力军！</b>（04:48 重点解释为何市占率最高）</td>
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-box">
+            <h4>热界面材料 TIM1 vs TIM2（05:29 必分清位置与要求！）</h4>
+            <ul>
+              <li><b>共同作用：</b>填补微观粗糙表面的微空隙，排出导热极差的空气（<i>k</i> ≈ 0.023 W/m·K），大幅降低接触热阻。</li>
+              <li><b>TIM1（芯片 ↔ 封装盖之间）：</b>紧贴发热源，要求<b>极高导热性能、匹配热膨胀系数（CTE）、电绝缘</b>。</li>
+              <li><b>TIM2（封装盖 ↔ 散热器之间）：</b>接触面积大，重点要求<b>优异的填充性/顺应性</b>，能填满大面积不平整缝隙。</li>
+              <li><b>减负提示（05:50）：</b>第 4 章的直接/间接冷却技术（喷雾、微通道、热管等）<b>应该不会考</b>。</li>
+            </ul>
+          </div>
+          <div class="mini-box">
+            <h4>第 5–6 章 · 单/多芯片、WB/FC 与 WLP 核心考点</h4>
+            <ul>
+              <li><b>单芯片 vs 多芯片（MCM）：</b>MCM 同基板集成多裸片 ⇒ <b>互连更短、时延更小、体积小、支持异构集成</b>；缺点是热密度叠加、协同设计/测试难。</li>
+              <li><b>WB（引线键合）vs FC（倒装焊）：</b><b>WB</b> 靠<b>打线（走金属丝）</b>+ 超声/热/压力互连；<b>FC</b> 将芯片正面翻转朝下，靠<b>焊料球/凸点</b>直接互连基板（路径最短、高频与 I/O 密度最优）。<b>TAB（载带自动焊）了解即可，应该不会考</b>（07:05）。</li>
+              <li><b>WLP（晶圆级封装）优势：</b>在晶圆上批量同时完成封装测试再切割，<b>封装体积最小</b>（扇入型与裸片等大）、电性能优、量产成本低。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pitfall">
+          <b>🔥 补充录音压轴防混淆红框（08:04 反复叮嘱“别混到一块”！）：</b><br>
+          • <b>多芯片模块（MCM）</b>面临的头号核心问题 ＝ <b>散热困难（多芯片热量集中，散热散不出去）</b>！<br>
+          • <b>晶圆级封装（WLP，尤其扇出型）</b>面临的头号核心问题 ＝ <b>晶圆翘曲（CTE 失配导致芯片/晶圆容易翘曲变形）</b>！
         </div>
 
         <div class="slide-strip">
           <button type="button" class="slide-thumb" data-img="assets/slides/pkg_ch4_slide_005.jpg" data-cap="封测第4章 Slide 5：热管理三级封装层级">
             <img src="assets/slides/pkg_ch4_slide_005.jpg" alt="热管理 Slide 5" loading="lazy"/>
             <div class="st-cap">封测第4章 Slide 5 · 三级热管理<span>点击放大</span></div>
+          </button>
+          <button type="button" class="slide-thumb" data-img="assets/slides/pkg_ch4_slide_024.jpg" data-cap="封测第4章 Slide 24：热界面材料 TIM1 与 TIM2 位置及要求">
+            <img src="assets/slides/pkg_ch4_slide_024.jpg" alt="TIM Slide 24" loading="lazy"/>
+            <div class="st-cap">封测第4章 Slide 24 · TIM1 / TIM2<span>点击放大</span></div>
           </button>
           <button type="button" class="slide-thumb" data-img="assets/slides/pkg_ch6_slide_023.jpg" data-cap="封测第6章 Slide 23：扇入型与扇出型 WLP 结构对照">
             <img src="assets/slides/pkg_ch6_slide_023.jpg" alt="WLP Slide 23" loading="lazy"/>
@@ -1671,20 +1787,23 @@
         </div>
 
         <div class="refs">
-          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch5_slide_017.jpg" data-cap="封测第5章 Slide 17：多芯片模块 MCM">看 MCM Slide 17</button>
-          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch6_slide_024.jpg" data-cap="封测第6章 Slide 24：晶圆级扇入型工艺流程">看扇入流程 Slide 24</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch4_slide_026.jpg" data-cap="封测第4章 Slide 26：金属及复合材料性能表">看金属材料表</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch4_slide_027.jpg" data-cap="封测第4章 Slide 27：陶瓷材料性能表">看陶瓷材料表</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch5_slide_018.jpg" data-cap="封测第5章 Slide 18：MCM-L / C / D 对比">看 MCM 对比</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch6_slide_029.jpg" data-cap="封测第6章 Slide 29：扇出型封装三大挑战与翘曲">看扇出挑战</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/pkg_ch6_slide_043.jpg" data-cap="封测第6章 Slide 43：晶圆级封装翘曲可靠性">看晶圆翘曲</button>
         </div>
       </section>
 
-      <!-- ==================== 模块 13：15 题自测 ==================== -->
+      <!-- ==================== 模块 13：20 题自测 ==================== -->
       <section class="card" id="mfg-quiz">
         <div class="card-head">
           <div>
-            <div class="badges"><span class="badge b-ok">覆盖全部必考计算与简答</span></div>
-            <h2>15 题考前交互式自测（即时判分 + 深度解析）</h2>
+            <div class="badges"><span class="badge b-ok">覆盖全部必考计算、简答与补充封测重点</span></div>
+            <h2>20 题考前交互式自测（即时判分 + 深度解析）</h2>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="prog-pill" id="quizScore">得分 0 / 15</span>
+            <span class="prog-pill" id="quizScore">得分 0 / 20</span>
             <button type="button" class="btn btn-plain" id="quizReset">重做全部</button>
           </div>
         </div>
@@ -1991,7 +2110,12 @@
       { q: '12. 离子注入后必须进行热退火，它的双重核心目的是？', opts: ['清洗硅片并涂光刻胶', '① 修复高能离子撞击造成的晶格损伤；② 让杂质原子进入替位实现电激活', '增加氧化层厚度', '制造沟道效应'], ans: 1, exp: '刚注入的杂质大多卡在晶格间隙不导电且晶格受损，必须退火修复并替位激活，同时用 RTA 控制热预算防展宽。' },
       { q: '13. 封装第 1 章先进封装的“四要素”是？', opts: ['引线、塑料、散热片、螺丝', '凸点（bump）、重布线（RDL）、硅通孔（TSV）、晶圆技术（wafer）', '光刻、刻蚀、氧化、扩散', '单选、填空、判断、简答'], ans: 1, exp: '满足凸点、RDL、TSV、晶圆技术四要素之一即可称为先进封装（封测第 1 章 Slide 32）。' },
       { q: '14. 老师反复强调封测第 4 章“会出填空题”的热管理三级封装层级是？', opts: ['芯片级（封装级）、板卡级、系统级', '前道级、中道级、后道级', '导热级、对流级、辐射级', '一级、二级、零级'], ans: 0, exp: 'M27 / M28 明确强调：底层芯片级、中间板卡级、顶层系统级。' },
-      { q: '15. 晶圆级封装中，扇出型（Fan-Out）相对扇入型（Fan-In）的关键区别是？', opts: ['焊球只能排在裸片投影以内', '借模塑材料和 RDL 把焊球排到裸片投影外，可容纳更多 I/O，但需控制芯片偏移与翘曲', '完全不需要 RDL 重布线', '只适用于 I/O 极少的简单芯片'], ans: 1, exp: '判断扇入/扇出就看焊球是否超出裸芯片投影面积；扇出突破面积限制支持高 I/O，代价是芯片偏移与翘曲控制。' }
+      { q: '15. 晶圆级封装中，扇出型（Fan-Out）相对扇入型（Fan-In）的关键区别是？', opts: ['焊球只能排在裸片投影以内', '借模塑材料和 RDL 把焊球排到裸片投影外，可容纳更多 I/O，但需控制芯片偏移与翘曲', '完全不需要 RDL 重布线', '只适用于 I/O 极少的简单芯片'], ans: 1, exp: '判断扇入/扇出就看焊球是否超出裸芯片投影面积；扇出突破面积限制支持高 I/O，代价是芯片偏移与翘曲控制。' },
+      { q: '16. 下列封装英文缩写与中文含义对应错误的是？', opts: ['QFP：四侧引脚扁平封装', 'SOP：小外形封装', 'CSP：芯片级封装（体积接近裸片）', 'DIP：底部焊球阵列封装'], ans: 3, exp: 'DIP 是双列直插式封装（Dual In-line Package），底部焊球阵列封装是 BGA（Ball Grid Array）。' },
+      { q: '17. 关于 MCM-L、MCM-C、MCM-D 三类多芯片模块基板，下列说法正确的是？', opts: ['MCM-L 为有机层压板成本最低；MCM-C 为共烧陶瓷厚膜；MCM-D 为薄膜沉积互连密度最高', 'MCM-L 互连密度最高', 'MCM-D 成本最低', 'MCM-C 采用塑料层压工艺'], ans: 0, exp: '看字母记：L=Laminate(层压/便宜)、C=Ceramic(共烧陶瓷/厚膜/气密)、D=Deposited(薄膜沉积/密度最高)。' },
+      { q: '18. 在可靠性四大加速模型中，分别对应“高温、高低温循环、湿热、电迁移”的正确顺序是？', opts: ['Black / Peck / Coffin-Manson / Arrhenius', 'Arrhenius / Coffin-Manson / Peck / Black', 'Peck / Arrhenius / Black / Coffin-Manson', 'Coffin-Manson / Black / Arrhenius / Peck'], ans: 1, exp: 'Arrhenius(高温)、Coffin-Manson(温循低周疲劳)、Peck(含 RH 湿热)、Black(含电流密度 J 电迁移)，封测第3章 Slide 10。' },
+      { q: '19. 关于封装失效分析原则、封装材料与热界面材料（TIM），下列说法正确的是？', opts: ['失效分析应先破坏性开封再做 X 射线检查', 'TIM1 位于封装盖与散热器之间，TIM2 位于芯片与封装盖之间', '民用封装大多采用塑料是因为成本低、加热易成型；TIM1 在芯片与封装盖之间要求高导热与 CTE 匹配', '陶瓷封装气密性不如塑料'], ans: 2, exp: '失效分析原则是“先外后内、先非破坏后破坏”；TIM1 在芯片-封装盖间（高导热/CTE匹配/绝缘），TIM2 在封装盖-散热器间（填大面积不平整）。' },
+      { q: '20. 补充录音特别提醒防混淆：多芯片模块（MCM）与晶圆级封装（WLP）各自面临的头号核心问题分别是？', opts: ['MCM 是晶圆翘曲；WLP 是散热散不出去', 'MCM 是多芯片集中散热困难；WLP 是晶圆/芯片翘曲', '两者核心问题完全相同', '两者都不存在热或力学问题'], ans: 1, exp: '牢记对比：MCM 多芯片堆叠/集成 → 热量集中“散热散不出去”；WLP 晶圆级加工 → CTE 失配易出现“晶圆翘曲”！' }
     ];
 
     let qAnswered = {};
