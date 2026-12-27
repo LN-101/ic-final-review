@@ -448,8 +448,8 @@
         </div>
         <div class="bar-bg"><div class="bar-fill" id="cmosBar"></div></div>
         <div class="progress-meta">
-          <span id="cmosCount">已掌握 0 / 10 个模块</span>
-          <span>推荐先攻：MOS 三区 → 功耗 → 多米诺逻辑</span>
+          <span id="cmosCount">已掌握 0 / 11 个模块</span>
+          <span>🔥 先攻：例3-6 → P90 → P104 → P87</span>
         </div>
         <div class="pending-box">
           <b>待攻克模块（点击直达）</b>
@@ -499,37 +499,40 @@
       </div>
 
       <div class="intel-card">
-        <h3><span class="tag t-cmos">数字 CMOS</span> 题型与必考范围</h3>
+        <h3><span class="tag t-cmos">数字 CMOS</span> 100 分精准题型与《重中之重》锁定</h3>
         <table>
           <thead>
-            <tr><th style="width:110px;">章节 / 题型</th><th>老师原话口径与复习重点</th></tr>
+            <tr><th style="width:120px;">题型 / 分值</th><th>精准压题范围与避坑提醒（已对照《重中之重》手写清单）</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><b>客观题</b></td>
-              <td>单选 <b>10 道 × 2 分</b>（较简单）+ 多选题 + 判断题。</td>
+              <td><b>客观题</b><br><span class="tag t-hot">共 40 分</span></td>
+              <td><b>单选 10×2=20 分 + 多选 5×2=10 分 + 判断 10×1=10 分</b>。<br><b style="color:#b91c1c;">必看来源：</b><b>阶段性测试（必看！3 次 75 题）</b> + 依托 PPT（<b>① 存储器相关 PPT Slide 228–256 ② 翻看自己收藏的图片</b>）。</td>
             </tr>
             <tr>
-              <td><b>第 3 章 MOS</b><br><span class="tag t-hot">今年新大题</span></td>
-              <td>往年太简单不考大题，<b>今年新出一道大题</b>！重点是三大方程、工作区判断、含 1～2 个电阻的电路计算（体效应易出小题）。</td>
+              <td><b>设计题</b><br><span class="tag t-hot">3×5 = 15 分</span></td>
+              <td><b>静态 CMOS / 动态 CMOS / 多米诺（Domino）</b>。<br><b style="color:#b91c1c;">⚠️ 特别注意：自带非逻辑！</b>（静态与基础动态天然反相；多米诺带反相器为同相，画带横杠式需先德摩根转化）。</td>
             </tr>
             <tr>
-              <td><b>第 5 章反相器</b><br><span class="tag t-hot">重点中的重点</span></td>
-              <td>① <b>噪声容限</b>（<span class="tag t-hot">明确会考大题</span>）+ VTC/ITC/对称反相器<br>② <b>延时时间</b>（<span class="tag t-hot">今年新大题</span>，恒流模型 + 最坏通路等效）<br>③ <b>功耗</b>（<span class="tag t-hot">100% 必考</span>，充放电活跃系数 + 补讲短路功耗）<br>④ <b>梯形/锥形缓冲器</b>（每年必出，最优系数 e、向上取整）</td>
+              <td><b>解答计算</b><br><span class="tag t-hot">3×10 = 30 分</span></td>
+              <td>① <b>第 3 章：例 3-6（假设类型 · p.51 / Slide 74）</b>——先设饱和算 <i>I</i><sub>D</sub>、<i>V</i><sub>DS</sub> 并<b>必写验区</b>（防失败转线性区练例 3-7）；<br>② <b>P90：短路功耗求解（自测 5-17）</b>——脉冲面积 ÷ 周期 × <i>V</i><sub>DD</sub>（161.3 μW）；<br>③ <b>P104：非控制逻辑（自测 6-6 / 6-7 / 6-8）</b>——AND/NAND=1，OR/NOR=0（<b>已勘误自测 6-6 原书串行印错！</b>）。</td>
             </tr>
             <tr>
-              <td><b>第 7 章设计</b><br><span class="tag t-hot">3 道设计题</span></td>
-              <td><b>百分之百考，共 3 道！</b>互补静态（直译法 + 德摩根转化法）、动态逻辑与<b>多米诺逻辑（必考）</b>、传输门/通过门（如异或）。</td>
+              <td><b>综合大题</b><br><span class="tag t-hot">1×15 = 15 分</span></td>
+              <td><b>教材 P87：<i>τ</i><sub>fall</sub> &amp; <i>τ</i><sub>rise</sub> 公式换算！</b>掌握式 (5-8)~(5-10) 系数互换、例 5-8 比例换算、自测 5-11~5-13（含自测 5-12 勘误与反求 <i>W</i>/<i>L</i>），联考第 6 章最坏通路等效反相器（Slide 141）。</td>
             </tr>
             <tr>
-              <td><b>第 8 章时序</b></td>
-              <td>D 触发器原理与波形、D/Clk 线延迟对 t<sub>su</sub>/t<sub>hold</sub> 的影响、时钟周期与保持时间两条系统约束（考小题）。</td>
+              <td><b>其余高频</b></td>
+              <td>VTC/ITC/噪声容限、锥形缓冲器（最优倍数 <i>e</i>、级数向上取整）、第 8 章 D 触发器波形/加延迟方向/两条系统时序约束。</td>
             </tr>
           </tbody>
         </table>
+        <div class="warn-box" style="margin-top:10px;">
+          <b>📸 考前私房三步提醒：</b>① 刷完本地 <b>3 次阶段性测试（75 题）</b>；② 速背数电复习页「存储器 PPT 29 页全汇总」；③ <b>别忘了翻看自己收藏的图片！</b>
+        </div>
         <div class="skip-box">
           <b>明确减负（不用死磕深挖）：</b>
-          第 9 章 SRAM <b>读写今年不出大题</b>（只记宽长比调整与 SRAM/DRAM 区别）；第 10 章可编程器件<b>只考基本概念，不考具体电路</b>；第 4 章 Elmore 了解即可；第 11 章版图、第 12 章制造不考。
+          第 9 章 SRAM <b>读写今年不出大题</b>（只记宽长比与存储器 PPT 客观考点）；第 10 章可编程器件<b>只考基本概念，不考具体电路</b>；第 4 章 Elmore 了解即可；第 11 章版图、第 12 章制造不考。
         </div>
       </div>
     </section>
@@ -551,7 +554,7 @@
     </section>
 
     <footer>
-      本复习站为纯图文轻量版（支持 GitHub Pages 在线访问，含全部 65 张精选 PPT 原图，不含音频切片）。已修正原稿及原教材勘误（制造作业 3-5 为 2.26 h、数电例 3-9 为 pMOS 35.56 μA、例 5-10 正确式为 4.67 μA / 9.33 μW），并经视觉渲染逐图校核。
+      本复习站为纯图文轻量版（支持 GitHub Pages 在线访问，含全部 86 张精选 PPT 原图，不含音频切片）。已修正原稿及原教材勘误（制造作业 3-5 为 2.26 h、数电例 3-9 为 pMOS 35.56 μA、例 5-10 为 4.67 μA / 9.33 μW、自测 5-12 为 591.7 ps、P104 自测 6-6 串行答案勘误），并经视觉渲染逐图校核。
     </footer>
   </main>
 
@@ -580,15 +583,16 @@
     ];
     const CMOS_MODULES = [
       ['cmos-0', '水龙头导读'],
-      ['cmos-ch3', 'MOS大题'],
+      ['cmos-ch3', '🔥例3-6与MOS'],
       ['cmos-vtc', 'VTC与噪声'],
-      ['cmos-delay', '延迟与尺寸'],
+      ['cmos-delay', '🔥P87延迟综合'],
+      ['cmos-ncls', '🔥P104非控制'],
       ['cmos-buf', '锥形缓冲器'],
       ['cmos-dynp', '充放电功耗'],
-      ['cmos-scp', '短路功耗'],
-      ['cmos-style', '静态与多米诺'],
+      ['cmos-scp', '🔥P90短路功耗'],
+      ['cmos-style', '🔥静态与多米诺'],
       ['cmos-tg', '传输门异或'],
-      ['cmos-small', '8-10章小题']
+      ['cmos-small', '🔥客观40分/存储']
     ];
 
     function loadProgress() {

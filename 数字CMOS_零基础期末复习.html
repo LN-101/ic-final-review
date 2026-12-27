@@ -160,11 +160,57 @@
       border-radius: 6px; display: inline-block;
     }
     .b-hot { background: var(--hot-soft); color: var(--hot); border: 1px solid var(--hot-border); }
+    .b-super { background: #dc2626; color: #fff; border: 1px solid #991b1b; box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25); }
     .b-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
     .b-cmos { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
     .b-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-border); }
     .b-ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok-border); }
     .b-skip { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+    /* Priority Blueprint Card */
+    .priority-card {
+      background: linear-gradient(180deg, #fff5f5 0%, #ffffff 30%);
+      border: 2px solid #dc2626;
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      box-shadow: 0 8px 26px rgba(220, 38, 38, 0.1);
+      scroll-margin-top: 74px;
+    }
+    .priority-card .card-head { border-bottom-color: #fecaca; }
+    .priority-card h2 { color: #991b1b; }
+    .score-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 11px; margin: 12px 0;
+    }
+    .score-tile {
+      display: block; text-decoration: none; color: inherit;
+      background: #fff; border: 1px solid #fecaca; border-left: 4px solid #dc2626;
+      border-radius: 11px; padding: 11px 13px;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .score-tile:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(185, 28, 28, 0.12); }
+    .score-tile.blue { border-color: #bfdbfe; border-left-color: #1d4ed8; }
+    .score-tile.purple { border-color: #ddd6fe; border-left-color: #6d28d9; }
+    .score-tile .st-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 4px; }
+    .score-tile .st-name { font-size: 13.5px; font-weight: 800; color: #0f172a; }
+    .score-tile .st-pts { font-size: 13px; font-weight: 900; color: #dc2626; white-space: nowrap; }
+    .score-tile.blue .st-pts { color: #1d4ed8; }
+    .score-tile.purple .st-pts { color: #6d28d9; }
+    .score-tile .st-desc { font-size: 12.6px; color: #475569; line-height: 1.55; }
+    .remind-box {
+      background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #f59e0b; border-left: 4px solid #d97706;
+      border-radius: 12px; padding: 13px 16px; margin: 12px 0 0;
+      font-size: 13.8px; color: #78350f;
+    }
+    .remind-box b { color: #92400e; }
+    .remind-box a.pill-go {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #b45309; color: #fff; text-decoration: none;
+      font-size: 12.5px; font-weight: 700; padding: 3px 11px;
+      border-radius: 999px; margin-left: 6px;
+    }
+    .remind-box a.pill-go:hover { background: #92400e; }
 
     .done-btn {
       cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 700;
@@ -406,7 +452,7 @@
     @media (max-width: 960px) {
       .layout { grid-template-columns: 1fr; }
       aside.toc { position: static; max-height: none; }
-      .grid-2, .chain-bar { grid-template-columns: 1fr; }
+      .grid-2, .chain-bar, .score-grid { grid-template-columns: 1fr; }
     }
     @media print {
       .topbar, aside.toc, .audio-dock, .lightbox, .done-btn, .refs, .slide-strip, .widget { display: none !important; }
@@ -424,7 +470,7 @@
         <a href="数字CMOS_零基础期末复习.html" class="active">数字 CMOS</a>
       </nav>
       <div class="controls">
-        <span class="prog-pill" id="progPill">已掌握 0 / 10</span>
+        <span class="prog-pill" id="progPill">已掌握 0 / 11</span>
         <button type="button" class="btn" id="modeBtn">切换到：考前速背模式</button>
         <button type="button" class="btn btn-plain" onclick="window.print()">打印本页</button>
       </div>
@@ -434,34 +480,84 @@
   <div class="layout">
     <aside class="toc" aria-label="章节导航">
       <h4>数字 CMOS 精讲目录</h4>
+      <div class="toc-group" style="color:#dc2626;">🔥 考前重中之重锁定</div>
+      <a href="#cmos-priority" style="color:#b91c1c;font-weight:700;"><span>★ 100分压题总览作战卡</span></a>
       <div class="toc-group">第一步 · 零基础入门</div>
       <a href="#cmos-0" data-toc="cmos-0"><span>0. 彻底分清 nMOS 与 pMOS</span><span class="tick">✓</span></a>
-      <div class="toc-group">第二步 · 必考计算大题</div>
-      <a href="#cmos-ch3" data-toc="cmos-ch3"><span>1. 第3章 MOS 管与电阻计算</span><span class="tick">✓</span></a>
-      <a href="#cmos-vtc" data-toc="cmos-vtc"><span>2. VTC/ITC 与噪声容限大题</span><span class="tick">✓</span></a>
-      <a href="#cmos-delay" data-toc="cmos-delay"><span>3. 恒流延迟与最坏通路尺寸</span><span class="tick">✓</span></a>
-      <a href="#cmos-buf" data-toc="cmos-buf"><span>4. 锥形（梯形）缓冲器</span><span class="tick">✓</span></a>
-      <a href="#cmos-dynp" data-toc="cmos-dynp"><span>5. 动态充放电功耗与活跃系数</span><span class="tick">✓</span></a>
-      <a href="#cmos-scp" data-toc="cmos-scp"><span>6. 直流短路功耗与教材勘误</span><span class="tick">✓</span></a>
+      <div class="toc-group">第二步 · 必考解答与综合大题</div>
+      <a href="#cmos-ch3" data-toc="cmos-ch3"><span>1. 🔥 例3-6与MOS电阻计算</span><span class="tick">✓</span></a>
+      <a href="#cmos-vtc" data-toc="cmos-vtc"><span>2. VTC/ITC 与噪声容限</span><span class="tick">✓</span></a>
+      <a href="#cmos-delay" data-toc="cmos-delay"><span>3. 🔥 P87 τr/τf 综合换算</span><span class="tick">✓</span></a>
+      <a href="#cmos-ncls" data-toc="cmos-ncls"><span>4. 🔥 P104 非控制逻辑(6-6~8)</span><span class="tick">✓</span></a>
+      <a href="#cmos-buf" data-toc="cmos-buf"><span>5. 锥形（梯形）缓冲器</span><span class="tick">✓</span></a>
+      <a href="#cmos-dynp" data-toc="cmos-dynp"><span>6. 动态充放电功耗与活跃系数</span><span class="tick">✓</span></a>
+      <a href="#cmos-scp" data-toc="cmos-scp"><span>7. 🔥 P90 短路功耗(自测5-17)</span><span class="tick">✓</span></a>
       <div class="toc-group">第三步 · 3 道必考设计题</div>
-      <a href="#cmos-style" data-toc="cmos-style"><span>7. 静态直译/德摩根/多米诺</span><span class="tick">✓</span></a>
-      <a href="#cmos-tg" data-toc="cmos-tg"><span>8. 传输门与异或门设计</span><span class="tick">✓</span></a>
-      <div class="toc-group">第四步 · 小题与考前验收</div>
-      <a href="#cmos-small" data-toc="cmos-small"><span>9. 触发器、时序约束与 SRAM</span><span class="tick">✓</span></a>
-      <a href="#cmos-quiz"><span>10. 15 题考前交互自测</span></a>
+      <a href="#cmos-style" data-toc="cmos-style"><span>8. 🔥 静态/动态/多米诺(自带非)</span><span class="tick">✓</span></a>
+      <a href="#cmos-tg" data-toc="cmos-tg"><span>9. 传输门与异或门设计</span><span class="tick">✓</span></a>
+      <div class="toc-group">第四步 · 客观题40分与验收</div>
+      <a href="#cmos-small" data-toc="cmos-small"><span>10. 🔥 阶段测试/存储器PPT/时序</span><span class="tick">✓</span></a>
+      <a href="#cmos-quiz"><span>11. 20 题考前交互自测</span></a>
     </aside>
 
     <main>
       <section class="hero">
-        <span class="hero-tag">按校对后的课堂原声 + 课件原图 + 教材扫描页 + 智慧树高频题重构</span>
+        <span class="hero-tag">已同步《重中之重》100分精准压题清单 + 课堂原声 + 课件原图 + 教材勘误</span>
         <h1>《数字 CMOS 集成电路设计》零基础精讲与期末通关</h1>
-        <p>试卷结构：单选 10×2=20 分 + 多选 + 判断 + <b>第 7 章 3 道电路设计题（100% 必考）</b> + 计算大题（第 3 章今年新出大题、第 5 章噪声容限/延迟/功耗）。下面把每个概念从“水龙头直觉”讲到“考场标准列式”，配齐标准电路图与原图对照。</p>
+        <p>精准满分结构：<b>单选 10×2=20 分 + 多选 5×2=10 分 + 判断 10×1=10 分</b>（共 40 分，紧扣阶段性测试与存储器 PPT）+ <b>设计 3×5=15 分</b>（静态/动态/多米诺，注意自带非逻辑）+ <b>解答计算 3×10=30 分</b>（例 3-6 / P90 自测 5-17 / P104 非控制逻辑）+ <b>综合题 1×15=15 分</b>（P87 τ<sub>fall</sub> &amp; τ<sub>rise</sub> 公式换算）。</p>
         <div class="chain-bar">
-          <a class="chain-node" href="#cmos-ch3"><b>① 第 3 章 MOS</b><span>算清 1 只管子给多大电流 · 今年新大题</span></a>
-          <a class="chain-node" href="#cmos-vtc"><b>② 第 5 章 反相器</b><span>噪声容限 · 延迟 · 功耗 · 重点中的重点</span></a>
-          <a class="chain-node" href="#cmos-delay"><b>③ 第 6 章 组合门</b><span>多管串并联等效为反相器算尺寸</span></a>
-          <a class="chain-node" href="#cmos-style"><b>④ 第 7 章 设计</b><span>静态 / 多米诺 / 传输门 · 3 题必考</span></a>
-          <a class="chain-node" href="#cmos-small"><b>⑤ 第 8–10 章</b><span>触发器时序与 SRAM 小题 · 读写不出大题</span></a>
+          <a class="chain-node" href="#cmos-ch3"><b>① 解答 10分 · 例3-6</b><span>MOS 假设计算+验区</span></a>
+          <a class="chain-node" href="#cmos-scp"><b>② 解答 10分 · P90</b><span>短路功耗 · 自测 5-17</span></a>
+          <a class="chain-node" href="#cmos-ncls"><b>③ 解答 10分 · P104</b><span>非控制逻辑 · 自测 6-6~8</span></a>
+          <a class="chain-node" href="#cmos-delay"><b>④ 综合 15分 · P87</b><span>τ<sub>r</sub>/τ<sub>f</sub> 换算 + 等效尺寸</span></a>
+          <a class="chain-node" href="#cmos-style"><b>⑤ 设计 15分 + 客观40分</b><span>静态/动态/多米诺 + 存储器</span></a>
+        </div>
+      </section>
+
+      <!-- ==================== 重中之重 · 100分精准作战卡 ==================== -->
+      <section class="priority-card" id="cmos-priority">
+        <div class="card-head">
+          <div>
+            <div class="badges">
+              <span class="badge b-super">🔥 重中之重 · 考前必看</span>
+              <span class="badge b-hot">严格对照手写核心清单 · 满分 100 分全拆解</span>
+            </div>
+            <h2>《数字 CMOS》100 分终极压题作战图（点击任意卡片直达精讲）</h2>
+          </div>
+        </div>
+
+        <div class="score-grid">
+          <a class="score-tile blue" href="#cmos-small">
+            <div class="st-top"><span class="st-name">① 客观题（单/多/判）</span><span class="st-pts">20+10+10 = 40 分</span></div>
+            <div class="st-desc">单选 10×2 + 多选 5×2 + 判断 10×1。<b>阶段性测试（必看）</b> + <b>依托 PPT：① 存储器相关 PPT ② 翻看自己收藏的图片</b>！</div>
+          </a>
+          <a class="score-tile purple" href="#cmos-style">
+            <div class="st-top"><span class="st-name">② 电路设计题（3 题）</span><span class="st-pts">3 × 5 = 15 分</span></div>
+            <div class="st-desc"><b>静态 CMOS / 动态 CMOS / 多米诺（Domino）</b>。<br><b style="color:#b91c1c;">⚠️ 特别注意：自带非逻辑！</b>画前必核对输出有无反号！</div>
+          </a>
+          <a class="score-tile" href="#cmos-delay">
+            <div class="st-top"><span class="st-name">③ 压轴综合题（1 题）</span><span class="st-pts">1 × 15 = 15 分</span></div>
+            <div class="st-desc"><b>教材 P87：<i>τ</i><sub>fall</sub> &amp; <i>τ</i><sub>rise</sub> 公式换算！</b>掌握式 (5-8)~(5-10) 展开、反求 <i>W</i>/<i>L</i>、比例换算 + 第 6 章最坏通路等效反相器。</div>
+          </a>
+          <a class="score-tile" href="#cmos-ch3">
+            <div class="st-top"><span class="st-name">④ 解答计算 ①（第3章）</span><span class="st-pts">10 分</span></div>
+            <div class="st-desc"><b>例 3-6（假设类型 · p.51 / Slide 74）</b>：先假设饱和 → 算 <i>I</i><sub>D</sub>、<i>V</i><sub>o</sub>、<i>V</i><sub>DS</sub> → <b>必写状态检验</b>（若失败改非饱和，练例 3-7）。</div>
+          </a>
+          <a class="score-tile" href="#cmos-scp">
+            <div class="st-top"><span class="st-name">⑤ 解答计算 ②（P90）</span><span class="st-pts">10 分</span></div>
+            <div class="st-desc"><b>短路功耗求解（自测 5-17 · p.90）</b>：矩形脉冲面积 ÷ 周期 <i>T</i> = <i>I</i><sub>mean</sub>，再乘 <i>V</i><sub>DD</sub>（161.3 μW）；留意 1 周期脉冲个数！</div>
+          </a>
+          <a class="score-tile" href="#cmos-ncls">
+            <div class="st-top"><span class="st-name">⑥ 解答计算 ③（P104）</span><span class="st-pts">10 分</span></div>
+            <div class="st-desc"><b>非控制逻辑（自测 6-6 / 6-7 / 6-8 · p.104）</b>：AND/NAND 非控制态=<b>1</b>，OR/NOR 非控制态=<b>0</b>！<b style="color:#b91c1c;">含自测 6-6 原书印错勘误！</b></div>
+          </a>
+        </div>
+
+        <div class="remind-box">
+          <b>📌 考前最后 3 件必做私房提醒（别漏掉任何一项！）：</b><br>
+          1. <b>阶段性测试（必看！覆盖 40 分客观题）：</b>把 3 次阶段性测试共 75 题完整过一遍（含第 3 次第 9 题 PPT 原话口径避坑）<br>
+          2. <b>存储器相关 PPT（Slide 228–256）：</b>本页第 10 模块已按页整理全考点速背表与原图缩略图（ROM/RAM/SRAM/DRAM/SDRAM/EPROM/Flash/SSD/译码器/读写/灵敏放大器）。<br>
+          3. <b>📸 立刻翻看「自己收藏的图片」：</b>本复习页无法直接访问你手机/聊天软件的个人收藏夹，考前请务必把收藏的课堂板书、重点截图逐张过一遍！
         </div>
       </section>
 
@@ -587,8 +683,8 @@
       <section class="card" id="cmos-ch3">
         <div class="card-head">
           <div>
-            <div class="badges"><span class="badge b-hot">今年新出大题</span><span class="badge b-cmos">第 3 章 · Slide 68–76</span></div>
-            <h2>第 3 章 MOS 管大题：三区判据与含 1～2 个电阻电路精算</h2>
+            <div class="badges"><span class="badge b-super">🔥 重中之重 · 解答题 ①（10分）锁定例 3-6</span><span class="badge b-hot">假设→计算→检验</span><span class="badge b-cmos">第 3 章 · p.51 · Slide 68–76</span></div>
+            <h2>第 3 章 MOS 管大题：例 3-6（假设类型）与含 1～2 个电阻精算</h2>
           </div>
           <button type="button" class="done-btn" data-done="cmos-ch3">标记已掌握 ✓</button>
         </div>
@@ -639,7 +735,146 @@
           • <b>情况 C：题目直接给 <i>K</i><sub>n</sub> / <i>K</i><sub>p</sub> 和 <i>W</i>/<i>L</i></b>（如例 3-2、例 3-9）→ <i>K</i> 已含 1/2，直接套 <i>K</i>(<i>W</i>/<i>L</i>)<i>u</i><sup>2</sup>！
         </div>
 
-        <h3>看图精算：老师点名的“1 个电阻（例 3-2）”与“2 个电阻（例 3-9）”</h3>
+        <h3>🔥 头号锁定：例 3-6（假设饱和成立）与例 3-7（假设失败改非饱和）</h3>
+
+        <div class="pitfall">
+          <b>为什么叫“假设类型”题（智慧树多选 + 解答题必写四步）？</b><br>
+          给一个带电阻的 MOS 电路，因为不知道漏极电压 <i>V</i><sub>D</sub>，所以<b>一开始没法直接判断它是饱和还是非饱和</b>！标准考场套路永远是四步：<br>
+          <b>① 先假设处于饱和区</b>（公式最简单，不含 <i>V</i><sub>DS</sub>！）→ <b>② 算出电流 <i>I</i><sub>D</sub></b> → <b>③ 用 KVL/欧姆定律求出 <i>V</i><sub>o</sub> 与 <i>V</i><sub>DS</sub></b> → <b>④ 必须写偏置状态检验！</b><br>
+          • 检验通过 ⇒ 完结拿满分（如<b>例 3-6</b>）！<br>
+          • 检验矛盾（如算出 <i>V</i><sub>o</sub> 超过电源电压 <i>V</i><sub>DD</sub>，或 <i>v</i> &lt; <i>u</i>）⇒ 推翻饱和假设，立刻改用<b>非饱和（线性）区方程 + 欧姆定律</b>联立解一元二次方程，舍去越界增根（如<b>例 3-7</b>）！
+        </div>
+
+        <!-- SVG 1-0: 例 3-6 与 例 3-7 标准电路对照图 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 264" aria-label="教材p.51 例3-6与例3-7单电阻pMOS假设检验电路对照图">
+            <!-- Left: Example 3-6 -->
+            <rect x="10" y="10" width="372" height="244" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.6"/>
+            <text x="196" y="32" text-anchor="middle" font-size="13.8" font-weight="900" fill="#991b1b">🔥 例 3-6（教材 p.51 · Slide 74）：假设饱和成立</text>
+
+            <!-- VDD = 5V -->
+            <line x1="94" y1="52" x2="126" y2="52" stroke="#0f172a" stroke-width="2.4"/>
+            <text x="116" y="46" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">V<tspan dy="2" font-size="8.5">DD</tspan><tspan dy="-2"> = 5 V (源极 S)</tspan></text>
+            <line x1="110" y1="52" x2="110" y2="74" stroke="#0f172a" stroke-width="2.2"/>
+            <!-- pMOS -->
+            <line x1="110" y1="74" x2="88" y2="74" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="88" y1="68" x2="88" y2="124" stroke="#dc2626" stroke-width="2.6"/>
+            <line x1="88" y1="118" x2="110" y2="118" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="78" y1="72" x2="78" y2="120" stroke="#0f172a" stroke-width="2.4"/>
+            <circle cx="72" cy="96" r="4.2" fill="#fff" stroke="#dc2626" stroke-width="2.1"/>
+            <line x1="46" y1="96" x2="67.8" y2="96" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="46" cy="96" r="3" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="41" y="92" text-anchor="end" font-size="11.2" font-weight="800" fill="#0f172a">V<tspan dy="2" font-size="8.5">G</tspan></text>
+            <text x="41" y="108" text-anchor="end" font-size="11.2" font-weight="800" fill="#b91c1c">1.5V</text>
+            <!-- Node D / Vo -->
+            <line x1="110" y1="118" x2="110" y2="154" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="110" cy="136" r="3.6" fill="#dc2626"/>
+            <line x1="110" y1="136" x2="144" y2="136" stroke="#0f172a" stroke-width="1.8"/>
+            <circle cx="144" cy="136" r="3" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="150" y="140" font-size="11.2" font-weight="800" fill="#b91c1c">V<tspan dy="2" font-size="8">o</tspan><tspan dy="-2">=0.5V</tspan></text>
+            <!-- Resistor 200 Ohm -->
+            <rect x="101" y="154" width="18" height="44" rx="2" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <text x="126" y="181" font-size="11.8" font-weight="800" fill="#0f172a">200 Ω</text>
+            <line x1="110" y1="198" x2="110" y2="218" stroke="#0f172a" stroke-width="2.2"/>
+            <!-- GND -->
+            <line x1="96" y1="218" x2="124" y2="218" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="101" y1="224" x2="119" y2="224" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="106" y1="230" x2="114" y2="230" stroke="#0f172a" stroke-width="1.5"/>
+            <!-- Current arrow -->
+            <line x1="128" y1="64" x2="128" y2="112" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+            <text x="134" y="92" font-size="11.5" font-weight="800" fill="#dc2626">I<tspan dy="2" font-size="8.5">D</tspan></text>
+
+            <!-- Summary box -->
+            <rect x="218" y="54" width="154" height="186" rx="9" fill="#fff" stroke="#fecaca"/>
+            <text x="226" y="74" font-size="11.2" font-weight="800" fill="#991b1b">参数：V<tspan dy="2" font-size="8">tp</tspan><tspan dy="-2">=−1.0 V</tspan></text>
+            <text x="226" y="92" font-size="11" fill="#334155">K<tspan dy="2" font-size="8">p</tspan><tspan dy="-2">=100 μA/V², W/L=4</tspan></text>
+            <line x1="226" y1="101" x2="364" y2="101" stroke="#fee2e2"/>
+            <text x="226" y="119" font-size="11.2" fill="#0f172a">V<tspan dy="2" font-size="8">GS</tspan><tspan dy="-2"> = 1.5−5 = −3.5 V</tspan></text>
+            <text x="226" y="137" font-size="11.2" font-weight="800" fill="#15803d">I<tspan dy="2" font-size="8">D</tspan><tspan dy="-2"> = 400μ×2.5² = 2.5 mA</tspan></text>
+            <text x="226" y="155" font-size="11.2" fill="#0f172a">V<tspan dy="2" font-size="8">o</tspan><tspan dy="-2"> = 2.5m×200 = 0.5 V</tspan></text>
+            <text x="226" y="173" font-size="11.2" font-weight="800" fill="#b91c1c">V<tspan dy="2" font-size="8">DS</tspan><tspan dy="-2"> = 0.5−5 = −4.5 V</tspan></text>
+            <line x1="226" y1="184" x2="364" y2="184" stroke="#fee2e2"/>
+            <text x="226" y="202" font-size="11" font-weight="800" fill="#15803d">✓ 检验：V<tspan dy="2" font-size="8">GS</tspan><tspan dy="-2"> &gt; V</tspan><tspan dy="2" font-size="8">DS</tspan><tspan dy="-2">+V</tspan><tspan dy="2" font-size="8">tp</tspan></text>
+            <text x="226" y="220" font-size="10.8" fill="#166534">−3.5 &gt; −5.5 (V<tspan dy="2" font-size="8">SD</tspan><tspan dy="-2">=4.5&gt;2.5)</tspan></text>
+            <text x="226" y="234" font-size="10.8" font-weight="800" fill="#15803d">⇒ 饱和假设成立！</text>
+
+            <!-- Right: Example 3-7 -->
+            <rect x="398" y="10" width="372" height="244" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+            <text x="584" y="32" text-anchor="middle" font-size="13.8" font-weight="800" fill="#92400e">对照 · 例 3-7（同页 p.51）：假设失败 → 改线性区</text>
+
+            <!-- VDD = 3.3V -->
+            <line x1="478" y1="52" x2="510" y2="52" stroke="#0f172a" stroke-width="2.4"/>
+            <text x="494" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">V<tspan dy="2" font-size="8.5">DD</tspan><tspan dy="-2"> = 3.3 V</tspan></text>
+            <line x1="494" y1="52" x2="494" y2="74" stroke="#0f172a" stroke-width="2.2"/>
+            <!-- pMOS -->
+            <line x1="494" y1="74" x2="472" y2="74" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="472" y1="68" x2="472" y2="124" stroke="#b45309" stroke-width="2.6"/>
+            <line x1="472" y1="118" x2="494" y2="118" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="462" y1="72" x2="462" y2="120" stroke="#0f172a" stroke-width="2.4"/>
+            <circle cx="456" cy="96" r="4.2" fill="#fff" stroke="#b45309" stroke-width="2.1"/>
+            <line x1="432" y1="96" x2="451.8" y2="96" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="432" cy="96" r="3" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="427" y="92" text-anchor="end" font-size="11.2" font-weight="800" fill="#0f172a">V<tspan dy="2" font-size="8.5">G</tspan></text>
+            <text x="427" y="108" text-anchor="end" font-size="11.2" font-weight="800" fill="#b45309">0 V</text>
+            <!-- Node D / Vo -->
+            <line x1="494" y1="118" x2="494" y2="154" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="494" cy="136" r="3.6" fill="#b45309"/>
+            <line x1="494" y1="136" x2="522" y2="136" stroke="#0f172a" stroke-width="1.8"/>
+            <circle cx="522" cy="136" r="3" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="528" y="133" font-size="11" font-weight="800" fill="#92400e">V<tspan dy="2" font-size="8">o</tspan><tspan dy="-2"> =</tspan></text>
+            <text x="528" y="147" font-size="11" font-weight="800" fill="#92400e">3.224V</text>
+            <!-- Resistor 10 kOhm -->
+            <rect x="485" y="154" width="18" height="44" rx="2" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <text x="510" y="181" font-size="11.8" font-weight="800" fill="#0f172a">10 kΩ</text>
+            <line x1="494" y1="198" x2="494" y2="218" stroke="#0f172a" stroke-width="2.2"/>
+            <!-- GND -->
+            <line x1="480" y1="218" x2="508" y2="218" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="485" y1="224" x2="503" y2="224" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="490" y1="230" x2="498" y2="230" stroke="#0f172a" stroke-width="1.5"/>
+
+            <!-- Summary box -->
+            <rect x="602" y="54" width="158" height="186" rx="9" fill="#fff" stroke="#fde68a"/>
+            <text x="610" y="74" font-size="11.2" font-weight="800" fill="#92400e">参数：V<tspan dy="2" font-size="8">tp</tspan><tspan dy="-2">=−0.6 V</tspan></text>
+            <text x="610" y="92" font-size="11" fill="#334155">K<tspan dy="2" font-size="8">p</tspan><tspan dy="-2">=80 μA/V², W/L=10</tspan></text>
+            <line x1="610" y1="101" x2="752" y2="101" stroke="#fef3c7"/>
+            <text x="610" y="119" font-size="11" font-weight="700" fill="#dc2626">① 设饱和：I<tspan dy="2" font-size="8">D</tspan><tspan dy="-2">=5.832 mA</tspan></text>
+            <text x="610" y="136" font-size="11" font-weight="800" fill="#dc2626">V<tspan dy="2" font-size="8">o</tspan><tspan dy="-2">=58.32 V &gt; 3.3 V ✗!</tspan></text>
+            <line x1="610" y1="146" x2="752" y2="146" stroke="#fef3c7"/>
+            <text x="610" y="163" font-size="11" font-weight="800" fill="#1d4ed8">② 改非饱和 + KVL：</text>
+            <text x="610" y="180" font-size="10.8" fill="#334155">8v² − 44.2v + 3.3 = 0</text>
+            <text x="610" y="198" font-size="11" font-weight="800" fill="#15803d">v = V<tspan dy="2" font-size="8">SD</tspan><tspan dy="-2"> = 75.7 mV</tspan></text>
+            <text x="610" y="216" font-size="11" fill="#0f172a">V<tspan dy="2" font-size="8">DS</tspan><tspan dy="-2"> = −75.7 mV (舍−5.45V)</tspan></text>
+            <text x="610" y="233" font-size="10.8" font-weight="800" fill="#15803d">✓ I<tspan dy="2" font-size="8">D</tspan><tspan dy="-2"> = 322.4 μA, 非饱和!</tspan></text>
+          </svg>
+          <div class="fig-cap"><b>图 1-0（重中之重）：</b>左图 <b>例 3-6</b> 演示“假设饱和一次通过”；右图 <b>例 3-7</b> 演示“大电阻把 <i>V</i><sub>o</sub> 顶爆 → 推翻饱和改联立非饱和二次方程”。吃透这两题，第 3 章 10 分解答题稳拿！</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="exam-box" style="margin:0;border-left-color:#dc2626;background:#fff5f5;border-color:#fecaca;color:#7f1d1d;">
+            <span class="blk-lbl" style="background:#fee2e2;color:#b91c1c;">🔥 满分模板 · 例 3-6（教材 p.51 / Slide 74）</span>
+            <p>设 <i>V</i><sub>tp</sub> = −1.0 V，<i>K</i><sub>p</sub> = 100 μA/V<sup>2</sup>，<i>W</i>/<i>L</i> = 4，源极接 <i>V</i><sub>DD</sub> = 5 V，<i>V</i><sub>G</sub> = 1.5 V，漏极接 200 Ω 接地，求 <i>I</i><sub>D</sub> 和 <i>V</i><sub>DS</sub>。</p>
+            <ol class="steps-ol">
+              <li><b>假设饱和偏置态</b>（电流由 <i>V</i><sub>DD</sub> 流向地）：<i>V</i><sub>GS</sub> = 1.5 − 5 = −3.5 V（正幅值 <i>u</i> = <i>V</i><sub>SG</sub> − |<i>V</i><sub>tp</sub>| = 3.5 − 1.0 = <b>2.5 V &gt; 0</b>）。</li>
+              <li><b>算电流：</b><i>I</i><sub>D</sub> = <i>K</i><sub>p</sub>(<i>W</i>/<i>L</i>)(<i>V</i><sub>GS</sub>−<i>V</i><sub>tp</sub>)<sup>2</sup> = 100 μA/V<sup>2</sup> × 4 × (−3.5 + 1.0)<sup>2</sup> = <b class="big-num">2.5 mA</b>。</li>
+              <li><b>算节点电压：</b><i>V</i><sub>o</sub> = <i>I</i><sub>D</sub> × 200 Ω = 2.5 mA × 200 Ω = <b>0.5 V</b> ⇒ <i>V</i><sub>DS</sub> = <i>V</i><sub>o</sub> − <i>V</i><sub>DD</sub> = 0.5 − 5 = <b class="big-num">−4.5 V</b>（幅值 <i>V</i><sub>SD</sub> = 4.5 V）。</li>
+              <li><b>偏置状态检验（必写得分点！）：</b>教材原判据 <i>V</i><sub>GS</sub> &gt; <i>V</i><sub>DS</sub> + <i>V</i><sub>tp</sub> ⇒ −3.5 V &gt; −4.5 V + (−1.0 V) = −5.5 V（或幅值 <i>v</i> = 4.5 V &gt; <i>u</i> = 2.5 V），<b>饱和假设成立！</b></li>
+            </ol>
+          </div>
+
+          <div class="exam-box" style="margin:0;background:#fffbeb;border-color:#fde68a;border-left-color:#d97706;color:#78350f;">
+            <span class="blk-lbl" style="background:#fef3c7;color:#b45309;">🔥 防变题模板 · 例 3-7（假设失败转非饱和）</span>
+            <p>设 <i>V</i><sub>tp</sub> = −0.6 V，<i>K</i><sub>p</sub> = 80 μA/V<sup>2</sup>，<i>W</i>/<i>L</i> = 10，<i>V</i><sub>DD</sub> = 3.3 V，<i>V</i><sub>G</sub> = 0 V，<i>R</i><sub>D</sub> = 10 kΩ，求 <i>I</i><sub>D</sub> 和 <i>V</i><sub>DS</sub>。</p>
+            <ol class="steps-ol">
+              <li><b>先假设饱和：</b><i>u</i> = 3.3 − 0.6 = 2.7 V ⇒ <i>I</i><sub>D</sub> = 80×10×2.7<sup>2</sup> = 5.832 mA ⇒ <i>V</i><sub>o</sub> = 5.832 mA × 10 kΩ = <b>58.32 V &gt; 3.3 V（不可能！）</b>，饱和假设错误！</li>
+              <li><b>改用非饱和方程 + KVL 联立</b>（记 <i>v</i> = <i>V</i><sub>SD</sub> = −<i>V</i><sub>DS</sub>，则 <i>V</i><sub>o</sub> = 3.3 − <i>v</i>）：<br>
+                (3.3 − <i>v</i>) / 10 kΩ = 0.8 mA/V<sup>2</sup> × (2×2.7<i>v</i> − <i>v</i><sup>2</sup>) ⇒ <b>8<i>v</i><sup>2</sup> − 44.2<i>v</i> + 3.3 = 0</b>。</li>
+              <li><b>解二次方程并舍增根：</b>得 <i>v</i><sub>1</sub> = <b>0.0757 V</b> 和 <i>v</i><sub>2</sub> = 5.45 V（大于电源 3.3 V 舍去！）。</li>
+              <li><b>写答案并验区：</b><i>V</i><sub>DS</sub> = <b>−75.7 mV</b>，<i>V</i><sub>o</sub> = 3.3 − 0.0757 = <b>3.224 V</b>，<i>I</i><sub>D</sub> = 3.224 V / 10 kΩ = <b>322.4 μA</b>；0 &lt; 0.0757 V &lt; 2.7 V，非饱和成立！</li>
+            </ol>
+          </div>
+        </div>
+
+        <h3>补充对照：nMOS 单电阻（例 3-2）与双电阻裂相器（例 3-9）</h3>
 
         <!-- SVG 2: 例3-2 与 例3-9 并排标准电路图 -->
         <div class="fig-card">
@@ -784,26 +1019,32 @@
           <div class="widget-head">
             <b>交互实验室：MOS 工作区判定与例题一键验算</b>
             <div class="preset-row">
-              <button type="button" class="btn btn-plain" id="mosPre1">一键载入例 3-2 (nMOS)</button>
-              <button type="button" class="btn btn-plain" id="mosPre2">一键载入例 3-9 (pMOS)</button>
+              <button type="button" class="btn" id="mosPre36">🔥 一键载入例 3-6 (pMOS)</button>
+              <button type="button" class="btn btn-plain" id="mosPre1">载入例 3-2 (nMOS)</button>
+              <button type="button" class="btn btn-plain" id="mosPre2">载入例 3-9 (pMOS)</button>
               <button type="button" class="btn btn-plain" id="mosPre3">载入线性区演示</button>
             </div>
           </div>
           <div class="w-grid">
             <label class="w-field">管子类型
               <select id="mosType">
-                <option value="n">nMOS（看 VGS, VDS）</option>
                 <option value="p">pMOS（看 VSG, VSD）</option>
+                <option value="n">nMOS（看 VGS, VDS）</option>
               </select>
             </label>
-            <label class="w-field">栅源压差 <span id="mosVgsLbl">1.20 V</span><input type="range" id="mosVgs" min="0" max="3" step="0.02" value="1.20" /></label>
-            <label class="w-field">漏源压差 <span id="mosVdsLbl">2.46 V</span><input type="range" id="mosVds" min="0" max="3" step="0.02" value="2.46" /></label>
-            <label class="w-field">|V<sub>t</sub>| 阈值 <span id="mosVtLbl">0.60 V</span><input type="range" id="mosVt" min="0.2" max="1.2" step="0.05" value="0.60" /></label>
+            <label class="w-field">K(W/L) [μA/V²] <span id="mosKwlLbl">400</span><input type="number" id="mosKwl" value="400" min="10" max="5000" step="10" /></label>
+            <label class="w-field">栅源压差 <span id="mosVgsLbl">3.50 V</span><input type="range" id="mosVgs" min="0" max="5" step="0.02" value="3.50" /></label>
+            <label class="w-field">漏源压差 <span id="mosVdsLbl">4.50 V</span><input type="range" id="mosVds" min="0" max="5" step="0.02" value="4.50" /></label>
+            <label class="w-field">|V<sub>t</sub>| 阈值 <span id="mosVtLbl">1.00 V</span><input type="range" id="mosVt" min="0.2" max="1.5" step="0.05" value="1.00" /></label>
           </div>
           <div class="w-out" id="mosOut"></div>
         </div>
 
         <div class="slide-strip">
+          <button type="button" class="slide-thumb" data-img="assets/slides/cmos_slide_074.jpg" data-cap="🔥 数电 Slide 74：例 3-6 与例 3-7 单电阻 pMOS 串联电路原图">
+            <img src="assets/slides/cmos_slide_074.jpg" alt="Slide 74" loading="lazy"/>
+            <div class="st-cap">🔥 Slide 74 · 例 3-6/3-7<span>点击放大</span></div>
+          </button>
           <button type="button" class="slide-thumb" data-img="assets/slides/cmos_slide_071.jpg" data-cap="数电 Slide 71：例 3-2 单电阻 nMOS 与五步解题法">
             <img src="assets/slides/cmos_slide_071.jpg" alt="Slide 71" loading="lazy"/>
             <div class="st-cap">Slide 71 · 例 3-2 原图<span>点击放大</span></div>
@@ -820,8 +1061,7 @@
 
         <div class="refs">
           <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_069.jpg" data-cap="数电 Slide 69：nMOS 三区方程">看 Slide 69</button>
-          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_074.jpg" data-cap="数电 Slide 74：pMOS 练习题">看 Slide 74</button>
-        </div>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_074.jpg" data-cap="数电 Slide 74：pMOS 练习题">看 Slide 74</button>        </div>
       </section>
 
       <!-- ==================== 模块 2：VTC / ITC / 噪声容限 ==================== -->
@@ -997,31 +1237,73 @@
         <div class="refs">
           <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_101.jpg" data-cap="数电 Slide 101：实际反相器 VTC 与噪声容限">看 Slide 101</button>
           <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_102.jpg" data-cap="数电 Slide 102：对称反相器宽长比与 V_M 偏移">看 Slide 102</button>
-          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_103.jpg" data-cap="数电 Slide 103：ITC 电流转移曲线与五区">看 Slide 103</button>
-        </div>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_103.jpg" data-cap="数电 Slide 103：ITC 电流转移曲线与五区">看 Slide 103</button>        </div>
       </section>
 
-      <!-- ==================== 模块 3：延迟与最坏通路尺寸 ==================== -->
+      <!-- ==================== 模块 3：综合题 15 分 · P87 τ_fall & τ_rise 公式换算 ==================== -->
       <section class="card" id="cmos-delay">
         <div class="card-head">
           <div>
-            <div class="badges"><span class="badge b-hot">今年新出大题</span><span class="badge b-cmos">第 5 + 6 章 · Slide 113–114 / 139–143</span></div>
-            <h2>延迟大题：恒流充放电模型 + 复合门“最坏通路”等效尺寸</h2>
+            <div class="badges"><span class="badge b-super">🔥 重中之重 · 综合题（1×15=15分）锁定 P87</span><span class="badge b-hot">τ_fall &amp; τ_rise 公式换算 + 等效反相器</span><span class="badge b-cmos">教材 p.87–88 · Slide 113–114 / 139–143</span></div>
+            <h2>压轴综合题：P87 <i>τ</i><sub>fall</sub> &amp; <i>τ</i><sub>rise</sub> 公式换算 + 复合门“最坏通路”等效尺寸</h2>
           </div>
           <button type="button" class="done-btn" data-done="cmos-delay">标记已掌握 ✓</button>
         </div>
 
         <div class="intuition">
           <span class="blk-lbl">水桶装水与水管串并联</span><br>
-          输出从 0 涨到 <i>V</i><sub>DD</sub>（上升时间 <i>τ</i><sub>r</sub>），本质是 pMOS 往电容水桶 <i>C</i><sub>L</sub> 里灌入电荷 <b>Δ<i>Q</i> = <i>C</i><sub>L</sub><i>V</i><sub>DD</sub></b>；从 <i>V</i><sub>DD</sub> 降到 0（下降时间 <i>τ</i><sub>f</sub>），是 nMOS 把这桶电荷放空。把导通管近似成一个恒定电流源 <i>I</i>（饱和电流），就有 <b>时间 = 电荷 ÷ 电流</b>！
+          输出从 0 涨到 <i>V</i><sub>DD</sub>（上升时间 <i>τ</i><sub>r</sub>），本质是 pMOS 往电容水桶 <i>C</i><sub>L</sub> 里灌入电荷 <b>Δ<i>Q</i> = <i>C</i><sub>L</sub><i>V</i><sub>DD</sub></b>；从 <i>V</i><sub>DD</sub> 降到 0（下降时间 <i>τ</i><sub>f</sub>），是 nMOS 把这桶电荷放空。把导通管近似成一个恒定电流源 <i>I</i>（饱和电流），就有 <b>时间 = 电荷 ÷ 电流</b>！把电流式代入即得<b>教材 P87 核心式 (5-9)(5-10)</b>——15 分综合题正是由它衍生出“正算延时、反求宽长比、改参数做比值、联考 NAND/NOR 最坏通路等效”！
         </div>
 
         <div class="formula">
-          <span><b><i>τ</i><sub>r</sub> = <span class="frac"><span><i>C</i><sub>L</sub> <i>V</i><sub>DD</sub></span><span><i>I</i><sub>p</sub></span></span></b></span>
-          <span class="sep">，</span>
-          <span><b><i>τ</i><sub>f</sub> = <span class="frac"><span><i>C</i><sub>L</sub> <i>V</i><sub>DD</sub></span><span><i>I</i><sub>n</sub></span></span></b></span>
-          <span class="sep">，</span>
-          <span><i>I</i><sub>p,n</sub> ≈ <i>K</i><sub>p,n</sub> (<span class="frac"><span><i>W</i></span><span><i>L</i></span></span>)<sub>p,n</sub> (<i>V</i><sub>DD</sub> − |<i>V</i><sub>t,p,n</sub>|)<sup>2</sup></span>
+          <span><b>式 (5-8)(5-9)：<i>τ</i><sub>r</sub> = <span class="frac"><span><i>C</i><sub>L</sub> <i>V</i><sub>DD</sub></span><span><i>I</i><sub>p</sub></span></span> = <i>C</i><sub>L</sub><i>V</i><sub>DD</sub>(<span class="frac"><span>2<i>L</i></span><span><i>W</i><sub>p</sub><i>μ</i><sub>p</sub><i>C</i><sub>ox</sub></span></span>)<span class="frac"><span>1</span><span>(−<i>V</i><sub>DD</sub>−<i>V</i><sub>tp</sub>)<sup>2</sup></span></span> = <span class="frac"><span><i>C</i><sub>L</sub><i>V</i><sub>DD</sub></span><span><i>K</i><sub>p</sub>(<i>W</i>/<i>L</i>)<sub>p</sub>(<i>V</i><sub>DD</sub>−|<i>V</i><sub>tp</sub>|)<sup>2</sup></span></span></b></span>
+        </div>
+        <div class="formula">
+          <span><b>式 (5-10)：<i>τ</i><sub>f</sub> = <span class="frac"><span><i>C</i><sub>L</sub> <i>V</i><sub>DD</sub></span><span><i>I</i><sub>n</sub></span></span> = <i>C</i><sub>L</sub><i>V</i><sub>DD</sub>(<span class="frac"><span>2<i>L</i></span><span><i>W</i><sub>n</sub><i>μ</i><sub>n</sub><i>C</i><sub>ox</sub></span></span>)<span class="frac"><span>1</span><span>(<i>V</i><sub>DD</sub>−<i>V</i><sub>tn</sub>)<sup>2</sup></span></span> = <span class="frac"><span><i>C</i><sub>L</sub><i>V</i><sub>DD</sub></span><span><i>K</i><sub>n</sub>(<i>W</i>/<i>L</i>)<sub>n</sub>(<i>V</i><sub>DD</sub>−<i>V</i><sub>tn</sub>)<sup>2</sup></span></span></b></span>
+        </div>
+
+        <div class="pitfall">
+          <b>🔥 P87 公式换算必背 4 条铁律（15 分综合题一步都不能错！）：</b><br>
+          1. <b>系数互换绝不丢 2 倍：</b>教材定义 <b><i>K</i> = <i>μC</i><sub>ox</sub> / 2 = <i>μ</i><i>ε</i><sub>ox</sub> / (2<i>T</i><sub>ox</sub>)</b>，所以展开式里的 <b>2<i>L</i> / (<i>WμC</i><sub>ox</sub>)</b> 就等于 <b>1 / [<i>K</i>(<i>W</i>/<i>L</i>)]</b>！如果题干给 <i>μC</i><sub>ox</sub>（或 <i>K</i>′），分子保留 2；如果题干直接给 <i>K</i><sub>n</sub> / <i>K</i><sub>p</sub>，分母直接写 <i>K</i>(<i>W</i>/<i>L</i>)，<b>绝不能多乘或少乘 2！</b><br>
+          2. <b>单位速算神口诀：</b><b>fF × V ÷ μA = ns</b>，再乘 <b>1000 = ps</b>！（因为 10<sup>−15</sup> ÷ 10<sup>−6</sup> = 10<sup>−9</sup> = ns！同理 <b>fF × V ÷ mA = ps</b>！）<br>
+          3. <b>看清摆幅 Δ<i>V</i>：</b>默认全摆幅用 <i>V</i><sub>DD</sub>；如果题干问 <b>“90% 下降延时（0.9 <i>V</i><sub>DD</sub>）”</b> 或 <b>“10%→90%（0.8 <i>V</i><sub>DD</sub>）”</b>，只需把分子 <i>V</i><sub>DD</sub> 换成对应 Δ<i>V</i>（如 0.9<i>V</i><sub>DD</sub>）即可！<br>
+          4. <b>定性趋势（图 5-11，Slide 114）：</b>当 <i>V</i><sub>DD</sub> ≫ |<i>V</i><sub>t</sub>| 时，电源小波动对延时影响很小（抗噪保护）；一旦 <i>V</i><sub>DD</sub> 逼近 |<i>V</i><sub>t</sub>|，分母趋近 0，延时渐近趋于正无穷！
+        </div>
+
+        <h3>🔥 P87–88 五大考场公式换算模板（全书例题与自测逐题核验）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:155px;">换算类型 / 题源</th><th style="width:240px;">核心变形公式</th><th>标准演算与考场避坑点</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>① 已知 <i>I</i><sub>o</sub> 反求 <i>V</i><sub>DD</sub> / <i>τ</i></b><br><span class="badge b-blue">例 5-7 (p.87)</span></td>
+                <td><i>V</i><sub>DD</sub> = <i>I</i><sub>o</sub><i>τ</i> / <i>C</i><sub>L</sub><br><i>τ</i> = <i>C</i><sub>L</sub><i>V</i><sub>DD</sub> / <i>I</i><sub>o</sub></td>
+                <td><i>C</i><sub>L</sub>=100 fF, <i>I</i><sub>o</sub>=400 μA, <i>τ</i>=300 ps ⇒ <i>V</i><sub>DD</sub> = 400×0.3/100 = <b>1.2 V</b>；恒流不变改 <i>V</i><sub>DD</sub>=1.5 V ⇒ <i>τ</i> = <b>375 ps</b>。（若 <i>I</i><sub>o</sub> 随 <i>V</i><sub>DD</sub> 变则须套式 5-9/5-10！）</td>
+              </tr>
+              <tr>
+                <td><b>② 仅改阈值 <i>V</i><sub>t</sub> 求比例</b><br><span class="badge b-hot">例 5-8 (p.87)</span></td>
+                <td><span class="frac"><span><i>τ</i><sub>f</sub>(<i>V</i><sub>t1</sub>)</span><span><i>τ</i><sub>f</sub>(<i>V</i><sub>t2</sub>)</span></span> = <span class="frac"><span>(<i>V</i><sub>DD</sub> − <i>V</i><sub>t2</sub>)<sup>2</sup></span><span>(<i>V</i><sub>DD</sub> − <i>V</i><sub>t1</sub>)<sup>2</sup></span></span></td>
+                <td>直接两式相除消去 <i>C</i><sub>L</sub>, <i>V</i><sub>DD</sub>, <i>K</i>, <i>W</i>/<i>L</i>！例 5-8：<i>V</i><sub>DD</sub>=2.3 V，<i>V</i><sub>tn</sub> 由 0.6 V 降至 0.2 V ⇒ <b>(2.3−0.2)<sup>2</sup> / (2.3−0.6)<sup>2</sup> = 4.41 / 2.89 = 1.526</b>！<br><small style="color:#b91c1c;">★ 若变题为改 <i>V</i><sub>DD</sub>：别漏分子的 <i>V</i><sub>DD</sub>！<i>τ</i><sub>1</sub>/<i>τ</i><sub>2</sub> = (<i>V</i><sub>DD1</sub>/<i>V</i><sub>DD2</sub>)·[(<i>V</i><sub>DD2</sub>−|<i>V</i><sub>t</sub>|)/(<i>V</i><sub>DD1</sub>−|<i>V</i><sub>t</sub>|)]<sup>2</sup>。</small></td>
+              </tr>
+              <tr>
+                <td><b>③ 正向全摆幅算 <i>τ</i><sub>r</sub></b><br><span class="badge b-ok">自测 5-11 (p.88)</span></td>
+                <td><i>τ</i><sub>r</sub> = <span class="frac"><span><i>C</i><sub>L</sub><i>V</i><sub>DD</sub></span><span><i>K</i><sub>p</sub>(<i>W</i>/<i>L</i>)<sub>p</sub>(<i>V</i><sub>DD</sub>−|<i>V</i><sub>tp</sub>|)<sup>2</sup></span></span></td>
+                <td><i>V</i><sub>tp</sub>=−0.5 V, <i>K</i><sub>p</sub>=70 μA/V<sup>2</sup>, (<i>W</i>/<i>L</i>)<sub>p</sub>=4, <i>V</i><sub>DD</sub>=2 V, <i>C</i><sub>L</sub>=100 fF ⇒ <i>I</i><sub>p</sub> = 70×4×1.5<sup>2</sup> = 630 μA ⇒ <i>τ</i><sub>r</sub> = 100×2 / 630 ns = <b>317.5 ps</b>。</td>
+              </tr>
+              <tr>
+                <td><b>④ 90% 摆幅算 <i>τ</i><sub>f</sub></b><br><span class="badge b-warn">自测 5-12 (p.88 勘误)</span></td>
+                <td><i>τ</i><sub>f,90%</sub> = <span class="frac"><span><i>C</i><sub>L</sub>·(0.9<i>V</i><sub>DD</sub>)</span><span><i>K</i><sub>n</sub>(<i>W</i>/<i>L</i>)<sub>n</sub>(<i>V</i><sub>DD</sub>−<i>V</i><sub>tn</sub>)<sup>2</sup></span></span></td>
+                <td><i>V</i><sub>tn</sub>=0.35 V, <i>K</i><sub>n</sub>=120 μA/V<sup>2</sup>, (<i>W</i>/<i>L</i>)<sub>n</sub>=3, <i>V</i><sub>DD</sub>=1 V, <i>C</i><sub>L</sub>=100 fF ⇒ <i>I</i><sub>n</sub> = 120×3×0.65<sup>2</sup> = 152.1 μA ⇒ <i>τ</i><sub>f</sub> = 100×0.9 / 152.1 ns = <b>591.7 ps</b>。<br><small style="color:#b91c1c;">【勘误】原书 p.88 答案误印成 59.2 ps（把 0.592 ns 化 ps 时漏乘一位 10）！考场按严谨计算写！</small></td>
+              </tr>
+              <tr>
+                <td><b>⑤ 给定目标 <i>τ</i> 反求 <i>W</i>/<i>L</i></b><br><span class="badge b-super">自测 5-13 (p.88 高频)</span></td>
+                <td>(<i>W</i>/<i>L</i>)<sub>n</sub> = <span class="frac"><span><i>C</i><sub>L</sub><i>V</i><sub>DD</sub></span><span><i>K</i><sub>n</sub><i>τ</i><sub>f</sub>(<i>V</i><sub>DD</sub>−<i>V</i><sub>tn</sub>)<sup>2</sup></span></span><br>(<i>W</i>/<i>L</i>)<sub>p</sub> = <span class="frac"><span><i>C</i><sub>L</sub><i>V</i><sub>DD</sub></span><span><i>K</i><sub>p</sub><i>τ</i><sub>r</sub>(<i>V</i><sub>DD</sub>−|<i>V</i><sub>tp</sub>|)<sup>2</sup></span></span></td>
+                <td><i>C</i><sub>L</sub>=50 fF, <i>V</i><sub>tn</sub>=0.4 V, <i>V</i><sub>tp</sub>=−0.4 V, <i>K</i><sub>n</sub>=100, <i>K</i><sub>p</sub>=50 μA/V<sup>2</sup>, <i>V</i><sub>DD</sub>=1.5 V，要求 <i>τ</i><sub>r</sub>=<i>τ</i><sub>f</sub>=200 ps(=0.2 ns)：<br>(<i>W</i>/<i>L</i>)<sub>n</sub> = (50×1.5)/(100×0.2×1.1<sup>2</sup>) = <b>3.1</b>；(<i>W</i>/<i>L</i>)<sub>p</sub> = 2×3.1 = <b>6.2</b>！</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="why-box">
@@ -1188,15 +1470,309 @@
         </div>
 
         <div class="exam-box">
-          <span class="blk-lbl">必会例题：例 5-7（教材 p.87）与复合门延迟套路</span><br>
-          • <b>例 5-7：</b><i>C</i><sub>L</sub> = 100 fF，<i>I</i> = 400 μA，要求延时 <i>t</i> = 300 ps ⇒ <i>V</i><sub>DD</sub> = <i>I·t</i> / <i>C</i><sub>L</sub> = (400×10<sup>−6</sup> × 300×10<sup>−12</sup>) / (100×10<sup>−15</sup>) = <b>1.2 V</b>。若恒流 400 μA 不变、<i>V</i><sub>DD</sub> 改为 1.5 V ⇒ <i>t</i> = 100 fF × 1.5 V / 400 μA = <b>375 ps</b>。（注意：若题干让驱动电流随 <i>V</i><sub>DD</sub> 变化，必须先用 <i>K</i>(<i>W</i>/<i>L</i>)(<i>V</i><sub>DD</sub>−|<i>V</i><sub>t</sub>|)<sup>2</sup> 重算 <i>I</i>！）<br>
-          • <b>复合门算延迟大题 3 步走：</b>① 找最坏上拉通路（串联 <i>k</i> 只 pMOS 则 <i>W</i><sub>p,eq</sub> = <i>W</i><sub>p</sub>/<i>k</i>）和最坏下拉通路（串联 <i>m</i> 只 nMOS 则 <i>W</i><sub>n,eq</sub> = <i>W</i><sub>n</sub>/<i>m</i>）；② 代入饱和电流式求 <i>I</i><sub>p</sub>、<i>I</i><sub>n</sub>；③ 用 <i>τ</i><sub>r</sub> = <i>C</i><sub>L</sub><i>V</i><sub>DD</sub>/<i>I</i><sub>p</sub> 和 <i>τ</i><sub>f</sub> = <i>C</i><sub>L</sub><i>V</i><sub>DD</sub>/<i>I</i><sub>n</sub> 分别求出上升与下降时间！
+          <span class="blk-lbl">🔥 15 分综合题压轴演练：Slide 141 与非门（等效反相器 + τ_fall / τ_rise 三问全解）</span><br>
+          <p><b>题干（Slide 141）：</b>某 CMOS 2 输入与非门 <i>V</i><sub>DD</sub> = 5 V，每只管 (<i>W</i>/<i>L</i>)<sub>n</sub> = (<i>W</i>/<i>L</i>)<sub>p</sub> = 20，<i>V</i><sub>tn</sub> = 0.7 V，<i>V</i><sub>tp</sub> = −0.6 V，<i>K</i><sub>n</sub> = 100 μA/V<sup>2</sup>，<i>K</i><sub>p</sub> = 60 μA/V<sup>2</sup>，<i>C</i><sub>L</sub> = 100 fF。用恒流近似求：</p>
+          <ol class="steps-ol">
+            <li><b>(I) <i>A</i>=<i>B</i>=0→1 时的 <i>τ</i><sub>fall</sub>：</b>输出 1→0，<b>2 只串联 nMOS</b> 同时导通 ⇒ 等效宽长比 (<i>W</i>/<i>L</i>)<sub>n,eq</sub> = 20 / 2 = <b>10</b>。<br>
+              <i>I</i><sub>n</sub> = 100×10×(5 − 0.7)<sup>2</sup> = 18.49 mA ⇒ <i>τ</i><sub>fall</sub> = (100 fF × 5 V) / 18.49 mA = <b class="big-num">27.04 ps</b>。</li>
+            <li><b>(II) <i>A</i>=<i>B</i>=1→0 时的 <i>τ</i><sub>rise</sub>：</b>输出 0→1，<b>2 只并联 pMOS</b> 同时导通（最快上拉）⇒ 等效宽长比 (<i>W</i>/<i>L</i>)<sub>p,eq</sub> = 2 × 20 = <b>40</b>。<br>
+              <i>I</i><sub>p</sub> = 60×40×(5 − 0.6)<sup>2</sup> = 46.464 mA ⇒ <i>τ</i><sub>rise</sub> = (100 fF × 5 V) / 46.464 mA = <b class="big-num">10.76 ps</b>。</li>
+            <li><b>(III) <i>A</i>=1, <i>B</i>=1→0 时的翻转时间：</b>输入由 11→10，输出由 <b>0→1</b>（实际是<b>仅 1 只 pMOS 导通的最坏上升时间 <i>τ</i><sub>rise</sub></b>！注：Slide 141 题面误印成 <i>τ</i><sub>fall</sub>）。<br>
+              此时 (<i>W</i>/<i>L</i>)<sub>p,eq</sub> = <b>20</b> ⇒ <i>I</i><sub>p</sub> = 60×20×4.4<sup>2</sup> = 23.232 mA ⇒ <i>τ</i><sub>rise,worst</sub> = 500 / 23.232 = <b class="big-num">21.52 ps</b>（正好是双管并联的 2 倍！）。</li>
+          </ol>
+          <p style="font-size:13.4px;margin:4px 0 0;"><b>通用复合门 15 分大题 3 步套路（D32/D33 老师原话）：</b>① 先按最坏通路等效成单只反相器（串联 <i>k</i> 管 1/<i>W</i><sub>eq</sub>=∑1/<i>W</i><sub>i</sub>，并联按最坏单管）；② 套 P87 式 (5-9)(5-10) 算 <i>τ</i><sub>r</sub>、<i>τ</i><sub>f</sub> 或反解所需 <i>W</i>/<i>L</i>；③ 若要求匹配对称，令 <i>τ</i><sub>r</sub> = <i>τ</i><sub>f</sub> 列方程求解！</p>
+        </div>
+
+        <!-- Interactive P87 Tau Calculator -->
+        <div class="widget">
+          <div class="widget-head">
+            <b>🔥 交互验算器：P87 <i>τ</i><sub>fall</sub> / <i>τ</i><sub>rise</sub> 正算延时与反求 <i>W</i>/<i>L</i></b>
+            <div class="preset-row">
+              <button type="button" class="btn" id="tauPre1">自测 5-11 (pMOS)</button>
+              <button type="button" class="btn btn-plain" id="tauPre2">自测 5-12 (90%)</button>
+              <button type="button" class="btn btn-plain" id="tauPre3">自测 5-13 (反求W/L)</button>
+              <button type="button" class="btn btn-plain" id="tauPre4">Slide 141 (NAND2串联)</button>
+            </div>
+          </div>
+          <div class="w-grid">
+            <label class="w-field">负载电容 C<sub>L</sub> (fF)<input type="number" id="tauCl" value="100" step="10"/></label>
+            <label class="w-field">电源 V<sub>DD</sub> (V)<input type="number" id="tauVdd" value="2.0" step="0.1"/></label>
+            <label class="w-field">|V<sub>t</sub>| (V)<input type="number" id="tauVt" value="0.5" step="0.05"/></label>
+            <label class="w-field">K = μC<sub>ox</sub>/2 (μA/V²)<input type="number" id="tauK" value="70" step="5"/></label>
+            <label class="w-field">等效 (W/L)<sub>eq</sub><input type="number" id="tauWl" value="4" step="0.5"/></label>
+            <label class="w-field">摆幅比例 ΔV/V<sub>DD</sub><input type="number" id="tauFrac" value="1.0" min="0.1" max="1.0" step="0.1"/></label>
+          </div>
+          <div class="w-out" id="tauOut"></div>
+        </div>
+
+        <div class="slide-strip">
+          <button type="button" class="slide-thumb" data-img="assets/slides/cmos_slide_114.jpg" data-cap="🔥 数电 Slide 114：教材 P87 式 (5-9) 延时模型与 VDD/Vt 曲线">
+            <img src="assets/slides/cmos_slide_114.jpg" alt="Slide 114" loading="lazy"/>
+            <div class="st-cap">🔥 Slide 114 · P87 公式<span>点击放大</span></div>
+          </button>
+          <button type="button" class="slide-thumb" data-img="assets/slides/cmos_slide_141.jpg" data-cap="🔥 数电 Slide 141：与非门等效反相器求 τ_fall / τ_rise 例题">
+            <img src="assets/slides/cmos_slide_141.jpg" alt="Slide 141" loading="lazy"/>
+            <div class="st-cap">🔥 Slide 141 · NAND2 综合<span>点击放大</span></div>
+          </button>
+          <button type="button" class="slide-thumb" data-img="assets/slides/cmos_slide_139.jpg" data-cap="数电 Slide 139：等效反相器与最坏情况尺寸">
+            <img src="assets/slides/cmos_slide_139.jpg" alt="Slide 139" loading="lazy"/>
+            <div class="st-cap">Slide 139 · 最坏通路尺寸<span>点击放大</span></div>
+          </button>
         </div>
 
         <div class="refs">
           <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_113.jpg" data-cap="数电 Slide 113：恒流充放电延迟模型">看 Slide 113</button>
-          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_139.jpg" data-cap="数电 Slide 139：等效反相器与最坏情况尺寸">看 Slide 139</button>
-          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_143.jpg" data-cap="数电 Slide 143：NAND2 与 NOR2 尺寸设计">看 Slide 143</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_143.jpg" data-cap="数电 Slide 143：NAND2 与 NOR2 尺寸设计">看 Slide 143</button>        </div>
+      </section>
+
+      <!-- ==================== 新增模块 3.5：P104 非控制逻辑（解答题 ③ 10分） ==================== -->
+      <section class="card" id="cmos-ncls">
+        <div class="card-head">
+          <div>
+            <div class="badges"><span class="badge b-super">🔥 重中之重 · 解答题 ③（10分）锁定 P104</span><span class="badge b-hot">自测 6-6 / 6-7 / 6-8 全解 + 教材勘误</span><span class="badge b-cmos">第 6 章 · p.98–104 · Slide 135–136</span></div>
+            <h2>第 6 章必考解答题：P104 非控制逻辑状态（自测 6-6 / 6-7 / 6-8）</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="cmos-ncls">标记已掌握 ✓</button>
+        </div>
+
+        <div class="intuition">
+          <span class="blk-lbl">零基础一秒秒懂：什么是“非控制逻辑状态”？</span><br>
+          芯片里成千上万个逻辑门焊死在硅片内部，测试工程师怎么在外部引脚观测内部某根线的 0/1 有没有坏？答案就像开会时<b>让无关人员全部“静音”</b>——把沿途每个逻辑门的其他旁路输入都设为<b>“非控制态”</b>（不会锁死门输出的电平），目标信号就能一路畅通无阻地传到最终输出端 <i>F</i> 或 <i>G</i>！反之，只要有一个输入给了<b>“控制态”</b>，它就拥有“一票否决权”，立刻把该门的输出强行锁死！
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:140px;">逻辑门类型</th>
+                <th style="width:190px;">非控制逻辑态（静音 / 透传）</th>
+                <th style="width:190px;">控制逻辑态（一票否决 / 锁死）</th>
+                <th>考场秒判口诀</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>AND（与门）</b></td>
+                <td><b style="color:#15803d;font-size:16px;">1</b>（其余脚给 1 ⇒ 输出 = 待测脚）</td>
+                <td><b style="color:#dc2626;font-size:16px;">0</b>（任一脚给 0 ⇒ 输出死锁 <b>0</b>）</td>
+                <td rowspan="2" style="vertical-align:middle;"><b>“与”族（AND / NAND）</b>：<br>非控制态都是 <b style="color:#15803d;">1</b>（画图分析时见到输入 1 直接划掉！）<br>控制态都是 <b style="color:#dc2626;">0</b>（一票锁死：AND→0，NAND→1）</td>
+              </tr>
+              <tr>
+                <td><b>NAND（与非门）</b></td>
+                <td><b style="color:#15803d;font-size:16px;">1</b>（其余脚给 1 ⇒ 输出 = <span class="bar">待测脚</span>）</td>
+                <td><b style="color:#dc2626;font-size:16px;">0</b>（任一脚给 0 ⇒ 输出死锁 <b>1</b>）</td>
+              </tr>
+              <tr>
+                <td><b>OR（或门）</b></td>
+                <td><b style="color:#15803d;font-size:16px;">0</b>（其余脚给 0 ⇒ 输出 = 待测脚）</td>
+                <td><b style="color:#dc2626;font-size:16px;">1</b>（任一脚给 1 ⇒ 输出死锁 <b>1</b>）</td>
+                <td rowspan="2" style="vertical-align:middle;"><b>“或”族（OR / NOR）</b>：<br>非控制态都是 <b style="color:#15803d;">0</b>（画图分析时见到输入 0 直接划掉！）<br>控制态都是 <b style="color:#dc2626;">1</b>（一票锁死：OR→1，NOR→0）</td>
+              </tr>
+              <tr>
+                <td><b>NOR（或非门）</b></td>
+                <td><b style="color:#15803d;font-size:16px;">0</b>（其余脚给 0 ⇒ 输出 = <span class="bar">待测脚</span>）</td>
+                <td><b style="color:#dc2626;font-size:16px;">1</b>（任一脚给 1 ⇒ 输出死锁 <b>0</b>）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SVG: P104 自测 6-6 / 6-7 / 6-8 完整标准逻辑门电路图 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 436" aria-label="教材P104自测6-6、6-7、6-8非控制逻辑完整逻辑门与通路标注图">
+            <!-- ===== Panel 1: Self-test 6-6 (Top Left) ===== -->
+            <rect x="8" y="8" width="376" height="222" rx="12" fill="#fff5f5" stroke="#fca5a5" stroke-width="1.5"/>
+            <text x="196" y="29" text-anchor="middle" font-size="13.2" font-weight="900" fill="#991b1b">🔥 自测 6-6（P104 · 标出 (a) 测 C 通路）</text>
+
+            <!-- Inputs A,B -> AND -> INV -> top of final NAND -->
+            <text x="26" y="61" font-size="11.5" font-weight="800" fill="#15803d">A=0</text>
+            <text x="26" y="81" font-size="11.5" font-weight="800" fill="#15803d">B=0</text>
+            <line x1="54" y1="57" x2="80" y2="57" stroke="#15803d" stroke-width="1.8"/>
+            <line x1="54" y1="77" x2="80" y2="77" stroke="#15803d" stroke-width="1.8"/>
+            <!-- AND(A,B) -->
+            <path d="M80 49 H104 A18 18 0 0 1 104 85 H80 Z" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <line x1="122" y1="67" x2="148" y2="67" stroke="#15803d" stroke-width="1.8"/>
+            <text x="135" y="61" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d">0</text>
+            <!-- INV -->
+            <polygon points="148,54 176,67 148,80" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="180" cy="67" r="3.6" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Wire to final NAND top -->
+            <path d="M184 67 H232 V106 H262" fill="none" stroke="#15803d" stroke-width="2"/>
+            <text x="214" y="60" text-anchor="middle" font-size="10.5" font-weight="900" fill="#15803d">1 (非控)</text>
+
+            <!-- Inputs C,D -> NOR -> AND(with E) -> bottom of final NAND -->
+            <text x="26" y="131" font-size="11.8" font-weight="900" fill="#dc2626">C=X</text>
+            <text x="26" y="151" font-size="11.5" font-weight="800" fill="#15803d">D=0</text>
+            <line x1="56" y1="127" x2="82" y2="127" stroke="#dc2626" stroke-width="2.2"/>
+            <line x1="56" y1="147" x2="82" y2="147" stroke="#15803d" stroke-width="1.8"/>
+            <!-- NOR(C,D) -->
+            <path d="M78 119 Q90 137 78 155 H102 Q118 155 126 137 Q118 119 102 119 Z" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="130" cy="137" r="3.6" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Output of NOR -> top of 2nd AND -->
+            <path d="M134 137 H156 V148 H172" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+            <!-- Input E -> bottom of 2nd AND -->
+            <text x="26" y="182" font-size="11.5" font-weight="800" fill="#15803d">E=1</text>
+            <path d="M54 178 H156 V168 H172" fill="none" stroke="#15803d" stroke-width="1.8"/>
+            <!-- 2nd AND -->
+            <path d="M172 140 H196 A18 18 0 0 1 196 176 H172 Z" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <!-- Wire to final NAND bottom -->
+            <path d="M214 158 H234 V126 H262" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+
+            <!-- Final NAND -> F -->
+            <path d="M262 98 H286 A18 18 0 0 1 286 134 H262 Z" fill="#fff" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="308" cy="116" r="3.8" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <line x1="312" y1="116" x2="344" y2="116" stroke="#dc2626" stroke-width="2.4"/>
+            <circle cx="344" cy="116" r="3.2" fill="#dc2626"/>
+            <text x="352" y="121" font-size="13.5" font-weight="900" fill="#b91c1c">F</text>
+
+            <rect x="20" y="192" width="352" height="30" rx="7" fill="#fff" stroke="#fecaca"/>
+            <text x="196" y="211" text-anchor="middle" font-size="11.2" font-weight="800" fill="#991b1b">(a)测C: 00X01 ｜ (b)测B: 1X001 ｜ (c)测A: X1001</text>
+
+            <!-- ===== Panel 2: Self-test 6-7 (Top Right) ===== -->
+            <rect x="396" y="8" width="376" height="222" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+            <text x="584" y="29" text-anchor="middle" font-size="13.2" font-weight="900" fill="#1e3a8a">🔥 自测 6-7（P104 · 令 G = f(F)）</text>
+
+            <!-- Top: A,B -> NAND -> top of 3-AND -->
+            <text x="412" y="59" font-size="11.2" font-weight="800" fill="#15803d">A=0</text>
+            <text x="412" y="77" font-size="11.2" font-weight="800" fill="#15803d">B=0</text>
+            <line x1="438" y1="55" x2="464" y2="55" stroke="#15803d" stroke-width="1.8"/>
+            <line x1="438" y1="73" x2="464" y2="73" stroke="#15803d" stroke-width="1.8"/>
+            <path d="M464 47 H486 A17 17 0 0 1 486 81 H464 Z" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="507" cy="64" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <path d="M511 64 H582 V106 H622" fill="none" stroke="#15803d" stroke-width="2"/>
+            <text x="556" y="58" font-size="10.2" font-weight="800" fill="#15803d">1 (AB=00/01/10)</text>
+
+            <!-- Mid: C,D -> OR -> mid of 3-AND -->
+            <text x="412" y="114" font-size="11.2" font-weight="800" fill="#15803d">C=1</text>
+            <text x="412" y="132" font-size="11.2" font-weight="800" fill="#15803d">D=1</text>
+            <line x1="438" y1="110" x2="466" y2="110" stroke="#15803d" stroke-width="1.8"/>
+            <line x1="438" y1="128" x2="466" y2="128" stroke="#15803d" stroke-width="1.8"/>
+            <path d="M462 102 Q473 119 462 136 H485 Q501 136 509 119 Q501 102 485 102 Z" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <line x1="509" y1="119" x2="622" y2="119" stroke="#15803d" stroke-width="2"/>
+            <text x="562" y="113" text-anchor="middle" font-size="10.2" font-weight="800" fill="#15803d">1 (CD=11/01/10)</text>
+
+            <!-- Bot: E,F -> NOR -> bot of 3-AND -->
+            <text x="412" y="168" font-size="11.2" font-weight="800" fill="#15803d">E=0</text>
+            <text x="412" y="186" font-size="11.6" font-weight="900" fill="#dc2626">F=X</text>
+            <line x1="438" y1="164" x2="466" y2="164" stroke="#15803d" stroke-width="1.8"/>
+            <line x1="438" y1="182" x2="466" y2="182" stroke="#dc2626" stroke-width="2.2"/>
+            <path d="M462 156 Q473 173 462 190 H485 Q501 190 509 173 Q501 156 485 156 Z" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="513" cy="173" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <path d="M517 173 H582 V132 H622" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+            <text x="550" y="166" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">F̄ 透传</text>
+
+            <!-- Final 3-AND -> G -->
+            <path d="M622 98 H650 A21 21 0 0 1 650 140 H622 Z" fill="#fff" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="671" y1="119" x2="722" y2="119" stroke="#dc2626" stroke-width="2.4"/>
+            <circle cx="722" cy="119" r="3.2" fill="#dc2626"/>
+            <text x="731" y="124" font-size="13.5" font-weight="900" fill="#b91c1c">G</text>
+
+            <rect x="408" y="195" width="352" height="27" rx="7" fill="#fff" stroke="#bfdbfe"/>
+            <text x="584" y="213" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1e3a8a">答案：AB CD EF = 00 11 0X（AB≠11，CD≠00）</text>
+
+            <!-- ===== Panel 3: Self-test 6-8 (Bottom Full Width) ===== -->
+            <rect x="8" y="242" width="764" height="186" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+            <text x="390" y="264" text-anchor="middle" font-size="13.5" font-weight="900" fill="#14532d">🔥 自测 6-8（P104 · 10 秒划掉非控制态，秒出 G = 0！）</text>
+
+            <!-- Top 3-AND(1,0,1) -> 0 -->
+            <text x="150" y="287" font-size="11.2" font-weight="800" fill="#15803d">1</text>
+            <text x="150" y="301" font-size="11.2" font-weight="900" fill="#dc2626">0</text>
+            <text x="150" y="315" font-size="11.2" font-weight="800" fill="#15803d">1</text>
+            <line x1="162" y1="283" x2="196" y2="283" stroke="#15803d" stroke-width="1.6"/>
+            <line x1="162" y1="297" x2="196" y2="297" stroke="#dc2626" stroke-width="2"/>
+            <line x1="162" y1="311" x2="196" y2="311" stroke="#15803d" stroke-width="1.6"/>
+            <path d="M196 277 H222 A20 20 0 0 1 222 317 H196 Z" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <path d="M242 297 H324 V325 H368" fill="none" stroke="#15803d" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <text x="252" y="290" text-anchor="start" font-size="10.5" font-weight="800" fill="#15803d">出 0 (NOR 非控→忽略)</text>
+
+            <!-- Mid direct 0 -->
+            <text x="150" y="342" font-size="11.5" font-weight="800" fill="#15803d">0 (NOR 非控→忽略)</text>
+            <line x1="258" y1="338" x2="368" y2="338" stroke="#15803d" stroke-width="1.8" stroke-dasharray="5 3"/>
+
+            <!-- Bottom-left 2-NOR(0,0) -> 1 -> Bottom 3-NAND(1,1,0) -> 1 (controlling!) -->
+            <text x="32" y="368" font-size="11.2" font-weight="800" fill="#475569">0</text>
+            <text x="32" y="384" font-size="11.2" font-weight="800" fill="#475569">0</text>
+            <line x1="44" y1="364" x2="72" y2="364" stroke="#475569" stroke-width="1.6"/>
+            <line x1="44" y1="380" x2="72" y2="380" stroke="#475569" stroke-width="1.6"/>
+            <path d="M68 357 Q78 372 68 387 H90 Q105 387 112 372 Q105 357 90 357 Z" fill="#fff" stroke="#0f172a" stroke-width="1.9"/>
+            <circle cx="116" cy="372" r="3.4" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Wire NOR(0,0)=1 to top of 3-NAND -->
+            <path d="M120 372 H174 V380 H196" fill="none" stroke="#475569" stroke-width="1.7"/>
+            <text x="148" y="366" text-anchor="middle" font-size="10.2" font-weight="700" fill="#475569">1</text>
+            <!-- Other 2 inputs of 3-NAND: 1 and 0 -->
+            <text x="150" y="396" font-size="11.2" font-weight="700" fill="#475569">1</text>
+            <text x="142" y="412" font-size="11.8" font-weight="900" fill="#dc2626">0★</text>
+            <line x1="162" y1="392" x2="196" y2="392" stroke="#475569" stroke-width="1.6"/>
+            <line x1="162" y1="406" x2="196" y2="406" stroke="#dc2626" stroke-width="2.4"/>
+            <!-- Bottom 3-NAND -->
+            <path d="M196 373 H222 A20 20 0 0 1 222 413 H196 Z" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="246" cy="393" r="3.6" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Output = 1 (controlling of NOR!) -->
+            <path d="M250 393 H324 V351 H368" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+            <text x="258" y="411" text-anchor="start" font-size="10.8" font-weight="900" fill="#dc2626">见 0 必出 1 (NOR 控制态!)</text>
+
+            <!-- Final 3-NOR -> G = 0 -->
+            <path d="M364 316 Q378 338 364 360 H396 Q418 360 428 338 Q418 316 396 316 Z" fill="#fff" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="432.5" cy="338" r="4" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <line x1="437" y1="338" x2="482" y2="338" stroke="#dc2626" stroke-width="2.6"/>
+            <circle cx="482" cy="338" r="3.4" fill="#dc2626"/>
+            <text x="492" y="344" font-size="15" font-weight="900" fill="#dc2626">G = 0</text>
+
+            <!-- Fast-solve callout box on right -->
+            <rect x="556" y="280" width="202" height="132" rx="10" fill="#fff" stroke="#bbf7d0"/>
+            <text x="568" y="302" font-size="12" font-weight="900" fill="#14532d">10 秒秒杀思路：</text>
+            <text x="568" y="323" font-size="11.2" fill="#334155">① 最底 3-NAND 有一脚是 <tspan font-weight="900" fill="#dc2626">0</tspan></text>
+            <text x="568" y="341" font-size="11.2" fill="#334155">⇒ 0 是 NAND 控制态，直接出 <tspan font-weight="900" fill="#dc2626">1</tspan></text>
+            <text x="568" y="361" font-size="11.2" fill="#334155">② 末级 3-NOR 收到这个 <tspan font-weight="900" fill="#dc2626">1</tspan></text>
+            <text x="568" y="379" font-size="11.2" fill="#334155">⇒ 1 是 NOR 控制态，一票锁死</text>
+            <text x="568" y="399" font-size="12" font-weight="900" fill="#dc2626">⇒ 必有 G = 0！（其余全忽略）</text>
+          </svg>
+          <div class="fig-cap"><b>图 3.5-1：</b>严格还原教材 P104 三道锁死原题（自测 6-6 / 6-7 / 6-8）。红线为有效传递/控制通路，绿色虚线/绿字为可忽略的非控制态端口！</div>
+        </div>
+
+        <div class="pitfall">
+          <b>【🔥 重大教材勘误】教材 P104 自测 6-6 原书答案串行印错了！！</b><br>
+          • 教材 P104 印的答案是：<code>(a) ABCDE=0000X，(b) ABCDE=00X01，(c) ABCDE=X1001</code>。<br>
+          • <b>逐项代入电路严密验算后发现原书串行了整整一格：</b><br>
+          &nbsp;&nbsp;– 原书印的 <code>0000X</code> 把 <code>X</code> 放到了第 5 位 <b>E</b>，代入得 <i>F</i> = <span class="bar"><i>E</i></span>，这其实是在<b>测 E</b>（根本不是题目 (a) 问的测 C）！<br>
+          &nbsp;&nbsp;– <b>真正正确答案如下（考场务必按以下推导写，绝不死背错答案！）：</b><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;① <b>(a) 测 C（<i>F</i>=<i>f</i>(<i>C</i>)）：</b>末级 NAND 上输入须=1 ⇒ <i>AB</i>∈{00, 01, 10}；下支路 AND 需 <b><i>E</i>=1</b>；下支路 NOR 需 <b><i>D</i>=0</b>，<i>C</i>=<i>X</i> ⇒ <b><i>ABCDE</i> = 00<i>X</i>01</b>（<i>AB</i> 取 00/01/10 均可）！<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;② <b>(b) 测 B（<i>F</i>=<i>f</i>(<i>B</i>)）：</b>上支路 AND 需 <b><i>A</i>=1</b>，<i>B</i>=<i>X</i>；末级 NAND 下输入须=1 ⇒ 下支路 AND 输出=1 ⇒ <b><i>E</i>=1</b> 且 NOR(<i>C</i>,<i>D</i>)=1 ⇒ <b><i>C</i>=0, <i>D</i>=0</b> ⇒ <b><i>ABCDE</i> = 1<i>X</i>001</b>！<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;③ <b>(c) 测 A（<i>F</i>=<i>f</i>(<i>A</i>)）：</b>同上，将上支路改为 <b><i>B</i>=1</b>，<i>A</i>=<i>X</i> ⇒ <b><i>ABCDE</i> = <i>X</i>1001</b>（仅这一问原书印对了）！
+        </div>
+
+        <div class="grid-2">
+          <div class="exam-box" style="margin:0;">
+            <span class="blk-lbl">题型 A 通用 3 步法（自测 6-6 / 自测 6-7）</span>
+            <p><b>例：自测 6-7（令 <i>G</i> = <i>f</i>(<i>F</i>)）：</b></p>
+            <ol class="steps-ol">
+              <li><b>标出主通路：</b><i>F</i> → 2-NOR → 末级 3-AND → <i>G</i>，令 <b><i>F</i> = <i>X</i></b>。</li>
+              <li><b>从末级往回倒推，把所有旁路设成非控制态：</b>末级是 3-AND（非控=1），所以上、中两输入都必须输出 <b>1</b>：<br>
+                • 上支路 2-NAND 出 1 ⇒ <b><i>AB</i> = 00（或 01、10）</b>；<br>
+                • 中支路 2-OR 出 1 ⇒ <b><i>CD</i> = 11（或 01、10）</b>。</li>
+              <li><b>处理主通路沿途门：</b>下支路 2-NOR（非控=0）要透传 <i>F</i> ⇒ <b><i>E</i> = 0</b>。拼接得 <b><i>AB CD EF</i> = 00 11 0<i>X</i></b>！</li>
+            </ol>
+          </div>
+
+          <div class="exam-box" style="margin:0;background:#eff6ff;border-color:#bfdbfe;border-left-color:#1d4ed8;color:#1e3a8a;">
+            <span class="blk-lbl" style="background:#dbeafe;color:#1d4ed8;">题型 B 通用 2 步法（自测 6-8 / 6-9 / 例 6-3）</span>
+            <p><b>例：自测 6-8 与自测 6-9（给输入求输出）：</b></p>
+            <ol class="steps-ol">
+              <li><b>先找“控制态”直接秒杀（自测 6-8）：</b>最底层 3-NAND 有输入 <b>0</b>（控制态）⇒ 输出必为 <b>1</b>；末级 3-NOR 收到这个 <b>1</b>（控制态）⇒ 一票锁死 <b><i>G</i> = 0</b>！（验证：上路 3-AND(1,0,1)=0、中路=0 均是 NOR 非控态，可忽略）。</li>
+              <li><b>同页自测 6-9 顺手秒：</b>4-NAND 的 4 路输入为 NOR(0,0)=<b>1</b>、<i>C</i>=<b>1</b>、<i>D</i>=<b>0</b>、OR(1,0)=<b>1</b>。划掉 3 个非控制态 1，仅剩 <i>D</i>=0 决定输出 ⇒ <b><i>G</i> = <span class="bar"><i>D</i></span> = 1</b>！</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="slide-strip">
+          <button type="button" class="slide-thumb" data-img="assets/slides/cmos_slide_135.jpg" data-cap="🔥 数电 Slide 135：6.1 与非门的非控制逻辑状态定义">
+            <img src="assets/slides/cmos_slide_135.jpg" alt="Slide 135" loading="lazy"/>
+            <div class="st-cap">🔥 Slide 135 · 非控制态定义<span>点击放大</span></div>
+          </button>
+          <button type="button" class="slide-thumb" data-img="assets/slides/cmos_slide_136.jpg" data-cap="🔥 数电 Slide 136：例 6-3 与非控制逻辑在测试中的应用">
+            <img src="assets/slides/cmos_slide_136.jpg" alt="Slide 136" loading="lazy"/>
+            <div class="st-cap">🔥 Slide 136 · 例 6-3 原图<span>点击放大</span></div>
+          </button>
         </div>
       </section>
 
@@ -1297,8 +1873,7 @@
 
         <div class="refs">
           <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_123.jpg" data-cap="数电 Slide 123：锥形缓冲器最优推导">看 Slide 123</button>
-          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_124.jpg" data-cap="数电 Slide 124：例 5-12 与自测 5-22">看 Slide 124</button>
-        </div>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_124.jpg" data-cap="数电 Slide 124：例 5-12 与自测 5-22">看 Slide 124</button>        </div>
       </section>
 
       <!-- ==================== 模块 5：动态充放电功耗 ==================== -->
@@ -1387,15 +1962,14 @@
         <div class="refs">
           <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_039.jpg" data-cap="数电 Slide 39：单次充放电能量">看 Slide 39</button>
           <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_116.jpg" data-cap="数电 Slide 116：动态充放电功耗">看 Slide 116</button>
-          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_187.jpg" data-cap="数电 Slide 187：真值表求活跃系数">看 Slide 187</button>
-        </div>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_187.jpg" data-cap="数电 Slide 187：真值表求活跃系数">看 Slide 187</button>        </div>
       </section>
 
       <!-- ==================== 模块 6：直流短路功耗 ==================== -->
       <section class="card" id="cmos-scp">
         <div class="card-head">
           <div>
-            <div class="badges"><span class="badge b-hot">老师专门补讲 + 教材勘误</span><span class="badge b-cmos">教材 p.90 · Slide 118–119</span></div>
+            <div class="badges"><span class="badge b-super">🔥 重中之重 · 解答题 ②（10分）锁定 P90 / 自测 5-17</span><span class="badge b-hot">老师专门补讲 + 教材勘误</span><span class="badge b-cmos">教材 p.90 · Slide 118–119</span></div>
             <h2>直流短路功耗：面积 ÷ 周期 = 平均电流（彻底避开原书印错！）</h2>
           </div>
           <button type="button" class="done-btn" data-done="cmos-scp">标记已掌握 ✓</button>
@@ -1506,26 +2080,92 @@
         </div>
 
         <div class="exam-box">
-          <span class="blk-lbl">自测 5-17 规范步骤（教材 p.90 · 避开录音口误 150 ps / 1150 ps）</span><br>
+          <span class="blk-lbl">🔥 解答题 ② 锁定：自测 5-17 规范步骤（教材 p.90 · 避开录音口误 150 ps / 1150 ps）</span><br>
           1. 频率 <i>f</i> = 800 MHz ⇒ 周期 <i>T</i> = 1 / (800×10<sup>6</sup>) = 1.25 ns = <b>1250 ps</b>。<br>
           2. 图中 1 周期含 1 个高 400 μA、宽 420 ps 的矩形 ⇒ <i>I</i><sub>mean</sub> = 400 μA × (420 ps / 1250 ps) = <b>134.4 μA</b>（ps 上下约掉！）。<br>
           3. <b><i>P</i><sub>sc</sub> = <i>V</i><sub>DD</sub> · <i>I</i><sub>mean</sub> = 1.2 V × 134.4 μA = 161.28 μW ≈ <span class="big-num">161.3 μW</span></b>（与教材 p.90 页底答案一致）。
         </div>
 
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:185px;">考场短路电流题型变形</th><th style="width:235px;">平均电流 <i>I</i><sub>mean</sub> 公式</th><th>防丢分关键提醒</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>① 1 周期 1 个矩形脉冲</b><br><span class="badge b-super">自测 5-17 原题</span></td>
+                <td><i>I</i><sub>mean</sub> = <i>I</i><sub>peak</sub> · (<i>t</i><sub>w</sub> / <i>T</i>)</td>
+                <td>先看清横轴一个完整周期 <i>T</i> = 1/<i>f</i> 里画了几个脉冲！单位统一成 ps 后直接约掉！</td>
+              </tr>
+              <tr>
+                <td><b>② 1 周期 2 个矩形脉冲</b><br><span class="badge b-hot">最常见变题！</span></td>
+                <td><i>I</i><sub>mean</sub> = <b>2</b> · <i>I</i><sub>peak</sub> · (<i>t</i><sub>w</sub> / <i>T</i>)</td>
+                <td>上升沿、下降沿各 1 个矩形峰 ⇒ 总面积是 2 块矩形相加，<b>别忘了乘 2！</b></td>
+              </tr>
+              <tr>
+                <td><b>③ 1 周期 <i>N</i> 个三角脉冲</b><br><span class="badge b-warn">几何面积变式</span></td>
+                <td><i>I</i><sub>mean</sub> = <i>N</i> · (½ <i>I</i><sub>peak</sub> <i>t</i><sub>w</sub>) / <i>T</i></td>
+                <td>三角形面积 = ½ × 底 × 高！若 1 周期 2 个对称三角（<i>N</i>=2），2 与 ½ 恰好抵消！</td>
+              </tr>
+              <tr>
+                <td><b>④ 给 MOS 管参数无图</b><br><span class="badge b-cmos">例 5-10 / Slide 119</span></td>
+                <td><i>I</i><sub>mean</sub> = (<i>K</i><sub>n</sub>/6)(<i>W</i>/<i>L</i>)[(<i>V</i><sub>DD</sub>−2<i>V</i><sub>t</sub>)<sup>3</sup>/<i>V</i><sub>DD</sub>](<i>τ</i>/<i>T</i>)</td>
+                <td>注意 Slide 119 用 <i>K</i>′<sub>n</sub>/12（<i>K</i>′<sub>n</sub>=2<i>K</i><sub>n</sub>），且括号里是 <b><i>V</i><sub>DD</sub> − 2<i>V</i><sub>t</sub></b>，绝非教材印错的 <i>V</i><sub>DD</sub> − <i>V</i><sub>t</sub>！</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="refs">
           <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_118.jpg" data-cap="数电 Slide 118：短路电流脉冲示意">看 Slide 118</button>
-          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_119.jpg" data-cap="数电 Slide 119：正确短路功耗公式（K'_n/12）">看 Slide 119</button>
-        </div>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_119.jpg" data-cap="数电 Slide 119：正确短路功耗公式（K'_n/12）">看 Slide 119</button>        </div>
       </section>
 
       <!-- ==================== 模块 7：第 7 章设计题（静态 / 动态 / 多米诺） ==================== -->
       <section class="card" id="cmos-style">
         <div class="card-head">
           <div>
-            <div class="badges"><span class="badge b-hot">3 道设计题 · 100% 必考</span><span class="badge b-cmos">第 7 章 · Slide 164 / 169 / 171</span></div>
+            <div class="badges"><span class="badge b-super">🔥 重中之重 · 设计题（3×5=15分）注意自带非逻辑！</span><span class="badge b-hot">静态 / 动态 / 多米诺 100% 必考</span><span class="badge b-cmos">第 7 章 · Slide 164 / 169 / 171</span></div>
             <h2>第 7 章必考设计题 ①②③：互补静态（直译 / 德摩根）、动态与多米诺</h2>
           </div>
           <button type="button" class="done-btn" data-done="cmos-style">标记已掌握 ✓</button>
+        </div>
+
+        <div class="pitfall">
+          <b>【🔥 15 分设计题保命铁律：务必盯死“自带非逻辑”！】</b><br>
+          每年最多人丢分的地方，就是画完晶体管忘了核对<b>输出端到底有没有反号（大横杠）</b>！动笔前先看下表，3 秒定死极性：
+          <div class="tbl-wrap" style="margin:8px 0 2px;">
+            <table style="background:#fff;color:#1e293b;">
+              <thead>
+                <tr>
+                  <th style="width:150px;">电路设计风格</th>
+                  <th style="width:140px;">天然输出极性</th>
+                  <th>题目给带大横杠（如 <i>Y</i> = <span class="bar"><i>D</i>+<i>A</i>(<i>B</i>+<i>C</i>)</span>）</th>
+                  <th>题目给无大横杠（如 <i>F</i> = <i>D</i>+<i>A</i>(<i>B</i>+<i>C</i>)）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>① 互补静态 CMOS</b></td>
+                  <td><b style="color:#dc2626;">自带非（反相）</b></td>
+                  <td><b>直接画！</b>nMOS 下拉网按横杠内 <i>D</i>+<i>A</i>(<i>B</i>+<i>C</i>) 画，pMOS 对偶，中点直接出 <i>Y</i>。</td>
+                  <td><b>不能直接出！</b><br>• <b>直译法</b>：先画出 <span class="bar"><i>F</i></span>，末端<b>必须补 1 个反相器</b>；<br>• <b>德摩根法（§7.2）</b>：改写为 <span class="bar"><i>D̄</i> · (<i>Ā</i> + <i>B̄</i><i>C̄</i>)</span>，用反变量输入直接出 <i>F</i>！</td>
+                </tr>
+                <tr>
+                  <td><b>② 基础动态 CMOS</b></td>
+                  <td><b style="color:#dc2626;">自带非（反相）</b></td>
+                  <td><b>直接画！</b>nMOS 逻辑块按横杠内 <i>D</i>+<i>A</i>(<i>B</i>+<i>C</i>) 画，动态节点 <i>X</i> 直接出 <i>Y</i>。</td>
+                  <td>动态节点出的是 <span class="bar"><i>F</i></span>，必须加输出反相器（若再并弱反馈 pMOS 就是多米诺）。</td>
+                </tr>
+                <tr>
+                  <td><b>③ 多米诺（Domino）</b></td>
+                  <td><b style="color:#15803d;">不带非（同相！）</b><br><small>动态反 + 反相器 = 负负得正</small></td>
+                  <td><b style="color:#b91c1c;">⚠️ 陷阱！不能直接把 <i>D</i>+<i>A</i>(<i>B</i>+<i>C</i>) 塞进 nMOS 块！</b>必须先用德摩根消外杠：<i>Y</i> = <span class="bar"><i>D</i></span>·(<span class="bar"><i>A</i></span>+<span class="bar"><i>B</i></span><span class="bar"><i>C</i></span>)，再用反变量输入画进 nMOS 逻辑块！</td>
+                  <td><b>天生匹配，直接画！</b>nMOS 逻辑块按 <i>D</i>+<i>A</i>(<i>B</i>+<i>C</i>) 画，经末端反相器直接输出 <b><i>F</i> = <i>D</i>+<i>A</i>(<i>B</i>+<i>C</i>)</b>（别忘了弱反馈 pMOS）！</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div class="intuition">
@@ -1895,6 +2535,8 @@
             <div class="st-cap">Slide 171 · 多米诺逻辑<span>点击放大</span></div>
           </button>
         </div>
+
+        <div class="refs">        </div>
       </section>
 
       <!-- ==================== 模块 8：传输门异或门 ==================== -->
@@ -2019,17 +2661,97 @@
         </div>
       </section>
 
-      <!-- ==================== 模块 9：第 1/4/8-10 章小题 ==================== -->
+      <!-- ==================== 模块 9：客观题 40 分专攻 · 阶段性测试 / 存储器 PPT / 第 8 章时序 ==================== -->
       <section class="card" id="cmos-small">
         <div class="card-head">
           <div>
-            <div class="badges"><span class="badge b-blue">小题高分必抓</span><span class="badge b-ok">明确减负清单</span><span class="badge b-cmos">第 1 / 4 / 8–10 章</span></div>
-            <h2>D 触发器时序波形、两条系统约束、6T SRAM 与可编程器件</h2>
+            <div class="badges"><span class="badge b-super">🔥 重中之重 · 客观题 40 分（单20+多10+判10）</span><span class="badge b-hot">阶段性测试必看 + 存储器 PPT</span><span class="badge b-cmos">第 1 / 4 / 8–10 章</span></div>
+            <h2>客观题 40 分必拿：阶段性测试陷阱、存储器 PPT 速背、时序与减负清单</h2>
           </div>
           <button type="button" class="done-btn" data-done="cmos-small">标记已掌握 ✓</button>
         </div>
 
-        <h3>① 第 8 章：主从 D 触发器、加延迟方向与两级寄存器时序约束</h3>
+        <div class="remind-box" style="margin-top:0;margin-bottom:14px;">
+          <b>🔥 客观题 40 分（单选 10×2 + 多选 5×2 + 判断 10×1）三大核心来源：</b><br>
+          ① <b>阶段性测试（必看！共 3 次 75 题）：</b>覆盖反相器、互连、动态/多米诺、锁存器/触发器、系统时序、存储器全部客观高频题<br>
+          ② <b>依托 PPT — 存储器相关 PPT（Slide 228–256）：</b>下方已把存储器 PPT 全部 29 页的核心名词、结构、流程与表 9-1 对比整理为考前速背表！<br>
+          ③ <b>📸 依托 PPT — 看自己收藏的图片：</b>考前务必打开自己保存/收藏的课堂与重点图片逐张核对，补齐个人专属盲区！
+        </div>
+
+        <h3>🔥 必看 ①：第 9 章存储器相关 PPT（Slide 228–256）全考点速背</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:150px;">PPT 页码 / 主题</th><th>客观题（单选 / 多选 / 判断）必背原话与关键词</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>Slide 228</b><br>锁存器 / 触发器 / 寄存器</td>
+                <td>• <b>锁存器（Latch）</b>：对脉冲<b>电平敏感</b>的双稳态电路（有 0/1 两稳态）。<br>• <b>触发器（FF）</b>：对时钟<b>边沿敏感</b>（上升/下降沿触发），1 个触发器存 1 位二进制码元。<br>• <b>寄存器</b>：由多个触发器时钟并接构成（<b>基本组成单元 = 触发器</b>），存储 <i>n</i> 位二进制码元。</td>
+              </tr>
+              <tr>
+                <td><b>Slide 229–230</b><br>三级存储体系</td>
+                <td>现代计算机三级存储：<b>寄存器</b>（CPU 内、离 CPU 最近、最快）&gt; <b>内存储器</b>（ROM / RAM / Cache，PPT 原话：“<b>内存速度快，容量小，价格高</b>”）&gt; <b>外存储器</b>（硬盘/光盘/U盘，可取出、价格便宜、速度慢、存大量数据）。<br><small style="color:#b91c1c;">⚠️ <b>阶段性测试第 3 次第 9 题口径避坑：</b>该题问“内存储器容量比寄存器大，其价格和速度如何”，平台严格按 Slide 229 原话（相对外存而言）判“价格低、速度慢”为错，认准 PPT 原话口径“<b>价格高，速度快</b>”！</small></td>
+              </tr>
+              <tr>
+                <td><b>Slide 231–234</b><br>RAM / ROM / Flash / SSD 家族</td>
+                <td>• <b>RAM（随机存储器）</b>：易失，<b>断电丢失数据</b>；分 <b>SRAM</b>（静态，锁存器双稳态，免刷新）与 <b>DRAM</b>（动态，电容存电荷，<b>需定时刷新</b>）。<br>• <b>SDRAM（同步动态 RAM）</b>：DRAM 一种，内部命令发送与数据传输与<b>外部同步时钟</b>基准同步。<br>• <b>ROM（只读存储器）</b>：非易失，<b>断电不丢失数据</b>：<br>&nbsp;&nbsp;– <b>PROM</b>：一次可编程，<b>只允许写入一次</b>；<br>&nbsp;&nbsp;– <b>EPROM</b>：可擦写，必须用<b>紫外线照射</b>一定时间擦除；<br>&nbsp;&nbsp;– <b>EEPROM</b>：直接用<b>电信号</b>擦除与写入；<br>&nbsp;&nbsp;– <b>Flash ROM（闪存）</b>：非易失，属 <b>EEPROM 改进产品</b>，真正的<b>单电压</b>芯片（单电压读写）！<br>• <b>SSD（固态硬盘）</b>：固态电子存储芯片阵列（无机械磁头/转动部件），由<b>控制单元 + 存储单元（FLASH 芯片、DRAM 芯片）</b>组成。</td>
+              </tr>
+              <tr>
+                <td><b>Slide 235–240</b><br>阵列与行/列译码器</td>
+                <td>• <b>行译码器</b>：功能是<b>选择字线（WL）</b>（图 9-7：4 位行译码可用 4 输入 NAND 或 2 输入 NAND 树实现）。<br>• <b>列译码器</b>：通常用<b>传输门</b>实现，选择对应的位线（BL）。</td>
+              </tr>
+              <tr>
+                <td><b>Slide 241–253</b><br>SRAM 读写与灵敏放大器</td>
+                <td>• <b>读操作 5 元件（Slide 241）</b>：存储单元、译码器、字线和位线、位线预充电晶体管、灵敏放大器。<br>• <b>读流程</b>：先对位线预充电 → 字线 WL 选中 → 电荷流动产生位线电势差 → 灵敏放大器放大输出；<b>读操作不改变存储单元数据</b>（宽长比要求 <b>M1 强于 M5</b>，保证节点 <i>Q</i> 不抬高翻转）。<br>• <b>灵敏放大器（Slide 241/250）</b>：本质是<b>差分放大器</b>，三大优势 = <b>更快的读取、噪声敏感度低、节省功耗</b>！<br>• <b>写流程 4 步（Slide 245/249）</b>：① 位线预充电 → ② 写驱动器把译码位线驱动至新逻辑值 → ③ 字线选中、访问管导通、电荷流动使存储单元状态翻转（须拉低超过 <b><i>V</i><sub>M</sub></b>，要求 <b>M6 强于 M4</b>）→ ④ 写入后访问信号和 CAS 恢复关断。</td>
+              </tr>
+              <tr>
+                <td><b>Slide 254–256</b><br>表 9-1：SRAM vs DRAM 与 1T/3T</td>
+                <td>• <b>SRAM</b>：较快、单元面积大（6 管）、容量较小（MB 级）、外围简单、<b>无时钟控制刷新</b>、对 <i>V</i><sub>DD</sub> 无特殊要求、<b>需要特定晶体管宽长比</b>。<br>• <b>DRAM</b>：较慢、单元面积小（1 管或 3 管）、容量较大（GB 级）、外围复杂、<b>需要时钟控制刷新（1T 与 3T 都需要刷新！）</b>、要求预充电电压 &gt; <i>V</i><sub>DD</sub>（电荷泵）、<b>不需要特定晶体管比例</b>。<br>• <b>1T DRAM vs 3T DRAM</b>：1T（1 管 + 1 电容 <i>C</i><sub>s</sub>）比 3T <b>体积更小、密度更高、成本更低</b>。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="slide-strip">
+          <button type="button" class="slide-thumb" data-img="assets/slides/cmos_slide_230.jpg" data-cap="🔥 数电 Slide 230：计算机三级存储体系（寄存器 / 内存 / 外存）">
+            <img src="assets/slides/cmos_slide_230.jpg" alt="Slide 230" loading="lazy"/>
+            <div class="st-cap">🔥 Slide 230 · 三级存储<span>点击放大</span></div>
+          </button>
+          <button type="button" class="slide-thumb" data-img="assets/slides/cmos_slide_233.jpg" data-cap="🔥 数电 Slide 233：存储器完整分类树（RAM/ROM/SRAM/DRAM/EEPROM/FLASH）">
+            <img src="assets/slides/cmos_slide_233.jpg" alt="Slide 233" loading="lazy"/>
+            <div class="st-cap">🔥 Slide 233 · 存储器分类<span>点击放大</span></div>
+          </button>
+          <button type="button" class="slide-thumb" data-img="assets/slides/cmos_slide_241.jpg" data-cap="🔥 数电 Slide 241：SRAM 读操作五元件与灵敏放大器作用">
+            <img src="assets/slides/cmos_slide_241.jpg" alt="Slide 241" loading="lazy"/>
+            <div class="st-cap">🔥 Slide 241 · 读操作5元件<span>点击放大</span></div>
+          </button>
+          <button type="button" class="slide-thumb" data-img="assets/slides/cmos_slide_254.jpg" data-cap="🔥 数电 Slide 254：表 9-1 SRAM 与 DRAM 性质七项对比">
+            <img src="assets/slides/cmos_slide_254.jpg" alt="Slide 254" loading="lazy"/>
+            <div class="st-cap">🔥 Slide 254 · 表9-1对比<span>点击放大</span></div>
+          </button>
+          <button type="button" class="slide-thumb" data-img="assets/slides/cmos_slide_256.jpg" data-cap="🔥 数电 Slide 256：1 晶体管 DRAM 单元结构">
+            <img src="assets/slides/cmos_slide_256.jpg" alt="Slide 256" loading="lazy"/>
+            <div class="st-cap">🔥 Slide 256 · 1T DRAM<span>点击放大</span></div>
+          </button>
+        </div>
+
+        <h3>🔥 必看 ②：3 次阶段性测试（75 题）最易踩坑 10 条速记</h3>
+        <div class="exam-box">
+          <span class="blk-lbl">高频单选 / 多选 / 判断排雷清单（直接对照平台判对记录）</span>
+          <ol class="steps-ol">
+            <li><b>功耗分类必辨：</b>短路功耗属于<b>动态功耗</b>（不是静态功耗！判断“静态功耗主要来源于短路电流”选<b>错</b>）；减小充放电功耗最有效参数是降低 <b><i>V</i><sub>DD</sub></b>。</li>
+            <li><b>串联强度必辨：</b><i>N</i> 个串联 nMOS 下拉强度是单管的 <b>1/<i>N</i> 倍</b>（判断“是 <i>N</i> 倍”选<b>错</b>）；增大负载电容 <i>C</i><sub>L</sub> 会<b>增大</b>延迟（判断“减小延迟”选<b>错</b>）。</li>
+            <li><b>反相器曲线必辨：</b><i>V</i><sub>M</sub> 定义为 <i>V</i><sub>out</sub> = <i>V</i><sub>in</sub>；<i>V</i><sub>M</sub> &lt; 0.5<i>V</i><sub>DD</sub> 说明下拉强于上拉、VTC <b>向左偏</b>；ITC 最大电流出现在 <i>V</i><sub>in</sub> = <i>V</i><sub>out</sub> = <i>V</i><sub>M</sub>（两管均饱和）。</li>
+            <li><b>动态 / 多米诺 / NORA / 通过管：</b>动态逻辑优点 = <b>版图面积小、延迟短、无直流短路功耗</b>；电荷共享导致<b>高电平降低引起逻辑错误</b>；Domino 本质是带时钟控制反相器、可避免电荷共享；NORA 上下拉不匹配 ⇒ <b>输出逻辑不确定、形成竞争</b>；通过晶体管防悬空 ⇒ <b>增加互补逻辑下拉至 GND</b>。</li>
+            <li><b>金属互连线多选（高频！）：</b>多层互连中<b>金属层厚度随层数增加而增加</b>；<b>阻挡层</b>防金属原子扩散进晶体管区；电阻导致 IR 压降（<b>降低</b>电平强度，判“增加”选错）；电容增延时、串扰增延迟与噪声；电感在高速芯片中<b>不可随意忽略</b>（也不增强电源稳定性）。</li>
+            <li><b>锁存器与主从 D 触发器：</b>门控锁存器 <b>CLK=1 写入、CLK=0 记忆</b>，有<b>透明性（易传噪声）和竞争性</b>缺点；双传输门锁存器 T1 与 T2 <b>绝不同时打开</b>（防短路背写入）；主从 D 触发器 <b>CLK=0 时主锁存器写入</b>；带复位边沿触发器在 <b>reset=1 时输出 Q 置 0</b>（判“置 1”选<b>错</b>！）。</li>
+            <li><b>时钟网络与 PLL：</b><b>PLL 鉴相器</b>检测输入时钟与反馈时钟的相位差；时钟分布电路能减小路径延时、同步触发器时钟、配合倍频，但<b>不能提高逻辑门本身的运算速度</b>！</li>
+            <li><b>延时模型假设（单选原题）：</b>教材恒流延时模型假设包括“等效恒流源、大部分时间饱和、0→<i>V</i><sub>DD</sub>”，<b>不包括</b>“电流瞬态变化显著影响延迟”。</li>
+          </ol>
+        </div>
+
+        <h3>③ 第 8 章：主从 D 触发器、加延迟方向与两级寄存器时序约束</h3>
         <div class="intuition">
           <span class="blk-lbl">拍照防手抖类比（秒懂 t<sub>su</sub> 与 t<sub>hold</sub>）</span><br>
           把时钟上升沿想象成<b>“按快门的一瞬间”</b>，数据 <i>D</i> 是被拍的人：<br>
@@ -2134,7 +2856,7 @@
           <div class="fig-cap"><b>图 9-1：</b>第 8 章两张必考小题图。记住：① <b>δ = t<sub>clkB</sub> − t<sub>clkA</sub></b>，B 晚到则建立放宽、保持变紧；② <b>保持违例绝不能靠调大周期 T 修复！</b>③ 主从 D 触发器 CLK=0 时<b>主锁存器</b>写数据，T1 与 T2 绝不同时导通。</div>
         </div>
 
-        <h3>② 第 9 章：6T SRAM 完整电路（读看 M1/M5，写看 M4/M6）</h3>
+        <h3>④ 第 9 章：6T SRAM 完整电路（读看 M1/M5，写看 M4/M6）</h3>
 
         <!-- SVG 12: 完整 6T SRAM 存储单元电路图 -->
         <div class="fig-card">
@@ -2260,20 +2982,20 @@
         <div class="refs">
           <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_208.jpg" data-cap="数电 Slide 208：D 线加延迟对 t_su / t_hold 影响">看 Slide 208</button>
           <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_223.jpg" data-cap="数电 Slide 223：两级寄存器周期约束">看 Slide 223</button>
-          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_254.jpg" data-cap="数电 Slide 254：SRAM vs DRAM 对比">看 Slide 254</button>
-          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_255.jpg" data-cap="数电 Slide 255：3T DRAM 单元">看 Slide 255</button>
-        </div>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_239.jpg" data-cap="数电 Slide 239：4 位行译码器实现（4输入NAND vs 2输入NAND树）">看 Slide 239</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_250.jpg" data-cap="数电 Slide 250：SRAM 读操作电路与灵敏放大器">看 Slide 250</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/cmos_slide_255.jpg" data-cap="数电 Slide 255：3T DRAM 单元">看 Slide 255</button>        </div>
       </section>
 
-      <!-- ==================== 模块 10：15 题自测 ==================== -->
+      <!-- ==================== 模块 10：20 题自测 ==================== -->
       <section class="card" id="cmos-quiz">
         <div class="card-head">
           <div>
-            <div class="badges"><span class="badge b-ok">融合课堂大题 + 智慧树高频真题</span></div>
-            <h2>15 题考前交互式自测（即时判分 + 深度解析）</h2>
+            <div class="badges"><span class="badge b-super">🔥 已补入 5 道《重中之重》压轴题</span><span class="badge b-ok">融合课堂大题 + 智慧树阶段性测试真题</span></div>
+            <h2>20 题考前交互式自测（即时判分 + 深度解析）</h2>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="prog-pill" id="quizScore">得分 0 / 15</span>
+            <span class="prog-pill" id="quizScore">得分 0 / 20</span>
             <button type="button" class="btn btn-plain" id="quizReset">重做全部</button>
           </div>
         </div>
@@ -2306,7 +3028,7 @@
   <script>
     // === 1. Cross-page progress ===
     const STORE_KEY = 'ic_final_review_progress_v1';
-    const ALL_IDS = ['cmos-0','cmos-ch3','cmos-vtc','cmos-delay','cmos-buf','cmos-dynp','cmos-scp','cmos-style','cmos-tg','cmos-small'];
+    const ALL_IDS = ['cmos-0','cmos-ch3','cmos-vtc','cmos-delay','cmos-ncls','cmos-buf','cmos-dynp','cmos-scp','cmos-style','cmos-tg','cmos-small'];
     function loadP() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch { return {}; } }
     function saveP(p) { localStorage.setItem(STORE_KEY, JSON.stringify(p)); }
     function syncUI() {
@@ -2366,11 +3088,12 @@
       const vgs = +document.getElementById('mosVgs').value;
       const vds = +document.getElementById('mosVds').value;
       const vt = +document.getElementById('mosVt').value;
+      const KWL = Math.max(1, +document.getElementById('mosKwl').value || 400);
+      document.getElementById('mosKwlLbl').textContent = KWL;
       document.getElementById('mosVgsLbl').textContent = vgs.toFixed(2) + ' V';
       document.getElementById('mosVdsLbl').textContent = vds.toFixed(2) + ' V';
       document.getElementById('mosVtLbl').textContent = vt.toFixed(2) + ' V';
       const u = vgs - vt;
-      const KWL = type === 'n' ? 300 : 120; // n: 100*3 (例3-2), p: 60*2 (例3-9)
       let pill, eq, idVal, hint;
       if (u <= 0) {
         pill = '<span class="reg-pill reg-cut">截止区</span>';
@@ -2381,23 +3104,33 @@
         pill = '<span class="reg-pill reg-lin">非饱和 / 线性区</span>';
         idVal = KWL * (2 * u * vds - vds * vds);
         eq = `K(W/L)(2uv − v²) = ${KWL} × (2×${u.toFixed(2)}×${vds.toFixed(2)} − ${vds.toFixed(2)}²)`;
-        hint = '物理表现：此时 v < u，漏端未夹断，管子像一个受栅压控制的可变电阻。';
+        hint = '物理表现：此时 v < u，漏端未夹断，管子像一个受栅压控制的可变电阻（例 3-7 结局）。';
       } else {
         pill = '<span class="reg-pill reg-sat">饱和区</span>';
         idVal = KWL * u * u;
         eq = `K(W/L)u² = ${KWL} × ${u.toFixed(2)}²`;
-        hint = '物理表现：此时 v ≥ u，漏端沟道夹断，电流只由 u 决定（恒流源特性）。';
+        hint = '物理表现：此时 v ≥ u，漏端沟道夹断，电流只由 u 决定（恒流源特性，例 3-6 / 例 3-2 / 例 3-9 结局）。';
       }
       const gName = type === 'n' ? 'V<sub>GS</sub>' : 'V<sub>SG</sub>';
       const dName = type === 'n' ? 'V<sub>DS</sub>' : 'V<sub>SD</sub>';
+      const idStr = idVal >= 1000 ? `${(idVal / 1000).toFixed(3)} mA (${idVal.toFixed(1)} μA)` : `${idVal.toFixed(2)} μA`;
       document.getElementById('mosOut').innerHTML =
         `${pill} 过驱动 <b>u = ${gName} − |V<sub>t</sub>| = ${u.toFixed(2)} V</b> ｜ <b>${dName} = ${vds.toFixed(2)} V</b><br>` +
-        `按 K(W/L) = ${KWL} μA/V² 计算：${eq} = <b style="color:#5b21b6;font-size:15.5px;">${idVal.toFixed(2)} μA</b><br>` +
+        `按 K(W/L) = ${KWL} μA/V² 计算：${eq} = <b style="color:#5b21b6;font-size:15.5px;">${idStr}</b><br>` +
         `<span style="color:#475569;font-size:13px;">${hint}</span>`;
     }
-    ['mosType','mosVgs','mosVds','mosVt'].forEach(id => document.getElementById(id).addEventListener('input', updateMos));
+    ['mosType','mosKwl','mosVgs','mosVds','mosVt'].forEach(id => document.getElementById(id).addEventListener('input', updateMos));
+    document.getElementById('mosPre36').addEventListener('click', () => {
+      document.getElementById('mosType').value = 'p';
+      document.getElementById('mosKwl').value = 400;
+      document.getElementById('mosVgs').value = 3.50;
+      document.getElementById('mosVds').value = 4.50;
+      document.getElementById('mosVt').value = 1.00;
+      updateMos();
+    });
     document.getElementById('mosPre1').addEventListener('click', () => {
       document.getElementById('mosType').value = 'n';
+      document.getElementById('mosKwl').value = 300;
       document.getElementById('mosVgs').value = 1.20;
       document.getElementById('mosVds').value = 2.46;
       document.getElementById('mosVt').value = 0.60;
@@ -2405,6 +3138,7 @@
     });
     document.getElementById('mosPre2').addEventListener('click', () => {
       document.getElementById('mosType').value = 'p';
+      document.getElementById('mosKwl').value = 120;
       document.getElementById('mosVgs').value = 0.94;
       document.getElementById('mosVds').value = 1.78;
       document.getElementById('mosVt').value = 0.40;
@@ -2412,6 +3146,7 @@
     });
     document.getElementById('mosPre3').addEventListener('click', () => {
       document.getElementById('mosType').value = 'n';
+      document.getElementById('mosKwl').value = 300;
       document.getElementById('mosVgs').value = 1.60;
       document.getElementById('mosVds').value = 0.40;
       document.getElementById('mosVt').value = 0.60;
@@ -2419,7 +3154,47 @@
     });
     updateMos();
 
-    // === 6. 15-Question Interactive Quiz ===
+    // === 5b. Interactive P87 Tau Calculator ===
+    function updateTau() {
+      const cl = +document.getElementById('tauCl').value || 0;
+      const vdd = +document.getElementById('tauVdd').value || 0;
+      const vt = +document.getElementById('tauVt').value || 0;
+      const k = +document.getElementById('tauK').value || 0;
+      const wl = +document.getElementById('tauWl').value || 0;
+      const frac = +document.getElementById('tauFrac').value || 1;
+      const out = document.getElementById('tauOut');
+      if (vdd <= vt || cl <= 0 || k <= 0 || wl <= 0) {
+        out.innerHTML = '<span style="color:#b91c1c;font-weight:700;">请保证 V<sub>DD</sub> &gt; |V<sub>t</sub>| 且所有参数大于 0！</span>';
+        return;
+      }
+      const dv = vdd * frac;
+      const io = k * wl * Math.pow(vdd - vt, 2); // μA
+      const tauNs = (cl * dv) / io; // fF * V / μA = ns
+      const tauPs = tauNs * 1000;
+      const ioStr = io >= 1000 ? `${(io / 1000).toFixed(3)} mA (${io.toFixed(1)} μA)` : `${io.toFixed(2)} μA`;
+      const wlFor200 = (cl * dv) / (k * 0.2 * Math.pow(vdd - vt, 2));
+      out.innerHTML =
+        `饱和驱动电流 <b>I<sub>o</sub> = ${k} × ${wl} × (${vdd.toFixed(2)} − ${vt.toFixed(2)})² = ${ioStr}</b><br>` +
+        `翻转时间 <b>τ = (C<sub>L</sub> · ΔV) / I<sub>o</sub> = (${cl} fF × ${dv.toFixed(2)} V) / ${io.toFixed(2)} μA = <span style="color:#b91c1c;font-size:15.5px;">${tauPs.toFixed(2)} ps</span></b>（${tauNs.toFixed(4)} ns）<br>` +
+        `<span style="color:#475569;font-size:13px;">反求参考：若目标翻转时间为 <b>200 ps (0.2 ns)</b>，所需等效 <b>(W/L)<sub>eq</sub> = ${wlFor200.toFixed(2)}</b>。</span>`;
+    }
+    function setTau(cl, vdd, vt, k, wl, frac) {
+      document.getElementById('tauCl').value = cl;
+      document.getElementById('tauVdd').value = vdd;
+      document.getElementById('tauVt').value = vt;
+      document.getElementById('tauK').value = k;
+      document.getElementById('tauWl').value = wl;
+      document.getElementById('tauFrac').value = frac;
+      updateTau();
+    }
+    ['tauCl','tauVdd','tauVt','tauK','tauWl','tauFrac'].forEach(id => document.getElementById(id).addEventListener('input', updateTau));
+    document.getElementById('tauPre1').addEventListener('click', () => setTau(100, 2.0, 0.5, 70, 4, 1.0));
+    document.getElementById('tauPre2').addEventListener('click', () => setTau(100, 1.0, 0.35, 120, 3, 0.9));
+    document.getElementById('tauPre3').addEventListener('click', () => setTau(50, 1.5, 0.4, 100, 3.1, 1.0));
+    document.getElementById('tauPre4').addEventListener('click', () => setTau(100, 5.0, 0.7, 100, 10, 1.0));
+    updateTau();
+
+    // === 6. 20-Question Interactive Quiz ===
     const quizData = [
       { q: '1. nMOS 管 Vtn = 0.6 V，当 VGS = 1.4 V、VDS = 0.5 V 时，它工作在哪个区？', opts: ['截止区', '非饱和（线性）区', '饱和区', '击穿区'], ans: 1, exp: 'u = 1.4 − 0.6 = 0.8 V > 0，已开启；v = 0.5 V < u = 0.8 V，所以处于线性/非饱和区。' },
       { q: '2. 关于例 3-9（双电阻 pMOS 裂相器，Vtp = −0.4 V，Kp = 60 μA/V²，W/L = 2），以下说法正确的是？', opts: ['该管是 nMOS，源极接地', '该管是 pMOS，源极接顶部电阻 RS，ID ≈ 35.56 μA', '直接套线性区方程无需验区', '解一元二次方程的两个正根都可以保留'], ans: 1, exp: 'pMOS 源极在高压侧（经 RS 接 2.5 V），过驱动 u = 0.9 − 10i，另一根使 u < 0 矛盾必须舍去，正解 ID ≈ 35.56 μA，VSD ≈ 1.789 V > u 饱和成立。' },
@@ -2435,7 +3210,12 @@
       { q: '12. 在 CMOS 传输门中，为什么要把 nMOS 和 pMOS 并联使用？', opts: ['为了增加面积', 'nMOS 传高电平有阈值损失，pMOS 传低电平有阈值损失，并联互补才能满摆幅传 0 和 1', '为了实现反相功能', '因为单只管子不能双向导电'], ans: 1, exp: 'nMOS 强 0 弱 1（最高 VDD−Vtn），pMOS 强 1 弱 0（最低 |Vtp|），互补并联后实现完美无损传输。' },
       { q: '13. 在 D 触发器的 D 输入线上串联一段延迟 dD（设原 thold = 0），时序参数如何变化？', opts: ['tsu 减小，thold 增大', 'tsu 增大 dD，thold 减小 dD', '两者同时增大', '两者都不变'], ans: 1, exp: '数据变慢了，外部必须更早送到（tsu ↑），且拍完后新数据也会晚到（thold ↓）。CLK 线加延迟则正好相反。' },
       { q: '14. 两级寄存器之间若出现保持时间（hold）违例，能否通过“增大时钟周期 T”来修复？', opts: ['可以，周期越长越安全', '不可以，保持约束与周期 T 无关，需增大快路径延时或调小时钟偏斜 δ', '只要把 T 翻倍就行', '只能提高电源电压'], ans: 1, exp: '保持违例是同一拍发射的新数据冲太快覆盖了接收端旧数据，与下一拍周期 T 毫无关系！' },
-      { q: '15. 关于 6T SRAM 存储单元与第 10 章考情，下列说法正确的是？', opts: ['读操作防误翻转看 M1 与 M5；写操作拉低高节点看 M4 与 M6；今年读写不出大题', '3T DRAM 不需要刷新操作', '第 10 章 FPGA 具体电路今年必考大题', '灵敏放大器会降低 SRAM 读取速度'], ans: 0, exp: '读看 M1/M5（M1 要强），写看 M4/M6（M6 要强）；1T/3T DRAM 均需刷新；今年 SRAM 读写不出大题、第 10 章不考具体电路。' }
+      { q: '15. 关于 6T SRAM 存储单元与第 10 章考情，下列说法正确的是？', opts: ['读操作防误翻转看 M1 与 M5；写操作拉低高节点看 M4 与 M6；今年读写不出大题', '3T DRAM 不需要刷新操作', '第 10 章 FPGA 具体电路今年必考大题', '灵敏放大器会降低 SRAM 读取速度'], ans: 0, exp: '读看 M1/M5（M1 要强），写看 M4/M6（M6 要强）；1T/3T DRAM 均需刷新；今年 SRAM 读写不出大题、第 10 章不考具体电路。' },
+      { q: '16. 🔥【例 3-6 锁定】单电阻 pMOS 电路中，源极接 VDD=5 V，VG=1.5 V，漏极接 200 Ω 接地，Vtp=−1.0 V，Kp=100 μA/V²，W/L=4，则 ID、VDS 与工作区为？', opts: ['2.5 mA，−4.5 V，饱和区', '2.5 mA，−0.5 V，非饱和区', '5.0 mA，−4.0 V，饱和区', '0.5 mA，−4.9 V，截止区'], ans: 0, exp: '假设饱和：VGS=−3.5 V，u=2.5 V ⇒ ID=100μ×4×2.5²=2.5 mA，Vo=2.5m×200=0.5 V ⇒ VDS=0.5−5=−4.5 V；检验 VGS(−3.5) > VDS+Vtp(−5.5)，饱和假设成立！' },
+      { q: '17. 🔥【P87 综合题锁定】已知 CL=50 fF，VDD=1.5 V，Vtn=0.4 V，Vtp=−0.4 V，Kn=100 μA/V²，Kp=50 μA/V²，要使 τr = τf = 200 ps，(W/L)n 与 (W/L)p 应取多少？', opts: ['(W/L)n = 1.55，(W/L)p = 3.1', '(W/L)n = 3.1，(W/L)p = 6.2', '(W/L)n = 6.2，(W/L)p = 3.1', '(W/L)n = 4.0，(W/L)p = 8.0'], ans: 1, exp: '自测 5-13 原题！由式 (5-10) 反解 (W/L)n = (50×1.5)/(100×0.2×1.1²) = 3.099 ≈ 3.1；因 Kp = Kn/2，故 (W/L)p = 2×3.1 = 6.2！' },
+      { q: '18. 🔥【P104 非控制逻辑锁定】自测 6-7 中，A,B→NAND，C,D→OR，E,F→NOR 共同接入末级 3-AND 输出 G，要使 G = f(F)，以下哪组 AB CD EF 正确？', opts: ['11 00 1X', '00 11 0X', '11 11 0X', '00 00 1X'], ans: 1, exp: '末级 3-AND 非控制态 = 1 ⇒ NAND(A,B)=1(AB∈{00,01,10}) 且 OR(C,D)=1(CD∈{11,01,10})；下路 NOR 非控制态 = 0 ⇒ E=0, F=X ⇒ 00 11 0X！同时切记自测 6-6 原书答案串行印错，正确应为 (a)00X01, (b)1X001, (c)X1001。' },
+      { q: '19. 🔥【设计题自带非逻辑锁定】要用多米诺（Domino）逻辑实现带整体反号的 Y = NOT(A + BC)，直接把“A 并 (B 串 C)”放进 nMOS 逻辑块后接反相器，结果会怎样？', opts: ['输出正好是 NOT(A+BC)', '实际输出变成了同相 A+BC（少了一个非号！），应先德摩根化为 Ā·(B̄+C̄) 再用反变量输入画 nMOS 块', '多米诺和静态 CMOS 一样天生自带非', '只要删掉末端反相器就能级联'], ans: 1, exp: '静态 CMOS 和基础动态 CMOS 天生自带非；但多米诺逻辑后接了反相器，负负得正变成不带非（同相逻辑）！画带横杠函数必须先用德摩根把反号推到输入端。' },
+      { q: '20. 🔥【存储器 PPT 客观题锁定】关于第 9 章存储器 PPT（Slide 228–256），以下说法全部正确的是？', opts: ['Flash 属 EEPROM 改进产品支持单电压读写；EPROM 用紫外线擦除；行译码器选字线；1T 与 3T DRAM 均需刷新', 'ROM 断电丢失数据；RAM 断电不丢失数据', '3T DRAM 无需刷新；SSD 主要由机械磁头和 SRAM 组成', '灵敏放大器会增加功耗且只能用于写操作'], ans: 0, exp: '全部对应 Slide 231–256 与第 3 次阶段性作业原题！ROM 非易失、RAM 易失；SSD 由控制单元 + FLASH/DRAM 组成；灵敏放大器是差分放大器，用于读操作，可加快读取、抗噪声、省功耗。' }
     ];
 
     let qAns = {};
