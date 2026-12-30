@@ -400,7 +400,7 @@
         <a href="数集智慧树题库/index.html">智慧树题库</a>
       </nav>
       <div class="controls">
-        <span class="prog-pill" id="progPill">已掌握 0 / 13</span>
+        <span class="prog-pill" id="progPill">已掌握 0 / 14</span>
         <button type="button" class="btn" id="modeBtn">切换到：考前速背模式</button>
         <button type="button" class="btn btn-plain" onclick="window.print()">打印本页</button>
       </div>
@@ -414,6 +414,7 @@
       <a href="#mfg-0" data-toc="mfg-0"><span>0. 芯片制造与封装全景图</span><span class="tick">✓</span></a>
       <a href="#mfg-npn" data-toc="mfg-npn"><span>1. NPN 9 步工艺综合大题</span><span class="tick">✓</span></a>
       <a href="#mfg-cmos" data-toc="mfg-cmos"><span>2. CMOS 工艺流程迁移</span><span class="tick">✓</span></a>
+      <a href="#mfg-power-mos" data-toc="mfg-power-mos"><span>2.5 🔥车规功率MOS 20分大题</span><span class="tick">✓</span></a>
       <div class="toc-group">三大必练计算方向</div>
       <a href="#mfg-ox" data-toc="mfg-ox"><span>3. 热氧化 Deal-Grove 计算</span><span class="tick">✓</span></a>
       <a href="#mfg-litho-calc" data-toc="mfg-litho-calc"><span>4. 光刻 CD/NA/EL 与思考题11</span><span class="tick">✓</span></a>
@@ -671,6 +672,256 @@
           <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch6_slide_007.jpg" data-cap="制造第6章 Slide 7：STI 浅沟槽刻蚀">看 Slide 7</button>
           <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch6_slide_010.jpg" data-cap="制造第6章 Slide 10：N 阱 / P 阱注入">看 Slide 10</button>
           <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch6_slide_013.jpg" data-cap="制造第6章 Slide 13：多晶硅栅形成">看 Slide 13</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 2.5：车规级 100V 功率 MOSFET 20分主观大题 ==================== -->
+      <section class="card" id="mfg-power-mos">
+        <div class="card-head">
+          <div>
+            <div class="badges">
+              <span class="badge b-hot">20 分综合主观真题</span>
+              <span class="badge b-mfg">串联制造第 1 / 2 / 3 / 4 / 5 / 6 章</span>
+              <span class="badge b-ok">含原答卷失分诊断 + 满分模板</span>
+            </div>
+            <h2>综合设计大题：车规级 100 V 低压功率 MOSFET 完整制造工艺方案</h2>
+          </div>
+          <button type="button" class="done-btn" data-done="mfg-power-mos">标记已掌握 ✓</button>
+        </div>
+
+        <div class="why-box" style="border-left-color: var(--primary); background: #f8fafc;">
+          <span class="blk-lbl" style="background:#dbeafe;color:#1e3a8a;">原题回顾（主观题 · 20 分）</span>
+          <p style="margin-top:6px;">面向<b>车规级低压功率 MOSFET</b>（<b>100 V</b>、<b>导通电阻低</b>、要求<b>长期高温可靠性</b>、<b>抗单粒子与热载流子退化</b>），采用 <b>8 英寸硅衬底生产线</b>完成流片。请从<b>衬底预处理</b>开始，设计一套完整的集成电路制造工艺方案，尽可能结合学过的知识回答以下问题：</p>
+          <ol style="margin:6px 0 0;">
+            <li><b>（1）</b>选择<b>衬底类型、晶向与初始掺杂</b>，并说明理由；</li>
+            <li><b>（2）</b>给出<b>关键工艺顺序</b>，标注每一步的<b>工艺目的、工艺选型</b>（如热氧化 / CVD、离子注入能量与剂量区间、退火方式）；</li>
+            <li><b>（3）</b>如果该批次流片出现<b>源漏区结漏电偏大</b>，给出<b>两条最可能对应的工艺原因与排查思路</b>。</li>
+          </ol>
+        </div>
+
+        <div class="intuition">
+          <span class="blk-lbl">先抓 4 个车规指标对应的“工艺翻译”</span><br>
+          不要被“车规级功率 MOSFET”吓住——把题目里的 4 个性能词直接翻译成课本里的工艺动作，整道 20 分大题瞬间贯通：<br>
+          ① <b>导通电阻低</b> → 选 <b>N 沟道</b>（电子迁移率高）、<b>&lt;100&gt; 晶向</b>（界面态少）、<b>重掺杂 N⁺ 衬底 + N⁻ 外延</b>（正外延降串联电阻）、重掺杂源漏 + 厚铝互连；<br>
+          ② <b>耐压 100 V</b> → 轻掺杂 <b>N⁻ 漂移/外延层</b>（宽耗尽区抗雪崩击穿）+ 足够厚的场氧/终端隔离；<br>
+          ③ <b>抗热载流子退化（HCI）与单粒子</b> → <b>LDD 轻掺杂漏</b>（降漏端峰值电场）+ <b>侧墙 Spacer</b> + <b>干氧氮化栅氧</b>（抗界面态生成）+ 低阻外延衬底（抑单粒子闩锁）；<br>
+          ④ <b>长期高温可靠性</b> → 严格 <b>RCA 清洗除重金属</b> + <b>HCl 干氧/氮化栅氧</b> + <b>Al-Si-Cu 厚金属</b>（抗电迁移）+ <b>PECVD 双层钝化</b>（防湿气和 Na⁺ 入侵）。
+        </div>
+
+        <!-- SVG: 车规 100V 功率 MOSFET 关键结构与工艺对应剖面图 -->
+        <div class="fig-card">
+          <svg viewBox="0 0 780 242" aria-label="车规级100V功率MOSFET关键工艺结构剖面图">
+            <!-- Passivation & Metal -->
+            <rect x="44" y="18" width="692" height="18" rx="4" fill="#e2e8f0" stroke="#64748b"/>
+            <text x="390" y="31" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">⑩ PECVD 双层钝化层（SiO₂ / Si₃N₄ 防湿气与碱金属离子）</text>
+
+            <!-- ILD -->
+            <rect x="44" y="36" width="692" height="44" fill="#f1f5f9" stroke="#94a3b8"/>
+            <text x="390" y="54" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">ILD 层间介质（PECVD BPSG/PSG + CMP）</text>
+
+            <!-- Source & Drain Al-Si-Cu Metal + Contact Plugs -->
+            <path d="M126 36 H224 V58 H188 V116 H162 V58 H126 Z" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="175" y="51" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">源极 Al-Si-Cu</text>
+            <path d="M556 36 H654 V58 H618 V116 H592 V58 H556 Z" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="605" y="51" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">漏/电极引出</text>
+
+            <!-- Gate stack: Poly Gate + Gate Oxide + Spacers -->
+            <rect x="316" y="72" width="148" height="34" fill="#6366f1" stroke="#312e81" stroke-width="1.6"/>
+            <text x="390" y="93" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">⑥ LPCVD 多晶硅栅</text>
+            <rect x="316" y="106" width="148" height="10" fill="#22c55e" stroke="#15803d"/>
+            <text x="390" y="114" text-anchor="middle" font-size="8.8" font-weight="800" fill="#fff">⑤ 干氧+氮化栅氧 (SiON)</text>
+            <!-- Spacers -->
+            <path d="M294 116 Q298 80 316 74 V116 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.4"/>
+            <path d="M486 116 Q482 80 464 74 V116 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.4"/>
+            <text x="275" y="88" text-anchor="end" font-size="10" font-weight="800" fill="#334155">⑧ 侧墙 Spacer</text>
+            <text x="505" y="88" text-anchor="start" font-size="10" font-weight="800" fill="#334155">⑧ 侧墙 Spacer</text>
+
+            <!-- Field Oxide / STI isolation -->
+            <polygon points="44,116 114,116 106,142 44,142" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+            <polygon points="666,116 736,116 736,142 674,142" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+            <text x="76" y="133" text-anchor="middle" font-size="9.5" font-weight="800" fill="#14532d">③ 隔离</text>
+            <text x="704" y="133" text-anchor="middle" font-size="9.5" font-weight="800" fill="#14532d">③ 隔离</text>
+
+            <!-- N- Drift / Epi layer -->
+            <rect x="44" y="116" width="692" height="78" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="390" y="185" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">② 轻掺杂 N⁻ 漂移/外延层（承受 100 V 高压，宽耗尽区）</text>
+
+            <!-- P-Body / P-Well + Vth channel -->
+            <path d="M126 116 H488 V152 Q488 168 468 168 H146 Q126 168 126 152 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="390" y="154" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">④ P-Body / P 阱 + 表面低能 Vth 调节注入区（反型沟道）</text>
+
+            <!-- LDD extensions -->
+            <rect x="284" y="116" width="38" height="16" rx="3" fill="#fef08a" stroke="#ca8a04"/>
+            <rect x="458" y="116" width="38" height="16" rx="3" fill="#fef08a" stroke="#ca8a04"/>
+            <text x="303" y="128" text-anchor="middle" font-size="9" font-weight="800" fill="#854d0e">⑦LDD</text>
+            <text x="477" y="128" text-anchor="middle" font-size="9" font-weight="800" fill="#854d0e">⑦LDD</text>
+
+            <!-- N+ S/D heavy doped -->
+            <rect x="136" y="116" width="152" height="24" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/>
+            <text x="212" y="132" text-anchor="middle" font-size="10.8" font-weight="800" fill="#78350f">⑨ N⁺ 重掺杂源区 (As/P + RTA)</text>
+            <rect x="492" y="116" width="166" height="24" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/>
+            <text x="575" y="132" text-anchor="middle" font-size="10.8" font-weight="800" fill="#78350f">⑨ N⁺ 重掺杂漏区 (As/P + RTA)</text>
+
+            <!-- N+ Heavy Substrate -->
+            <rect x="44" y="194" width="692" height="36" fill="#94a3b8" stroke="#334155" stroke-width="1.6"/>
+            <text x="390" y="216" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">① 8 英寸 &lt;100&gt; 重掺杂 N⁺ 单晶硅衬底（Sb/As 掺杂，大幅降低串联导通电阻；平面 LDMOS 亦可采用 P⁻/P⁺ 外延片）</text>
+          </svg>
+          <div class="fig-cap"><b>图 2.5-1：</b>车规级 100 V 功率 MOSFET 关键工艺结构映射图（编号 ①–⑩ 严格对应下方 10 步标准工艺顺序，把课本第 1–6 章全部串成一条线）。</div>
+        </div>
+
+        <h3>（1）衬底类型、晶向与初始掺杂选择（满分要点）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:130px;">选择项</th><th style="width:240px;">推荐方案（写清两种主流口径）</th><th>核心物理与工程理由（踩分关键词）</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>沟道与衬底类型</b></td>
+                <td><b>N 沟道功率 MOSFET</b>；优先采用 <b>8 英寸重掺杂 N⁺ 衬底 + 轻掺杂 N⁻ 外延片（n/n⁺ 正外延）</b><br><small style="color:#64748b;">（若按平面 LDMOS 写，则用 <b>P⁻/P⁺ 外延片</b> + N⁻ 漂移区）</small></td>
+                <td>
+                  ① <b>电子迁移率远高于空穴</b>（<i>μ</i><sub>n</sub> ≈ 2.5–3 <i>μ</i><sub>p</sub>），相同芯片面积下 N 沟道<b>导通电阻 <i>R</i><sub>DS(on)</sub> 最低</b>；<br>
+                  ② <b>n/n⁺ 正外延</b>（制造第 1 章 Slide 111/117）：上方轻掺杂 N⁻ 外延层耐 100 V 高压，下方重掺 N⁺ 衬底大幅降低串联电阻，且高纯外延+低阻衬底可有效抑制<b>单粒子闩锁（SEL）</b>；<br>
+                  ③ 采用 <b>CZ / MCZ</b> 8 英寸（200 mm）单晶硅片，兼顾大尺寸量产良率与背面氧沉淀内吸杂能力。
+                </td>
+              </tr>
+              <tr>
+                <td><b>晶向选择</b></td>
+                <td><b>&lt;100&gt; 晶向</b>（(100) 晶面）</td>
+                <td>
+                  ① <b>(100) 晶面原子面密度最低，表面悬挂键最少</b> ⇒ 与 SiO<sub>2</sub> 形成的 <b>Si/SiO<sub>2</sub> 界面态密度 <i>D</i><sub>it</sub> 与固定电荷 <i>Q</i><sub>f</sub> 最低</b>；<br>
+                  ② 降低界面库仑散射 ⇒ 提高沟道电子迁移率（降 <i>R</i><sub>DS(on)</sub>）、稳定阈值电压 <i>V</i><sub>th</sub>；<br>
+                  ③ <b>显著增强抗热载流子退化（HCI）与高温栅偏稳定性（HTGB）</b>，且外延图形漂移/畸变最小（第 1 章 Slide 186）。
+                </td>
+              </tr>
+              <tr>
+                <td><b>初始掺杂</b></td>
+                <td><b>N⁺ 衬底：</b>重掺锑（Sb）或砷（As），电阻率 0.001–0.005 Ω·cm；<br><b>N⁻ 外延漂移层：</b>轻掺磷（P），浓度约 <b>1×10<sup>15</sup>–5×10<sup>15</sup> cm<sup>−3</sup></b>（电阻率约 1–3 Ω·cm，厚约 8–12 μm）<br><small style="color:#64748b;">（平面 P 衬底方案：硼轻掺 10<sup>14</sup>–10<sup>15</sup> cm<sup>−3</sup>，10–20 Ω·cm）</small></td>
+                <td>
+                  ① 漂移区轻掺杂可展宽 PN 结<b>耗尽层宽度</b>、降低结区峰值电场，使雪崩击穿电压稳定达到 <b>100 V 以上</b>（预留车规余量至 110–120 V）；<br>
+                  ② 衬底选重掺 Sb/As 扩散系数小，可抑制高温外延和后续工艺中的<b>自掺杂与反扩散</b>，同时保证极低衬底体电阻。
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>（2）完整关键工艺顺序（10 步全链条 · 含工艺选型 / 注入区间 / 退火方式）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:44px;">步序</th><th style="width:138px;">关键工艺名称</th><th style="width:190px;">工艺目的</th><th>工艺选型、注入能量/剂量区间与退火方式</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>①</b></td>
+                <td><b>衬底预处理与标准清洗</b></td>
+                <td>彻底去除有机污物、微粒、重金属离子（Fe/Cu/Ni）及自然氧化层，防高温漏电</td>
+                <td><b>标准 RCA 清洗</b>（SC-1 去颗粒有机物 + SC-2 去重金属离子）→ 稀 HF 漂洗去自然氧化膜 → 去离子水冲洗甩干（必要时辅以背面吸杂处理）。</td>
+              </tr>
+              <tr>
+                <td><b>②</b></td>
+                <td><b>外延层生长</b></td>
+                <td>生长高纯、低缺陷、厚度与掺杂均匀的轻掺杂 N⁻ 漂移层（耐 100 V）</td>
+                <td><b>气相外延（VPE）</b>，以 SiHCl<sub>3</sub> / SiH<sub>2</sub>Cl<sub>2</sub> 为硅源、PH<sub>3</sub> 掺杂，约 <b>1050–1150 ℃</b>（n/n⁺ 正外延）。</td>
+              </tr>
+              <tr>
+                <td><b>③</b></td>
+                <td><b>有源区隔离（LOCOS / STI）</b></td>
+                <td>隔离相邻有源器件及高压终端区，防止寄生沟道导通与表面击穿</td>
+                <td>干氧长薄垫氧 + <b>LPCVD</b> 淀积 Si<sub>3</sub>N<sub>4</sub> 掩膜 → 光刻 + 干法 RIE 开窗 → <b>湿氧热氧化</b>长厚场氧（或 STI 刻槽 + HDP-CVD/LPCVD 填 SiO<sub>2</sub> + CMP 平坦化）→ 去除 Si<sub>3</sub>N<sub>4</sub> 与垫氧。</td>
+              </tr>
+              <tr>
+                <td><b>④</b></td>
+                <td><b>体区/P 阱注入与 <i>V</i><sub>th</sub> 调节注入</b></td>
+                <td>形成 P-Body（P 阱）反型沟道区，精确设定 <i>V</i><sub>th</sub>，抑制穿通与单粒子烧毁</td>
+                <td>先长薄牺牲氧（防污染与沟道效应），硅片<b>倾斜 7° 离子注入</b>：<br>• <b>P 阱/体区（B⁺）</b>：中高能量 <b>80–200 keV</b>，剂量 <b>10<sup>13</sup>–10<sup>14</sup> cm<sup>−2</sup></b> → <b>高温炉管退火推结</b>（1050–1150 ℃，30–120 min）；<br>• <b><i>V</i><sub>th</sub> 调节（B⁺ / BF<sub>2</sub>⁺）</b>：低能浅层 <b>20–50 keV</b>，低剂量 <b>10<sup>11</sup>–5×10<sup>12</sup> cm<sup>−2</sup></b>。</td>
+              </tr>
+              <tr>
+                <td><b>⑤</b></td>
+                <td><b>高质量栅氧化层生长</b></td>
+                <td>形成致密、低界面态、高击穿场强、抗高温偏置与热载流子的栅介质</td>
+                <td>去牺牲氧并 RCA 清洗后，采用 <b>干氧热氧化</b>（900–1050 ℃，掺微量 HCl 除 Na⁺ 与抑层错，厚约 30–60 nm）+ <b>NO / N<sub>2</sub>O 氮化退火</b>（形成 SiON 界面，显著增强抗热载流子与抗单粒子栅穿 SEGR）。</td>
+              </tr>
+              <tr>
+                <td><b>⑥</b></td>
+                <td><b>多晶硅栅沉积与刻蚀</b></td>
+                <td>形成耐高温、可自对准的导电栅电极并保护下方栅氧</td>
+                <td><b>LPCVD</b>（约 620 ℃，SiH<sub>4</sub> 热分解）保形沉积多晶硅 → 原位磷掺杂/重注入降电阻 → 光刻 + <b>高选择比各向异性干法 RIE 刻蚀</b>（停在栅氧上，防钻蚀与过刻）。</td>
+              </tr>
+              <tr>
+                <td><b>⑦</b></td>
+                <td><b>轻掺杂漏（LDD）注入</b> <span class="badge b-hot">抗 HCI 核心</span></td>
+                <td>在栅边与重掺漏区之间形成缓冲过渡，降低沟道漏端峰值电场，抑制热载流子退化</td>
+                <td>以多晶硅栅为掩模<b>自对准注入磷（P⁺）</b>，能量 <b>30–60 keV</b>，中低剂量 <b>10<sup>12</sup>–5×10<sup>13</sup> cm<sup>−2</sup></b>（倾斜 7° 防沟道效应）。</td>
+              </tr>
+              <tr>
+                <td><b>⑧</b></td>
+                <td><b>栅极侧墙（Spacer）形成</b></td>
+                <td>隔离 LDD 与重掺杂源漏区，保护栅侧壁并精确控制有效沟道长度</td>
+                <td><b>LPCVD / PECVD</b> 保形沉积 SiO<sub>2</sub> / Si<sub>3</sub>N<sub>4</sub> → <b>无掩模各向异性 RIE 反刻</b>（刻净水平面，保留栅极两侧墙）。</td>
+              </tr>
+              <tr>
+                <td><b>⑨</b></td>
+                <td><b>源/漏重掺杂注入 + RTA 退火激活</b></td>
+                <td>形成低电阻 N⁺ 源漏区（降 <i>R</i><sub>DS(on)</sub>、做欧姆接触）；修复注入损伤并电激活杂质</td>
+                <td>以多晶硅栅 + 侧墙为掩模<b>自对准注入 As⁺ 或 P⁺</b>，能量 <b>40–80 keV</b>，高剂量 <b>1×10<sup>15</sup>–5×10<sup>15</sup> cm<sup>−2</sup></b>；随后采用 <b>快速热退火（RTA）</b>（<b>950–1050 ℃，10–30 s</b>，N<sub>2</sub> 气氛），兼顾高激活率、充分去缺陷与低热预算（防结深过度展宽）。</td>
+              </tr>
+              <tr>
+                <td><b>⑩</b></td>
+                <td><b>层间介质、接触孔、厚金属互连与钝化</b></td>
+                <td>引出电极、承载大电流防高温电迁移，隔绝水汽与可动离子保证车规寿命</td>
+                <td>（可选硅化物降接触电阻）→ <b>PECVD</b> 沉积 BPSG/PSG 层间介质 + CMP 平坦化 → 光刻/RIE 刻接触孔 → 淀积 Ti/TiN 阻挡层 + <b>PVD 磁控溅射厚 Al-Si-Cu 金属</b>（加 Si 防铝尖刺，加 Cu 抗电迁移）→ 光刻刻蚀金属 → <b>H<sub>2</sub>/N<sub>2</sub> 合成气合金退火</b>（400–450 ℃ 进一步钝化界面悬挂键）→ <b>PECVD SiO<sub>2</sub>/Si<sub>3</sub>N<sub>4</sub> 双层钝化</b>并开压焊窗。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>（3）源漏区结漏电偏大：最可能的工艺原因与闭环排查思路</h3>
+        <div class="grid-2">
+          <div class="mini-box" style="border-color:#fecaca;background:#fffafa;">
+            <h4>原因 ①：源漏注入晶格损伤修复不足（退火不足 / EOR 缺陷落入耗尽区）</h4>
+            <ul>
+              <li><b>物理机理：</b>源漏高剂量（10<sup>15</sup> cm<sup>−2</sup>）注入会造成严重晶格损伤与末端缺陷（EOR 位错，制造第 5 章 Slide 65–67）。若 RTA 退火温度偏低或时间不足，残余位错刚好落在源漏 PN 结空间电荷区内，充当<b>深能级产生–复合中心</b>，使少子寿命下降、反向产生漏电暴增。</li>
+              <li><b>闭环排查思路：</b><br>
+                ① <b>核查工艺日志：</b>检查 RTA 温度曲线、升温速率、保温时间、腔体测温校准及注入剂量/能量/倾斜角；<br>
+                ② <b>在线监控数据：</b>结合第 5 章 Slide 60–61，查<b>热波（TW）损伤信号</b>与四探针<b>方块电阻 <i>R</i><sub>s</sub></b>（退火不足常伴随激活率低、<i>R</i><sub>s</sub> 偏大）；<br>
+                ③ <b>物性分析与实验验证：</b>用 <b>TEM（透射电镜）</b>观察结耗尽区是否有残余位错，用 <b>SIMS</b> 核对结深；对同批半成品做 <b>Split 补退火实验</b>（略提 RTA 温度/时间），验证漏电是否回落。
+              </li>
+            </ul>
+          </div>
+          <div class="mini-box" style="border-color:#fde68a;background:#fffdf5;">
+            <h4>原因 ②：重金属污染（前清洗不彻底、注入机或高温炉管沾污）</h4>
+            <ul>
+              <li><b>物理机理：</b>Fe、Cu、Ni 等重金属在硅中扩散极快，会在禁带中央形成<b>深能级陷阱</b>，高温冷却时还易在 PN 结区沉淀形成微针状导电通道，引发强烈热产生漏电甚至<b>反向软击穿</b>。</li>
+              <li><b>闭环排查思路：</b><br>
+                ① <b>电学诊断：</b>测反向漏电 <b>I–V 曲线</b>及<b>变温 Arrhenius 曲线</b>（提取活化能 <i>E</i><sub>a</sub> ≈ <i>E</i><sub>g</sub>/2 ≈ 0.56 eV 且呈软击穿特征），结合全片 <b>Wafer Map</b> 分布（边缘/卡盘印/随机）锁定污染工位；<br>
+                ② <b>痕量元素分析：</b>对同批控片做 <b>TXRF（全反射 X 射线荧光）</b>、<b>VPD-ICP-MS</b> 或 <b>DLTS（深能级瞬态谱）</b>定量定位具体金属种类；<br>
+                ③ <b>源头追溯：</b>核查退火前 <b>RCA 清洗（重点 SC-2 槽）</b>药液纯度/颗粒、离子注入腔体反溅射沾污、高温石英炉管洁净度及吸杂工艺。
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exam-box">
+          <span class="blk-lbl">备选第 ③ 条（多记一条更稳）</span>
+          <b>接触孔过刻蚀或金属/硅化物尖刺（Al-Si Spiking）：</b>若接触孔 RIE 过刻太深，或 Ti/TiN 阻挡层覆盖不良导致铝/硅化物向硅中过度消耗并刺穿浅源漏结，会直接造成结漏电暴增或短路。排查：对比“无接触孔大面积 PN 结”与“密集接触孔阵列”的漏电差异，并做 <b>SEM / TEM 剖面</b>核查接触孔底与阻挡层完整性。
+        </div>
+
+        <div class="pitfall">
+          <b>🎯 考场防丢分诊断（从 9 分普通答卷 → 20 分满分的 4 处必改细节）：</b><br>
+          1. <b>第（1）问别漏“悬挂键 → 界面态”与“外延/漂移区”：</b>写 &lt;100&gt; 晶向时，必须点出<b>“原子面密度最低 → 表面悬挂键最少 → Si/SiO<sub>2</sub> 界面态密度 <i>D</i><sub>it</sub> 最低”</b>这个核心因果链；只写轻掺杂 P 衬底虽有一定基础分，但补充 <b>N⁺ 衬底 + N⁻ 外延漂移层（正外延）</b>（或说明需要漂移区耐 100 V）才真正契合车规低 <i>R</i><sub>DS(on)</sub> 与高压指标。<br>
+          2. <b>第（2）问千万不能只写 3 步！</b>若只答隔离、<i>V</i><sub>th</sub> 注入、栅氧，会漏掉超过一半流程分！至少要按顺序列全：<b>①清洗预处理 → ②外延 → ③隔离 → ④阱与 <i>V</i><sub>th</sub> → ⑤干氧/氮化栅氧 → ⑥LPCVD 多晶栅+RIE → ⑦LDD 抗热载流子 → ⑧侧墙 → ⑨源漏重掺+RTA → ⑩介质/接触孔/厚金属/钝化</b>，且一定把题目点名要的<b>“能量/剂量区间”和“退火方式（炉管 vs RTA）”</b>写具体！<br>
+          3. <b>警惕拼写笔误：</b>低压化学气相沉积是 <b>LPCVD</b>（Low Pressure CVD），切勿手误写成 “LPVCD”。<br>
+          4. <b>第（3）问排查思路要成闭环：</b>只写“检查退火温度时间”或“测温度特性曲线”偏单薄，加上 <b>TW 热波/方块电阻 <i>R</i><sub>s</sub> → I–V 与 Wafer Map → TEM / SIMS / TXRF 物理定位 → Split 验证</b>，就是教科书级满分！
+        </div>
+
+        <div class="refs">
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch1_slide_136.jpg" data-cap="制造第1章 Slide 136：气相外延表面生长过程">看外延 Slide 136</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch4_slide_025.jpg" data-cap="制造第4章 Slide 25：硅的热氧化机理">看热氧化 Slide 25</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch5_slide_069.jpg" data-cap="制造第5章 Slide 69：退火修复晶格损伤与激活">看退火 Slide 69</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch5_slide_073.jpg" data-cap="制造第5章 Slide 73：热扩散与离子注入参数对比">看注入对比 Slide 73</button>
+          <button type="button" class="ref-link ref-img" data-img="assets/slides/mfg_ch6_slide_013.jpg" data-cap="制造第6章 Slide 13：多晶硅栅形成">看 CMOS Slide 13</button>
         </div>
       </section>
 
@@ -1837,7 +2088,7 @@
   <script>
     // === 1. Cross-page progress ===
     const STORE_KEY = 'ic_final_review_progress_v1';
-    const ALL_IDS = ['mfg-0','mfg-npn','mfg-cmos','mfg-ox','mfg-litho-calc','mfg-diff','mfg-ch1','mfg-ch2','mfg-ch3','mfg-ch4','mfg-ch5','mfg-pkg13','mfg-pkg46'];
+    const ALL_IDS = ['mfg-0','mfg-npn','mfg-cmos','mfg-power-mos','mfg-ox','mfg-litho-calc','mfg-diff','mfg-ch1','mfg-ch2','mfg-ch3','mfg-ch4','mfg-ch5','mfg-pkg13','mfg-pkg46'];
     function loadP() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch { return {}; } }
     function saveP(p) { localStorage.setItem(STORE_KEY, JSON.stringify(p)); }
     function syncUI() {
