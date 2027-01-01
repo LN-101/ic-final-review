@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>重庆邮电大学 2025-2026《数字集成电路设计A》期末真题（A卷）详细解答</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #475569;
+      --light: #64748b;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --violet: #6d28d9;
+      --violet-soft: #f5f3ff;
+      --violet-border: #ddd6fe;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --green-border: #bbf7d0;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --shadow: 0 6px 22px rgba(15, 23, 42, 0.055);
+      --radius: 15px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.78;
+      font-size: 15.5px;
+    }
+
+    /* Top Sticky Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      color: var(--blue);
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      font-size: 11.5px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      transition: all .15s ease;
+    }
+    .nav-links a:hover {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .toggle-btn {
+      border: 1px solid var(--blue-border);
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .toggle-btn:hover {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #4f46e5 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 30px;
+      box-shadow: 0 12px 30px rgba(29, 78, 216, 0.2);
+      margin-bottom: 22px;
+    }
+    .hero-kicker {
+      font-size: 12.5px;
+      letter-spacing: 0.6px;
+      opacity: 0.9;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Alert & Info Boxes */
+    .callout {
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 14px 0;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 14.5px;
+    }
+    .callout.warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #78350f;
+    }
+    .callout.danger {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: #7f1d1d;
+    }
+    .callout.info {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: #1e3a8a;
+    }
+    .callout.ok {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: #14532d;
+    }
+    .callout-title {
+      font-weight: 800;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Quick Answer Card */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .summary-card h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .ans-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      transition: all .15s ease;
+    }
+    .ans-chip:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      transform: translateY(-1px);
+    }
+    .ans-chip .qnum {
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ans-chip .qval {
+      font-weight: 800;
+      color: var(--blue);
+      text-align: right;
+    }
+    .ans-chip.note {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+    }
+    .ans-chip.note .qval {
+      color: var(--amber);
+    }
+
+    /* Section Headings */
+    .sec-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 34px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2.5px solid var(--blue);
+    }
+    .sec-header h2 {
+      margin: 0;
+      font-size: 20px;
+      color: #0f172a;
+      font-weight: 800;
+    }
+    .sec-header .sec-pts {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 74px;
+    }
+    .q-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .q-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+      flex: 1;
+    }
+    .q-badge {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .q-badge.warn-badge {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+    .q-opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 6px 16px;
+      margin: 10px 0 14px;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      border: 1px solid #edf2f7;
+      font-size: 14.5px;
+    }
+    .q-opts.single-col {
+      grid-template-columns: 1fr;
+    }
+    .q-opts .opt-ok {
+      color: var(--green);
+      font-weight: 700;
+    }
+    body.quiz-mode .q-opts .opt-ok {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    /* Answer Strip */
+    .ans-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-left: 4px solid var(--green);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 12px 0;
+    }
+    .ans-bar.warn-bar {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      border-left-color: var(--amber);
+    }
+    .ans-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--green);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .ans-bar.warn-bar .ans-label {
+      background: var(--amber);
+    }
+    .ans-text {
+      font-weight: 800;
+      color: #14532d;
+      font-size: 15.5px;
+    }
+    .ans-bar.warn-bar .ans-text {
+      color: #78350f;
+    }
+    .src-tag {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Detailed Explanation */
+    .solution {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    body.quiz-mode .solution,
+    body.quiz-mode .ans-bar {
+      display: none;
+    }
+    .step-list {
+      margin: 8px 0;
+      padding-left: 20px;
+    }
+    .step-list li {
+      margin-bottom: 6px;
+    }
+    .subq-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--blue);
+      margin: 16px 0 8px;
+      padding-left: 10px;
+      border-left: 3.5px solid var(--blue);
+    }
+
+    /* Pure-HTML Math Typography */
+    .math-block {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 10px 0;
+      overflow-x: auto;
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+      font-size: 16px;
+      line-height: 2.05;
+      color: #0f172a;
+    }
+    .math {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+      font-size: 1.03em;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.25;
+      font-size: 0.92em;
+    }
+    .frac .num {
+      padding: 0 5px 2px;
+      border-bottom: 1.3px solid currentColor;
+      text-align: center;
+    }
+    .frac .den {
+      padding: 2px 5px 0;
+      text-align: center;
+    }
+    .ov {
+      display: inline-block;
+      border-top: 1.5px solid currentColor;
+      line-height: 1.1;
+      padding-top: 1px;
+      margin: 0 1px;
+    }
+    .sqrt {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      white-space: nowrap;
+      margin: 0 2px;
+    }
+    .sqrt .rad-sign {
+      font-size: 1.12em;
+      line-height: 1;
+      margin-right: 1px;
+    }
+    .sqrt-rad {
+      border-top: 1.3px solid currentColor;
+      padding: 1px 4px 0;
+    }
+    svg text {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+    .ans-hi {
+      display: inline-block;
+      background: #dcfce7;
+      color: #14532d;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 6px;
+      border: 1px solid #86efac;
+    }
+
+    /* Figures & Tables */
+    .fig-box {
+      margin: 14px 0;
+      padding: 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+    }
+    .fig-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .fig-cap {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--light);
+      font-weight: 600;
+    }
+    table.tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    table.tbl th, table.tbl td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      text-align: center;
+    }
+    table.tbl th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    table.tbl tr.hl td {
+      background: #fef2f2;
+      color: #991b1b;
+      font-weight: 700;
+    }
+    table.tbl tr.ok-row td {
+      background: #f0fdf4;
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--light);
+      font-size: 13px;
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      .topbar, .toggle-btn { display: none !important; }
+      body { background: #fff; font-size: 13.5px; }
+      .container { max-width: 100%; padding: 0; }
+      .q-card, .summary-card { box-shadow: none; }
+      .fig-box, .math-block, .ans-bar, .callout { break-inside: avoid; }
+      body.quiz-mode .solution, body.quiz-mode .ans-bar { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      📘 《数字集成电路设计A》期末真题全解
+      <span class="brand-tag">2025-2026 A卷</span>
+    </div>
+    <div class="nav-links">
+      <a href="https://ln-101.github.io/">🏠 总导览</a>
+      <a href="../index.html">← 复习总览</a>
+      <a href="数集期末真题_23-24A卷_详细解答.html">23-24 A卷</a>
+      <a href="#quick-ans">速查答案卡</a>
+      <a href="#sec1">一、单选(1-10)</a>
+      <a href="#sec2">二、填空(11-15)</a>
+      <a href="#sec3">三、电路设计(16)</a>
+      <a href="#sec4">四、计算分析(17-19)</a>
+      <a href="#sec5">五、综合(20)</a>
+      <button class="toggle-btn" id="quizToggle" onclick="toggleQuiz()">🙈 隐藏答案自测</button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <header class="hero">
+    <div class="hero-kicker">重庆邮电大学 2025-2026 学年第一学期期末考试试题（闭卷 · A 卷）</div>
+    <h1>《数字集成电路设计 A》A 卷 · 全 20 题深度详解与矢量电路图</h1>
+    <div>依据课程指定教材《CMOS数字集成电路设计》（Charles Hawkins 等著，王景阳等译）与重庆邮电大学原版教学课件逐题溯源、逐步验算，覆盖教材原题定位、易错点拆解与考场规范作答。</div>
+    <div class="hero-meta">
+      <span class="hero-pill">满分 100 分 · 共 5 大题 20 小题</span>
+      <span class="hero-pill">含 10 幅高精度矢量 SVG 电路/波形图</span>
+      <span class="hero-pill">已精准溯源教材全部原例与原习题</span>
+      <span class="hero-pill">附第 6 题命题口径专业辨析</span>
+    </div>
+  </header>
+
+  <div class="callout info">
+    <div class="callout-title">📌 原卷扫描残缺还原与考场统一约定（注意事项 1–4）</div>
+    <ul class="step-list" style="margin-bottom:0;">
+      <li><strong>扫描模糊处对照原教材还原</strong>：
+        ① 第 3 页“二、填空题”小标题后半部分模糊，核对全卷分值（单选 20 + 填空 20 + 电路设计 16 + 计算分析 30 + 综合 14 = 100 分）确定为<strong>共 5 小题（10 空），每空 2 分，共 20 分</strong>；
+        ② 第 11 题横线右侧糊字为“<strong>此时输出电压 <span class="math">V<sub>out</sub></span></strong>”；
+        ③ 第 13 题原图右下角输出端实为教材习题 7-35 的节点 <strong>F</strong>（扫描裁成似 P，本题只考 X、Y、Z 三空）；
+        ④ 第 18 题电路标号对照教材<strong>例 7-6（p.122）</strong>核验为顶部电源 <span class="math">1.5 V</span>、输出 <span class="math">V<sub>o</sub></span>、串联管 <span class="math">M<sub>1</sub>, M<sub>2</sub>, M<sub>3</sub></span>、电容 <span class="math">C<sub>L</sub>, C<sub>1</sub>, C<sub>2</sub></span>；
+        ⑤ 第 19 题延时表对照教材<strong>例 8-3（p.144）</strong>核验表头为 <span class="math">t<sub>PD</sub> / ns</span>，数值为 <span class="math">T<sub>1</sub>=2, T<sub>2</sub>=0, T<sub>3</sub>=2, T<sub>4</sub>=0, I<sub>1</sub>=1, I<sub>2</sub>=2, I<sub>3</sub>=1, I<sub>4</sub>=2</span>。</li>
+      <li><strong>卷首统一约定</strong>：
+        （1）电路设计题<strong>必须画出完整的晶体管电路图</strong>（例如多米诺逻辑末级反相器不可只画三角形，应展开为 PMOS + NMOS 两管）；
+        （2）无特殊说明按“<strong>最坏</strong>”条件下的等效宽长比调整方法计算；
+        （3）无特殊说明不考虑衬底偏置效应，所有晶体管均为增强型；
+        （4）NMOS 阈值电压 <span class="math">V<sub>tn</sub> &gt; 0</span>，PMOS 阈值电压 <span class="math">V<sub>tp</sub> &lt; 0</span>。</li>
+    </ul>
+  </div>
+
+  <!-- 速查答案卡 -->
+  <section class="summary-card" id="quick-ans">
+    <h2>🎯 全卷 20 题速查答案卡（点击题号直达详解）</h2>
+    <div class="ans-grid">
+      <a class="ans-chip" href="#q1"><span class="qnum">01 单选</span><span class="qval">D (器件级)</span></a>
+      <a class="ans-chip" href="#q2"><span class="qnum">02 单选</span><span class="qval">B (线性区)</span></a>
+      <a class="ans-chip" href="#q3"><span class="qnum">03 单选</span><span class="qval">C (R = R□·L/W)</span></a>
+      <a class="ans-chip" href="#q4"><span class="qnum">04 单选</span><span class="qval">C (静态功耗极低)</span></a>
+      <a class="ans-chip" href="#q5"><span class="qnum">05 单选</span><span class="qval">B (电容充放电)</span></a>
+      <a class="ans-chip note" href="#q6"><span class="qnum">06 单选 ⚠辨析</span><span class="qval">D (详见口径辨析)</span></a>
+      <a class="ans-chip" href="#q7"><span class="qnum">07 单选</span><span class="qval">C (PUN/PDN对偶)</span></a>
+      <a class="ans-chip" href="#q8"><span class="qnum">08 单选</span><span class="qval">C (时钟沿前稳定)</span></a>
+      <a class="ans-chip" href="#q9"><span class="qnum">09 单选</span><span class="qval">C (SRAM快/密度低)</span></a>
+      <a class="ans-chip" href="#q10"><span class="qnum">10 单选</span><span class="qval">C (I₁=0, I₂=1)</span></a>
+      <a class="ans-chip" href="#q11"><span class="qnum">11 填空(1)</span><span class="qval">逻辑阈值电压 V<sub>M</sub></span></a>
+      <a class="ans-chip" href="#q12"><span class="qnum">12 填空(2)</span><span class="qval">体效应</span></a>
+      <a class="ans-chip" href="#q13"><span class="qnum">13 填空(3-5)</span><span class="qval">2.5V；2.5V；2.0V</span></a>
+      <a class="ans-chip" href="#q14"><span class="qnum">14 填空(6-8)</span><span class="qval">缓冲器/锥形/定比例</span></a>
+      <a class="ans-chip" href="#q15"><span class="qnum">15 填空(9-10)</span><span class="qval">锁存器；触发器</span></a>
+      <a class="ans-chip" href="#q16"><span class="qnum">16 设计</span><span class="qval">6管德摩根/8管多米诺</span></a>
+      <a class="ans-chip" href="#q17"><span class="qnum">17 计算</span><span class="qval">11.28Ω/22.40Ω/6.88Ω</span></a>
+      <a class="ans-chip" href="#q18"><span class="qnum">18 计算</span><span class="qval">电荷共享；1.317 V</span></a>
+      <a class="ans-chip" href="#q19"><span class="qnum">19 计算</span><span class="qval">下降沿；5/0/3/5/5ns</span></a>
+      <a class="ans-chip" href="#q20"><span class="qnum">20 综合</span><span class="qval">7/64, 7/32；32.81μW</span></a>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 一、单选题 -->
+  <!-- ========================================================= -->
+  <div class="sec-header" id="sec1">
+    <h2>一、单选题（本大题共 10 小题，每小题 2 分）</h2>
+    <span class="sec-pts">共 20 分</span>
+  </div>
+
+  <!-- Q1 -->
+  <article class="q-card" id="q1">
+    <div class="q-head">
+      <h3 class="q-title">1. 在数字集成电路设计中，关注晶体管的物理特性，如沟道长度、阈值电压、掺杂浓度等，属于哪个抽象层次？（　）</h3>
+      <span class="q-badge">2 分 · 导论 设计抽象</span>
+    </div>
+    <div class="q-opts">
+      <div>A. 系统级</div>
+      <div>B. 模块级</div>
+      <div>C. 电路级</div>
+      <div class="opt-ok">D. 器件级 ✓</div>
+    </div>
+    <div class="ans-bar">
+      <span class="ans-label">参考答案</span>
+      <span class="ans-text">D（器件级）</span>
+      <span class="src-tag">来源：课件 Slide 27（五级设计抽象）</span>
+    </div>
+    <div class="solution">
+      <p><strong>核心解析</strong>：数字 VLSI 设计采用分层抽象（建模）来管理亿级晶体管的复杂度，按抽象程度由高到低依次分为 <strong>5 个层次</strong>（见课件 Slide 27）：</p>
+      <table class="tbl">
+        <thead><tr><th>抽象层次</th><th>关注对象与典型要素</th><th>本题对应</th></tr></thead>
+        <tbody>
+          <tr><td><strong>系统级</strong></td><td>整个芯片架构、功能规格、算法划分与功耗/性能指标</td><td>排除 A</td></tr>
+          <tr><td><strong>模块级</strong></td><td>ALU、乘法器、寄存器堆、存储器等宏模块与 RTL 数据通路</td><td>排除 B</td></tr>
+          <tr><td><strong>门级</strong></td><td>与非门、或非门、触发器等基本逻辑单元与布尔逻辑关系</td><td>—</td></tr>
+          <tr><td><strong>电路级</strong></td><td>MOS 晶体管的互联拓扑（如反相器、传输门）、节点电压与支路电流</td><td>排除 C</td></tr>
+          <tr class="ok-row"><td><strong>器件级</strong></td><td>单个 MOSFET 的半导体物理结构：沟道长度 <span class="math">L</span>、氧化层厚度、掺杂浓度、阈值电压 <span class="math">V<sub>t</sub></span></td><td><strong>正解 D</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <!-- Q2 -->
+  <article class="q-card" id="q2">
+    <div class="q-head">
+      <h3 class="q-title">2. 对于一个增强型 NMOS 管，已知其阈值电压 <span class="math">V<sub>tn</sub> = 0.4 V</span>。当 <span class="math">V<sub>GS</sub> = 0.6 V</span>，<span class="math">V<sub>DS</sub> = 0.1 V</span> 时，该晶体管最有可能工作在哪个区？（　）</h3>
+      <span class="q-badge">2 分 · 第3章 MOSFET</span>
+    </div>
+    <div class="q-opts">
+      <div>A. 截止区</div>
+      <div class="opt-ok">B. 线性区（非饱和区） ✓</div>
+      <div>C. 饱和区</div>
+      <div>D. 无法确定</div>
+    </div>
+    <div class="ans-bar">
+      <span class="ans-label">参考答案</span>
+      <span class="ans-text">B（线性区 / 非饱和区）</span>
+      <span class="src-tag">来源：教材 §3.3 (p.44–46) &amp; Slide 60–62</span>
+    </div>
+    <div class="solution">
+      <div class="fig-box">
+        <svg viewBox="0 0 640 172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第2题NMOS线性区判定数轴">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+<rect x="10" y="10" width="620" height="152" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/><text x="320" y="32" font-size="12.5" fill="#0f172a" text-anchor="middle" font-weight="800">增强型 NMOS 工作区判定数轴（已知 Vtn = 0.4 V，VGS = 0.6 V > Vtn ⇒ 导通）</text><rect x="70" y="58" width="220" height="44" rx="6" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/><rect x="290" y="58" width="280" height="44" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/><text x="180" y="77" font-size="12.5" fill="#15803d" text-anchor="middle" font-weight="800">线性区（非饱和区）</text><text x="180" y="94" font-size="11" fill="#166534" text-anchor="middle" font-weight="600">0 &lt; VDS &lt; VGS − Vtn = 0.2 V</text><text x="430" y="77" font-size="12.5" fill="#1d4ed8" text-anchor="middle" font-weight="800">饱和区（恒流区）</text><text x="430" y="94" font-size="11" fill="#1e40af" text-anchor="middle" font-weight="600">VDS ≥ VGS − Vtn = 0.2 V</text><line x1="56" y1="118" x2="594" y2="118" stroke="#334155" stroke-width="2.0" stroke-linecap="round" marker-end="url(#arr)"/><text x="608" y="122" font-size="12" fill="#334155" text-anchor="start" font-weight="800">VDS</text><line x1="70" y1="112" x2="70" y2="124" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/><text x="70" y="141" font-size="11.5" fill="#334155" text-anchor="middle" font-weight="700">0 V</text><line x1="180" y1="112" x2="180" y2="124" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/><text x="180" y="141" font-size="11.5" fill="#334155" text-anchor="middle" font-weight="700">0.1 V</text><line x1="290" y1="112" x2="290" y2="124" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/><text x="290" y="141" font-size="11.5" fill="#334155" text-anchor="middle" font-weight="700">0.2 V (夹断边界)</text><line x1="430" y1="112" x2="430" y2="124" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/><text x="430" y="141" font-size="11.5" fill="#334155" text-anchor="middle" font-weight="700">0.4 V</text><circle cx="180" cy="118" r="6.0" fill="#dc2626" stroke="#ffffff" stroke-width="2.0"/><line x1="180" y1="112" x2="180" y2="102" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/><text x="180" y="52" font-size="11.8" fill="#dc2626" text-anchor="middle" font-weight="800">▼ 本题工作点：VDS = 0.1 V（落在线性区！）</text>
+</svg>
+        <div class="fig-cap">图 1：第 2 题增强型 NMOS 管工作区判别数轴</div>
+      </div>
+      <ol class="step-list">
+        <li><strong>第一步：判断是否形成反型沟道（导通 vs 截止）</strong>：<br/>
+          <span class="math">V<sub>GS</sub> = 0.6 V &gt; V<sub>tn</sub> = 0.4 V</span>，栅源电压超过阈值电压，沟道已形成，晶体管<strong>导通</strong>（排除 A）。</li>
+        <li><strong>第二步：计算过驱动电压（饱和夹断边界）</strong>：<br/>
+          <span class="math">V<sub>DS,sat</sub> = V<sub>GS</sub> − V<sub>tn</sub> = 0.6 V − 0.4 V = <strong>0.2 V</strong></span>。</li>
+        <li><strong>第三步：比较 <span class="math">V<sub>DS</sub></span> 与 <span class="math">V<sub>GS</sub> − V<sub>tn</sub></span></strong>：<br/>
+          由于 <span class="math">0 &lt; V<sub>DS</sub> = 0.1 V &lt; 0.2 V</span>，漏端沟道尚未夹断，电流 <span class="math">I<sub>D</sub></span> 随 <span class="math">V<sub>DS</sub></span> 近似线性增长，故工作在<strong>线性区（非饱和区）</strong>，选 <strong>B</strong>。</li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- Q3 -->
+  <article class="q-card" id="q3">
+    <div class="q-head">
+      <h3 class="q-title">3. 关于金属互连线电阻 <span class="math">R</span> 和方块电阻 <span class="math">R<sub>□</sub></span>，以下说法正确的是：（　）</h3>
+      <span class="q-badge">2 分 · 第4章 互连线</span>
+    </div>
+    <div class="q-opts single-col">
+      <div>A. 方块电阻 <span class="math">R<sub>□</sub></span> 与金属线的长度成正比，与宽度成反比。</div>
+      <div>B. 方块电阻 <span class="math">R<sub>□</sub></span> 是材料本身的属性，与金属线的厚度无关。</div>
+      <div class="opt-ok">C. 一段金属线的总电阻 <span class="math">R</span> 等于方块电阻 <span class="math">R<sub>□</sub></span> 乘以金属线的方块数（长度与宽度的比值） ✓</div>
+      <div>D. 如果金属线的长度增加一倍，宽度不变，那么该金属线的总电阻 <span class="math">R</span> 不变。</div>
+    </div>
+    <div class="ans-bar">
+      <span class="ans-label">参考答案</span>
+      <span class="ans-text">C</span>
+      <span class="src-tag">来源：教材 §4.1.2 式(4-3)(4-4) (p.63) &amp; Slide 82–83</span>
+    </div>
+    <div class="solution">
+      <div class="math-block">
+        R = ρ <span class="frac"><span class="num">L</span><span class="den">W · t</span></span>
+        = (<span class="frac"><span class="num">ρ</span><span class="den">t</span></span>) · <span class="frac"><span class="num">L</span><span class="den">W</span></span>
+        = R<sub>□</sub> · <span class="frac"><span class="num">L</span><span class="den">W</span></span>
+        ，&nbsp;其中方块电阻（薄膜电阻） R<sub>□</sub> = <span class="frac"><span class="num">ρ</span><span class="den">t</span></span>
+      </div>
+      <ul class="step-list">
+        <li><strong>A 错</strong>：与长度成正比、与宽度成反比的是<strong>总电阻 <span class="math">R</span></strong>；方块电阻 <span class="math">R<sub>□</sub> = ρ/t</span> 仅取决于电阻率 <span class="math">ρ</span> 与膜厚 <span class="math">t</span>，与平面尺寸 <span class="math">L, W</span> 无关（只要是正方形薄膜，无论 1 μm × 1 μm 还是 1 cm × 1 cm，阻值都等于 <span class="math">R<sub>□</sub></span>）。</li>
+        <li><strong>B 错</strong>：<span class="math">R<sub>□</sub> = ρ/t</span> 与金属层厚度 <span class="math">t</span> 成<strong>反比</strong>（工艺中同一金属层厚度固定，故每层金属对应一个固定的 <span class="math">R<sub>□</sub></span>）。</li>
+        <li><strong>C 对</strong>：总电阻 <span class="math">R = R<sub>□</sub> × (L/W)</span>，其中 <span class="math">L/W</span> 即金属线所含正方形的个数（方块数），这也是第 17 题(ii) 的直接计算公式。</li>
+        <li><strong>D 错</strong>：长度 <span class="math">L</span> 加倍、宽度 <span class="math">W</span> 不变时，方块数翻倍，总电阻 <span class="math">R</span> <strong>增加一倍</strong>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Q4 -->
+  <article class="q-card" id="q4">
+    <div class="q-head">
+      <h3 class="q-title">4. CMOS 反相器最突出的优点是？（　）</h3>
+      <span class="q-badge">2 分 · 第5章 CMOS 反相器</span>
+    </div>
+    <div class="q-opts">
+      <div>A. 开关速度最快</div>
+      <div>B. 版图面积最小</div>
+      <div class="opt-ok">C. 静态功耗极低 ✓</div>
+      <div>D. 制作工艺最简单</div>
+    </div>
+    <div class="ans-bar">
+      <span class="ans-label">参考答案</span>
+      <span class="ans-text">C（静态功耗极低）</span>
+      <span class="src-tag">来源：教材 §5.1 &amp; §5.8 (p.77, 88) &amp; Slide 95, 114</span>
+    </div>
+    <div class="solution">
+      <p><strong>核心解析</strong>：互补静态 CMOS 反相器由上拉 PMOS 与下拉 NMOS 互斥工作组成：稳态输入为逻辑 0 时 NMOS 截止，输入为逻辑 1 时 PMOS 截止，<strong>电源 <span class="math">V<sub>DD</sub></span> 到地 GND 之间始终没有直流通路</strong>，静态功耗仅源于微小的反偏 PN 结与亚阈值漏电流（pA～nA 级），这是 CMOS 统治超大规模集成电路的最核心优势！</p>
+      <ul class="step-list">
+        <li><strong>排 A</strong>：论纯开关速度，动态逻辑（Domino 等）或双极型 ECL 电路往往更快；</li>
+        <li><strong>排 B</strong>：每个输入需同时配 PMOS 和 NMOS 且需 N 阱/P 阱隔离间距，面积大于伪 NMOS 或动态逻辑；</li>
+        <li><strong>排 D</strong>：需在同一硅片上同时制备两种沟道晶体管及阱区，工艺复杂度高于纯 NMOS 工艺。</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Q5 -->
+  <article class="q-card" id="q5">
+    <div class="q-head">
+      <h3 class="q-title">5. CMOS 反相器的动态功耗主要来源于？（　）</h3>
+      <span class="q-badge">2 分 · 第5章 功耗</span>
+    </div>
+    <div class="q-opts single-col">
+      <div>A. 当输入稳定为高电平或低电平时，从电源到地的直流通路电流</div>
+      <div class="opt-ok">B. 输出节点电容在高低电平切换时的充放电 ✓</div>
+      <div>C. 栅极氧化层漏电流</div>
+      <div>D. PN 结的反偏漏电流</div>
+    </div>
+    <div class="ans-bar">
+      <span class="ans-label">参考答案</span>
+      <span class="ans-text">B（输出节点电容在高低电平切换时的充放电）</span>
+      <span class="src-tag">来源：教材 §5.8 (p.88–90) &amp; Slide 113–115</span>
+    </div>
+    <div class="solution">
+      <p><strong>核心解析</strong>：CMOS 总功耗分为<strong>动态功耗</strong>（电容开关充放电功耗 <span class="math">P<sub>sw</sub> = α C<sub>L</sub> V<sub>DD</sub><sup>2</sup> f<sub>clk</sub></span> + 翻转瞬间短暂的短路功耗 <span class="math">P<sub>sc</sub></span>）和<strong>静态泄漏功耗</strong>（亚阈值漏电、栅氧隧穿漏电、PN 结反偏漏电）。其中<strong>输出负载电容在 0/1 翻转时的充放电功耗</strong>在动态功耗中占绝对主导地位，故选 <strong>B</strong>。</p>
+      <ul class="step-list">
+        <li><strong>A 错</strong>：CMOS 反相器在稳态下上下管互斥截止，不存在电源到地的直流通路；</li>
+        <li><strong>C、D 错</strong>：栅极氧化层漏电流和 PN 结反偏漏电流均属于<strong>静态功耗（漏电功耗）</strong>，而非动态功耗。</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Q6 -->
+  <article class="q-card" id="q6">
+    <div class="q-head">
+      <h3 class="q-title">6. 在 CMOS 组合逻辑门中，所谓的“非控制逻辑状态”是指：（　）</h3>
+      <span class="q-badge warn-badge">2 分 · ⚠ 命题口径辨析</span>
+    </div>
+    <div class="q-opts single-col">
+      <div>A. 所有输入都处于逻辑高电平时</div>
+      <div>B. 所有输入都处于逻辑低电平时</div>
+      <div>C. 输出节点通过上拉网络和下拉网络同时连接到 <span class="math">V<sub>DD</sub></span> 和 GND 的状态</div>
+      <div class="opt-ok">D. 输出节点与 <span class="math">V<sub>DD</sub></span> 和 GND 都断开，仅由寄生电容保持之前状态的情况 ✓（命题预设选项）</div>
+    </div>
+    <div class="ans-bar warn-bar">
+      <span class="ans-label">应试答案</span>
+      <span class="ans-text">D（四选一唯一预设选项；⚠ 请务必细读下方与教材标准定义的辨析！）</span>
+      <span class="src-tag">对照：教材 §6.1.2 (p.98) &amp; Slide 135–136</span>
+    </div>
+    <div class="solution">
+      <div class="callout warn">
+        <div class="callout-title">⚠️ 重要学术勘误与应试提示（切勿与第 10 题混淆！）</div>
+        <p style="margin:6px 0;">这道题存在明显的<strong>命题概念混用</strong>，但作为单选题，其选项设计结构唯一指向 <strong>D</strong>：</p>
+        <ul class="step-list" style="margin-bottom:0;">
+          <li><strong>为什么本题应选 D？</strong>观察四个选项：A（全高电平）与 B（全低电平）对通用 CMOS 组合门而言既不构成特定物理状态，也无法区分与非门和或非门；C 描述的是上/下拉同时导通的<strong>电源-地短路竞争状态</strong>；而 <strong>D</strong> 与 C 形成典型对照，说明出题人按字面将“非控制逻辑状态”理解成了“<strong>输出端不受 <span class="math">V<sub>DD</sub></span> 或 GND 驱动控制的高阻/悬空状态（High-Z / Floating）</strong>”（例如动态门求值保持、三态门关断或缺少互补路径的传输管电路）。因此按本卷命题者意图，唯一可选 <strong>D</strong>。</li>
+          <li><strong>教材与本课的真正权威定义是什么？</strong>查阅本课官方教材 <strong>§6.1.2（p.98）</strong>、<strong>§6.3.2（p.102）</strong> 及课件 <strong>Slide 135–136</strong>：真正的<strong>“非控制逻辑状态（Non-controlling Logic State）”</strong>是指<strong>多输入逻辑门中不屏蔽其余输入信号、使输出仅取决于待测输入的特定输入电平</strong>——
+            <ul>
+              <li>对于<strong>与门（AND）/ 与非门（NAND）</strong>：非控制逻辑状态是<strong>逻辑 1</strong>（输入 0 则会直接锁定输出，称为控制态）；</li>
+              <li>对于<strong>或门（OR）/ 或非门（NOR）</strong>：非控制逻辑状态是<strong>逻辑 0</strong>（输入 1 则会直接锁定输出）；</li>
+              <li>核心用途：电路测试与路径敏化——<strong>本卷仅隔 4 题后的第 10 题（教材例 6-1(c)）考查的正是这一真正定义！</strong></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- Q7 -->
+  <article class="q-card" id="q7">
+    <div class="q-head">
+      <h3 class="q-title">7. 互补静态 CMOS 逻辑最显著的特点是什么？（　）</h3>
+      <span class="q-badge">2 分 · 第7章 静态 CMOS</span>
+    </div>
+    <div class="q-opts single-col">
+      <div>A. 使用单相时钟控制电路操作</div>
+      <div>B. 对任何输入组合，输出节点到 <span class="math">V<sub>DD</sub></span> 和 GND 总有一条低阻路径</div>
+      <div class="opt-ok">C. 由 PMOS 上拉网络和 NMOS 下拉网络构成，两者在拓扑上互为对偶 ✓</div>
+      <div>D. 依赖输出节点的寄生电容来临时存储逻辑值</div>
+    </div>
+    <div class="ans-bar">
+      <span class="ans-label">参考答案</span>
+      <span class="ans-text">C（由 PMOS 上拉网络和 NMOS 下拉网络构成，两者在拓扑上互为对偶）</span>
+      <span class="src-tag">来源：教材 §7.1 (p.115) &amp; Slide 158–161</span>
+    </div>
+    <div class="solution">
+      <ul class="step-list">
+        <li><strong>C 正确</strong>：课件 Slide 158–160 明确指出，“<strong>互补（Complementary）静态 CMOS</strong>”最核心、最显著的结构特点就是由 <strong>PMOS 上拉网络（PUN）</strong>与 <strong>NMOS 下拉网络（PDN）</strong>构成，二者在拓扑上<strong>互为对偶（串联↔并联互换）</strong>，从而实现互斥导通、全摆幅输出、无比特性与极低静态功耗。</li>
+        <li><strong>排 A、D</strong>：使用时钟控制（A）和依赖输出节点寄生电容暂存电荷（D）均为<strong>动态 CMOS 逻辑</strong>的特征（见 Slide 158）。</li>
+        <li><strong>排 B（高危易错陷阱！）</strong>：一方面，课件 Slide 158 对<strong>静态电路</strong>的严谨表述是“输出通过低阻路径连到 <span class="math">V<sub>DD</sub></span> <strong>或</strong> GND”，选项 B 写成“<span class="math">V<sub>DD</sub></span> <strong>和</strong> GND”存在歧义（若同时连接则会形成短路）；另一方面，即便忽略字眼，低阻连到电源或地是所有静态逻辑（包括伪 NMOS 有比逻辑）的共性，而不能体现“<strong>互补</strong>”CMOS 的独有本质。故 <strong>C</strong> 是最严谨、无懈可击的答案。</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Q8 -->
+  <article class="q-card" id="q8">
+    <div class="q-head">
+      <h3 class="q-title">8. 对于一个上边沿触发的 D 触发器，其“建立时间（<span class="math">t<sub>su</sub></span>）”被定义为：（　）</h3>
+      <span class="q-badge">2 分 · 第8章 时序规则</span>
+    </div>
+    <div class="q-opts single-col">
+      <div>A. 时钟信号从低电平上升到高电平所需的时间</div>
+      <div>B. 在时钟有效边沿到来之后，输入数据 D 必须保持稳定的最短时间</div>
+      <div class="opt-ok">C. 在时钟有效边沿到来之前，输入数据 D 必须保持稳定的最短时间 ✓</div>
+      <div>D. 从时钟有效边沿到输出 Q 发生变化所需的最长时间</div>
+    </div>
+    <div class="ans-bar">
+      <span class="ans-label">参考答案</span>
+      <span class="ans-text">C（在时钟有效边沿到来之前，输入数据 D 必须保持稳定的最短时间）</span>
+      <span class="src-tag">来源：教材 §8.3.1 (p.143) &amp; Slide 200</span>
+    </div>
+    <div class="solution">
+      <p><strong>四个选项一网打尽核心时序参数</strong>（见教材图 8-10）：</p>
+      <ul class="step-list">
+        <li><strong>A</strong>：时钟信号上升时间（<span class="math">t<sub>r</sub></span>）；</li>
+        <li><strong>B</strong>：<strong>保持时间（<span class="math">t<sub>hold</sub></span>）</strong>——时钟有效边沿到来<strong>之后</strong>，输入 D 须保持稳定的最短时间；</li>
+        <li><strong>C（正解）</strong>：<strong>建立时间（<span class="math">t<sub>su</sub></span>）</strong>——时钟有效边沿到来<strong>之前</strong>，输入 D 须提前稳定的最短时间（用于保证新数据充分传播并稳定在主锁存器内部，即 <span class="math">T<sub>1</sub> + I<sub>1</sub> + I<sub>2</sub></span>，见第 19 题）；</li>
+        <li><strong>D</strong>：<strong>时钟到输出延时（<span class="math">t<sub>cq</sub></span>）</strong>——时钟有效沿到输出 Q 稳定更新的最大延时。</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Q9 -->
+  <article class="q-card" id="q9">
+    <div class="q-head">
+      <h3 class="q-title">9. 以下关于半导体存储器分类及特性的描述，正确的是：（　）</h3>
+      <span class="q-badge">2 分 · 第9章 IC 存储器</span>
+    </div>
+    <div class="q-opts single-col">
+      <div>A. SRAM 是易失性存储器，DRAM 是非易失性存储器</div>
+      <div>B. 静态 RAM（SRAM）单元通常使用一个晶体管和一个电容存储数据</div>
+      <div class="opt-ok">C. 与 DRAM 相比，SRAM 具有更快的访问速度，但单位面积的存储密度较低 ✓</div>
+      <div>D. 只读存储器（ROM）在断电后数据丢失，属于易失性存储器</div>
+    </div>
+    <div class="ans-bar">
+      <span class="ans-label">参考答案</span>
+      <span class="ans-text">C</span>
+      <span class="src-tag">来源：教材 §9.2 &amp; §9.10 (p.165, 177) &amp; Slide 228–256</span>
+    </div>
+    <div class="solution">
+      <table class="tbl">
+        <thead><tr><th>存储器</th><th>存储单元结构</th><th>易失性</th><th>速度 / 密度 / 刷新</th></tr></thead>
+        <tbody>
+          <tr class="ok-row"><td><strong>SRAM</strong></td><td>6T 双稳态交叉耦合反相器</td><td>易失性（断电丢失）</td><td><strong>访问极快</strong>、无需刷新，但 6 管占面积大、<strong>密度低</strong>（常用作 Cache）</td></tr>
+          <tr><td><strong>DRAM</strong></td><td>1T1C（1 管 + 1 电容）</td><td>易失性（断电丢失）</td><td>密度极高、成本低，但电容漏电需定期刷新、读操作破坏性、速度较慢</td></tr>
+          <tr><td><strong>ROM</strong></td><td>掩膜/熔丝/浮栅等</td><td><strong>非易失性</strong>（断电保留）</td><td>用于固化引导程序与固件</td></tr>
+        </tbody>
+      </table>
+      <p>逐项对照：A 错（DRAM 也是易失性）；B 错（1T1C 是 DRAM，SRAM 为 6T）；<strong>C 正确</strong>；D 错（ROM 断电不丢失，是非易失性存储器）。</p>
+    </div>
+  </article>
+
+  <!-- Q10 -->
+  <article class="q-card" id="q10">
+    <div class="q-head">
+      <h3 class="q-title">10. 某逻辑电路如图所示，要在输出节点 <span class="math">O<sub>1</sub></span> 读取结点 <span class="math">I<sub>3</sub></span> 的状态，则需要将（　）</h3>
+      <span class="q-badge">2 分 · 第6章 例 6-1(c) 原题</span>
+    </div>
+    <div class="fig-box">
+      <svg viewBox="0 0 640 238" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第10题非控制逻辑状态敏化路径图">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+<rect x="10" y="10" width="620" height="218" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/><text x="320" y="32" font-size="12.5" fill="#0f172a" text-anchor="middle" font-weight="800">第 10 题（教材例 6-1(c)）：利用 NAND 门“非控制态 = 1”敏化路径 I3 → B → O1</text><text x="80" y="78" font-size="13.5" fill="#1d4ed8" text-anchor="end" font-weight="800">I₁ = 0</text><line x1="86" y1="74" x2="140" y2="74" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/><polygon points="140,61 140,87 166,74" fill="#eff6ff" stroke="#1e293b" stroke-width="1.9" stroke-linejoin="round"/><circle cx="170.5" cy="74" r="4.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.9"/><polyline points="176,74 245,74 245,114 288,114" stroke="#1d4ed8" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="215" y="65" font-size="13" fill="#1d4ed8" text-anchor="middle" font-weight="800">A = 1</text><text x="215" y="92" font-size="10.5" fill="#64748b" text-anchor="middle" font-weight="600">(非控制态)</text><text x="82" y="164" font-size="13.5" fill="#1d4ed8" text-anchor="end" font-weight="800">I₂ = 1</text><text x="55" y="146" font-size="10.2" fill="#64748b" text-anchor="middle" font-weight="600">(非控制态)</text><line x1="88" y1="160" x2="134" y2="160" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/><text x="82" y="185" font-size="13.5" fill="#dc2626" text-anchor="end" font-weight="800">I₃ (待测)</text><line x1="88" y1="180" x2="134" y2="180" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round"/><path d="M 134 152 L 152 152 A 18 18 0 0 1 152 188 L 134 188 Z" fill="#fff5f5" stroke="#1e293b" stroke-width="2.0" stroke-linejoin="round"/><circle cx="175" cy="170" r="4.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.0"/><polyline points="180,170 245,170 245,134 288,134" stroke="#dc2626" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><text x="215" y="190" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="800">B = Ī₃</text><path d="M 288 106 L 306 106 A 18 18 0 0 1 306 142 L 288 142 Z" fill="#fff5f5" stroke="#1e293b" stroke-width="2.0" stroke-linejoin="round"/><circle cx="329" cy="124" r="4.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.0"/><line x1="334" y1="124" x2="386" y2="124" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arr-red)"/><text x="394" y="129" font-size="14.5" fill="#dc2626" text-anchor="start" font-weight="800">O₁ = B̄ = I₃</text><rect x="476" y="52" width="142" height="156" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.4"/><text x="547" y="74" font-size="12" fill="#1d4ed8" text-anchor="middle" font-weight="800">逆推两步法</text><line x1="488" y1="82" x2="606" y2="82" stroke="#dbeafe" stroke-width="1.4" stroke-linecap="round"/><text x="488" y="102" font-size="11" fill="#0f172a" text-anchor="start" font-weight="700">① 使 O₁ 反映 B：</text><text x="494" y="118" font-size="11" fill="#1d4ed8" text-anchor="start" font-weight="700">需 A = 1 ⇒ I₁ = 0</text><text x="488" y="144" font-size="11" fill="#0f172a" text-anchor="start" font-weight="700">② 使 B 反映 I₃：</text><text x="494" y="160" font-size="11" fill="#1d4ed8" text-anchor="start" font-weight="700">需 I₂ = 1</text><rect x="488" y="174" width="118" height="24" rx="6" fill="#dcfce7" stroke="#86efac" stroke-width="1.4"/><text x="547" y="190" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="800">结论：I₁=0, I₂=1</text>
+</svg>
+      <div class="fig-cap">图 2：第 10 题逻辑电路与“非控制逻辑状态”敏化路径分析</div>
+    </div>
+    <div class="q-opts">
+      <div>A. <span class="math">I<sub>1</sub></span> 设置为 0，<span class="math">I<sub>2</sub></span> 设置为 0</div>
+      <div>B. <span class="math">I<sub>1</sub></span> 设置为 1，<span class="math">I<sub>2</sub></span> 设置为 0</div>
+      <div class="opt-ok">C. <span class="math">I<sub>1</sub></span> 设置为 0，<span class="math">I<sub>2</sub></span> 设置为 1 ✓</div>
+      <div>D. <span class="math">I<sub>1</sub></span> 设置为 1，<span class="math">I<sub>2</sub></span> 设置为 1</div>
+    </div>
+    <div class="ans-bar">
+      <span class="ans-label">参考答案</span>
+      <span class="ans-text">C（<span class="math">I<sub>1</sub> = 0，I<sub>2</sub> = 1</span>）</span>
+      <span class="src-tag">来源：教材 例 6-1(c) (p.98–99) 原题！</span>
+    </div>
+    <div class="solution">
+      <p><strong>核心思路</strong>：二输入“与非”门（NAND）的<strong>非控制逻辑状态为逻辑 1</strong>（因为 <span class="math"><span class="ov">1 · X</span> = <span class="ov">X</span></span>，信号可顺利透传；若另一端置 0，则输出恒锁死为 1，信号被阻断）。</p>
+      <ol class="step-list">
+        <li><strong>打通第一级（下侧 NAND 门）</strong>：要让节点 <span class="math">B = <span class="ov">I<sub>2</sub> · I<sub>3</sub></span></span> 反映 <span class="math">I<sub>3</sub></span> 的状态，必须将另一输入 <span class="math">I<sub>2</sub></span> 置于非控制态，即 <strong><span class="math">I<sub>2</sub> = 1</span></strong>，此时 <span class="math">B = <span class="ov">I<sub>3</sub></span></span>。</li>
+        <li><strong>打通第二级（输出 NAND 门）</strong>：要让输出 <span class="math">O<sub>1</sub> = <span class="ov">A · B</span></span> 反映 <span class="math">B</span> 的状态，必须将 <span class="math">A</span> 置于非控制态 <strong><span class="math">A = 1</span></strong>，此时 <span class="math">O<sub>1</sub> = <span class="ov">B</span> = <span class="ov"><span class="ov">I<sub>3</sub></span></span> = I<sub>3</sub></span>。</li>
+        <li><strong>反推 <span class="math">I<sub>1</sub></span></strong>：因 <span class="math">A</span> 经过一个反相器由 <span class="math">I<sub>1</sub></span> 驱动（<span class="math">A = <span class="ov">I<sub>1</sub></span></span>），要使 <span class="math">A = 1</span>，必须设置 <strong><span class="math">I<sub>1</sub> = 0</span></strong>。</li>
+      </ol>
+      <p>综上，<span class="math">I<sub>1</sub> = 0, I<sub>2</sub> = 1</span>，选 <strong>C</strong>。</p>
+    </div>
+  </article>
+
+  <!-- ========================================================= -->
+  <!-- 二、填空题 -->
+  <!-- ========================================================= -->
+  <div class="sec-header" id="sec2">
+    <h2>二、填空题（本大题共 5 小题，10 空，每空 2 分）</h2>
+    <span class="sec-pts">共 20 分</span>
+  </div>
+
+  <!-- Q11 -->
+  <article class="q-card" id="q11">
+    <div class="q-head">
+      <h3 class="q-title">11. 在 CMOS 反相器的电压传输特性（VTC）中，当输入电压 <span class="math">V<sub>in</sub></span> 等于 ____(1)____ 时，此时输出电压 <span class="math">V<sub>out</sub></span> 等于输入电压 <span class="math">V<sub>in</sub></span>。</h3>
+      <span class="q-badge">2 分 · 第5章 VTC</span>
+    </div>
+    <div class="ans-bar">
+      <span class="ans-label">参考答案</span>
+      <span class="ans-text">(1) 逻辑阈值电压 <span class="math">V<sub>M</sub></span>（或填 <span class="math">V<sub>M</sub></span> / 开关阈值电压 / 逻辑转换阈值电压）</span>
+      <span class="src-tag">来源：教材 §5.2 (p.78) 原文</span>
+    </div>
+    <div class="solution">
+      <p><strong>原书对应（p.78）</strong>：“<span class="math">V<sub>in</sub> = V<sub>o</sub></span> 的图像是一条经过原点的 45° 角的直线……<strong><span class="math">V<sub>in</sub> = V<sub>o</sub></span> 处的电压是逻辑阈值电压 <span class="math">V<sub>M</sub></span></strong>。”</p>
+      <p><strong>物理直觉</strong>：当 <span class="math">V<sub>in</sub> = V<sub>out</sub> = V<sub>M</sub></span> 时，NMOS 与 PMOS 同时满足 <span class="math">V<sub>DS</sub> = V<sub>GS</sub></span>，两管<strong>均处于饱和区</strong>，反相器跨导增益达到最大、短路电流达到峰值。对于对称 CMOS 反相器，有 <span class="math">V<sub>M</sub> = V<sub>DD</sub>/2</span>。</p>
+    </div>
+  </article>
+
+  <!-- Q12 -->
+  <article class="q-card" id="q12">
+    <div class="q-head">
+      <h3 class="q-title">12. 当 MOS 晶体管的源极和衬底之间施加一个反向偏置电压 <span class="math">V<sub>SB</sub></span>（<span class="math">V<sub>SB</sub> &gt; 0</span>）时，其阈值电压 <span class="math">V<sub>th</sub></span> 会增大的现象属于“____(2)____”，也称为“衬偏效应”或“背栅效应”。</h3>
+      <span class="q-badge">2 分 · 第3章 阈值电压</span>
+    </div>
+    <div class="ans-bar">
+      <span class="ans-label">参考答案</span>
+      <span class="ans-text">(2) 体效应（Body Effect）</span>
+      <span class="src-tag">来源：教材 §3.6 (p.54) &amp; Slide 73</span>
+    </div>
+    <div class="solution">
+      <p><strong>公式与物理机理</strong>：当串联堆叠的 NMOS 上管源极电位高于接地衬底（<span class="math">V<sub>SB</sub> &gt; 0</span>）时，源-体 PN 结反偏使耗尽层加宽、耗尽区固定负电荷增多，栅极需要施加更大的正电压来平衡耗尽层电荷后才能产生强反型沟道，导致阈值电压升高：</p>
+      <div class="math-block">
+        V<sub>t</sub> = V<sub>t0</sub> + γ ( <span class="sqrt"><span class="rad-sign">√</span><span class="sqrt-rad">|2φ<sub>F</sub>| + V<sub>SB</sub></span></span> − <span class="sqrt"><span class="rad-sign">√</span><span class="sqrt-rad">|2φ<sub>F</sub>|</span></span> )
+      </div>
+      <p>该现象标准中文名称即为<strong>体效应</strong>（教材 p.54 明确定义：“这种情况产生的一个主要影响是阈值电压的变化，称作‘体效应’（body effect）”）。</p>
+    </div>
+  </article>
+
+  <!-- Q13 -->
+  <article class="q-card" id="q13">
+    <div class="q-head">
+      <h3 class="q-title">13. 如下图所示，确定电路中相关输出节点的电压，其中 <span class="math">V<sub>tn</sub> = 0.5 V</span>：<span class="math">X =</span> ____(3)____；<span class="math">Y =</span> ____(4)____；<span class="math">Z =</span> ____(5)____。（注意标明单位）</h3>
+      <span class="q-badge">6 分 · 第7章 习题 7-35 原题</span>
+    </div>
+    <div class="fig-box">
+      <svg viewBox="0 0 730 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第13题NMOS通过晶体管级联电压推算图">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+<rect x="10" y="10" width="710" height="290" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/><text x="365" y="32" font-size="12.5" fill="#0f172a" text-anchor="middle" font-weight="800">第 13 题（教材习题 7-35）：NMOS 通过晶体管级联与栅极驱动电压逐级推算（Vtn = 0.5 V）</text><circle cx="106" cy="102" r="3.5" fill="#1e293b"/><text x="98" y="106.5" font-size="13" fill="#0f172a" text-anchor="end" font-weight="800">3 V</text><line x1="106" y1="102" x2="138" y2="102" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="138,102 149,102 149,91 171,91 171,102 182,102" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="149" y1="86" x2="171" y2="86" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><line x1="160" y1="86" x2="160" y2="70" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="160" y="64" font-size="12.5" fill="#dc2626" text-anchor="middle" font-weight="700">3 V</text><circle cx="160" cy="70" r="3.2" fill="#dc2626"/><line x1="182" y1="102" x2="262" y2="102" stroke="#15803d" stroke-width="2.3" stroke-linecap="round"/><rect x="192" y="110" width="64" height="24" rx="6" fill="#dcfce7" stroke="#86efac" stroke-width="1.4"/><text x="224" y="126" font-size="11.8" fill="#15803d" text-anchor="middle" font-weight="800">X = 2.5V</text><text x="224" y="94" font-size="10.2" fill="#dc2626" text-anchor="middle" font-weight="700">强降 Vtn</text><polyline points="262,102 273,102 273,91 295,91 295,102 306,102" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="273" y1="86" x2="295" y2="86" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><line x1="284" y1="86" x2="284" y2="70" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="284" y="64" font-size="12.5" fill="#1d4ed8" text-anchor="middle" font-weight="700">5 V</text><circle cx="284" cy="70" r="3.2" fill="#1d4ed8"/><polyline points="306,102 360,102 360,152" stroke="#1d4ed8" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><rect x="368" y="92" width="112" height="26" rx="6" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.4"/><text x="424" y="109" font-size="11.5" fill="#1d4ed8" text-anchor="middle" font-weight="800">Y = 2.5V (无损)</text><text x="424" y="130" font-size="10" fill="#475569" text-anchor="middle" font-weight="600">因 VG−Vtn=4.5V &gt; 2.5V</text><circle cx="294" cy="184" r="3.5" fill="#1e293b"/><text x="286" y="188.5" font-size="13" fill="#0f172a" text-anchor="end" font-weight="800">3 V</text><line x1="294" y1="184" x2="338" y2="184" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="338,184 349,184 349,173 371,173 371,184 382,184" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="349" y1="168" x2="371" y2="168" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><line x1="360" y1="168" x2="360" y2="152" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="382,184 450,184 450,224" stroke="#b45309" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><rect x="460" y="172" width="146" height="26" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.4"/><text x="533" y="189" font-size="11.5" fill="#92400e" text-anchor="middle" font-weight="800">Z = 2.5−0.5 = 2.0V</text><text x="533" y="210" font-size="10" fill="#b45309" text-anchor="middle" font-weight="600">Y 驱动栅极，再失一个 Vtn！</text><circle cx="384" cy="256" r="3.5" fill="#1e293b"/><text x="376" y="260.5" font-size="13" fill="#0f172a" text-anchor="end" font-weight="800">1 V</text><line x1="384" y1="256" x2="428" y2="256" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="428,256 439,256 439,245 461,245 461,256 472,256" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="439" y1="240" x2="461" y2="240" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><line x1="450" y1="240" x2="450" y2="224" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="472" y1="256" x2="514" y2="256" stroke="#64748b" stroke-width="2.0" stroke-linecap="round"/><circle cx="514" cy="256" r="3.5" fill="#64748b"/><text x="522" y="260.5" font-size="11.2" fill="#64748b" text-anchor="start" font-weight="700">F = 1.0 V（附算：1.5V &gt; 1V）</text><rect x="24" y="152" width="214" height="130" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/><text x="131" y="174" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="800">NMOS 传输管核心法则</text><line x1="36" y1="182" x2="226" y2="182" stroke="#e2e8f0" stroke-width="1.4" stroke-linecap="round"/><text x="36" y="204" font-size="12" fill="#dc2626" text-anchor="start" font-weight="800">Vout = min(Vin , VG − Vtn)</text><text x="36" y="228" font-size="10.8" fill="#334155" text-anchor="start" font-weight="600">• 漏端直连（X→Y）：高栅压 5V</text><text x="46" y="244" font-size="10.8" fill="#334155" text-anchor="start" font-weight="600">可无损传递，不会二次掉压</text><text x="36" y="264" font-size="10.8" fill="#334155" text-anchor="start" font-weight="600">• 栅端级联（Y→Z 栅）：</text><text x="46" y="278" font-size="10.8" fill="#b45309" text-anchor="start" font-weight="700">栅压已被削弱，阈值损失叠加！</text>
+</svg>
+      <div class="fig-cap">图 3：第 13 题 NMOS 通过晶体管级联与栅极驱动逐节点电压分析</div>
+    </div>
+    <div class="ans-bar">
+      <span class="ans-label">参考答案</span>
+      <span class="ans-text">(3) <span class="math">2.5 V</span>；　(4) <span class="math">2.5 V</span>；　(5) <span class="math">2.0 V</span>（或 <span class="math">2 V</span>）</span>
+      <span class="src-tag">来源：教材 习题 7-35 (p.135) &amp; §6.5.1 (p.108–109)</span>
+    </div>
+    <div class="solution">
+      <p><strong>核心法则</strong>：忽略体效应时，单个 NMOS 传输管传递高电平最高只能充至 <span class="math">V<sub>G</sub> − V<sub>tn</sub></span>（此后 <span class="math">V<sub>GS</sub> = V<sub>tn</sub></span> 管子截止），因此任意节点输出电压遵循统一判据：</p>
+      <div class="math-block">
+        V<sub>out</sub> = min( V<sub>in</sub> , V<sub>G</sub> − V<sub>tn</sub> )
+      </div>
+      <ol class="step-list">
+        <li><strong>求节点 <span class="math">X</span></strong>：第一管输入 <span class="math">V<sub>in</sub> = 3 V</span>，栅压 <span class="math">V<sub>G</sub> = 3 V</span>：
+          <span class="math">V<sub>X</sub> = min(3 V, 3 V − 0.5 V) = <span class="ans-hi">2.5 V</span></span>（发生一次阈值损失）。</li>
+        <li><strong>求节点 <span class="math">Y</span>（高频易错点！）</strong>：第二管输入为 <span class="math">V<sub>X</sub> = 2.5 V</span>，但栅压高达 <span class="math">V<sub>G</sub> = 5 V</span>，其允许通过的电压上限为 <span class="math">5 V − 0.5 V = 4.5 V &gt; 2.5 V</span>，故<strong>不再产生新的阈值损失</strong>：
+          <span class="math">V<sub>Y</sub> = min(2.5 V, 4.5 V) = <span class="ans-hi">2.5 V</span></span>。</li>
+        <li><strong>求节点 <span class="math">Z</span></strong>：第三管输入 <span class="math">V<sub>in</sub> = 3 V</span>，关键在于其<strong>栅极由节点 <span class="math">Y</span> 直接驱动</strong>（<span class="math">V<sub>G</sub> = V<sub>Y</sub> = 2.5 V</span>），因此阈值损失再次叠加：
+          <span class="math">V<sub>Z</sub> = min(3 V, 2.5 V − 0.5 V) = <span class="ans-hi">2.0 V</span></span>。</li>
+        <li><em>（延伸验证原图最末端节点 <span class="math">F</span>）</em>：第四管输入 <span class="math">1 V</span>、栅压 <span class="math">V<sub>Z</sub> = 2.0 V</span>，因 <span class="math">2.0 V − 0.5 V = 1.5 V &gt; 1 V</span>，故 <span class="math">V<sub>F</sub> = 1.0 V</span> 无损传出。</li>
+      </ol>
+      <p style="font-size:14px;color:#b45309;"><strong>考场提醒</strong>：题干明确括注“<strong>（注意标明单位）</strong>”，三个空务必都写上单位 <strong><code>V</code></strong>！</p>
+    </div>
+  </article>
+
+  <!-- Q14 -->
+  <article class="q-card" id="q14">
+    <div class="q-head">
+      <h3 class="q-title">14. 驱动大负载的电路通常称为“____(6)____”；而将尺寸递增的反相器级联起来构成的结构称为“____(7)____”；若每一级的面积增大一个固定的比例，该种电路结构被称作“____(8)____”。</h3>
+      <span class="q-badge">6 分 · 第5章 §5.10 原文</span>
+    </div>
+    <div class="ans-bar">
+      <span class="ans-label">参考答案</span>
+      <span class="ans-text">(6) 缓冲器；　(7) 锥形缓冲器；　(8) 定比例锥形缓冲器</span>
+      <span class="src-tag">来源：教材 §5.10 (p.92) 逐字原文！</span>
+    </div>
+    <div class="solution">
+      <p><strong>原书逐字对照（教材 p.92 §5.10《调整反相器缓冲器尺寸以驱动大负载》）</strong>：</p>
+      <div class="callout ok" style="margin:8px 0;">
+        “驱动大负载的电路通常称作‘<strong>缓冲器</strong>’（buffer），而将尺寸递增的反相器级联起来构成的缓冲器称作‘<strong>锥形缓冲器</strong>’（tapered buffer）。若每一级的面积增大一个固定的比例，则称作‘<strong>定比例锥形缓冲器</strong>’。”
+      </div>
+      <p><strong>为什么不能直接用一级超大反相器驱动大电容 <span class="math">C<sub>L</sub></span>？</strong>因为直接增大晶体管 <span class="math">W/L</span> 会导致其自身输入栅电容剧增，反而拖垮前级逻辑门！采用级间尺寸按固定比例 <span class="math">α</span> 递增的<strong>定比例锥形缓冲器</strong>，总延时为 <span class="math">t<sub>d</sub> = ln(C<sub>L</sub>/C<sub>in</sub>) · (α / ln α) · τ<sub>0</sub></span>，求导可得理论最优比例因子 <strong><span class="math">α<sub>opt</sub> = e ≈ 2.7</span></strong>、最优级数 <strong><span class="math">n<sub>opt</sub> = ln(C<sub>L</sub>/C<sub>in</sub>)</span></strong>（见教材式 5-24、5-25）。</p>
+    </div>
+  </article>
+
+  <!-- Q15 -->
+  <article class="q-card" id="q15">
+    <div class="q-head">
+      <h3 class="q-title">15. 在时序电路中，____(9)____ 是电平敏感元件，而 ____(10)____ 是边沿敏感元件。</h3>
+      <span class="q-badge">4 分 · 第8章 时序元件</span>
+    </div>
+    <div class="ans-bar">
+      <span class="ans-label">参考答案</span>
+      <span class="ans-text">(9) 锁存器（Latch）；　(10) 触发器（Flip-Flop / 边沿触发器）</span>
+      <span class="src-tag">来源：教材 §8.1–8.2 (p.138–140) &amp; Slide 189–196</span>
+    </div>
+    <div class="solution">
+      <p><strong>核心对比</strong>：</p>
+      <ul class="step-list">
+        <li><strong>锁存器（Latch）</strong>：<strong>电平敏感</strong>。在时钟有效电平（如高电平）的整个持续期间处于“透明”状态，输出实时跟随输入 D 变化（容易把组合逻辑毛刺传入下级）；在无效电平期间保持数据。</li>
+        <li><strong>触发器（Flip-Flop / 边沿触发器）</strong>：<strong>边沿敏感</strong>。由主、从两级反相时钟控制的锁存器级联构成，仅在时钟上升沿或下降沿瞬间采样并更新输出，整个时钟高/低电平期间输入变化与毛刺均被隔离（如第 19 题(ii) 所示）。</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ========================================================= -->
+  <!-- 三、电路设计题 -->
+  <!-- ========================================================= -->
+  <div class="sec-header" id="sec3">
+    <h2>三、电路设计题（本大题共 16 分）</h2>
+    <span class="sec-pts">共 16 分</span>
+  </div>
+
+  <!-- Q16 -->
+  <article class="q-card" id="q16">
+    <div class="q-head">
+      <h3 class="q-title">16. 已知逻辑函数 <span class="math">F = A + BC</span>，请分别按照以下风格设计电路：<br/>
+      (i)（6 分）使用德摩根等价电路实现 <span class="math">F</span>，输出端不要引入反相器；<br/>
+      (ii)（6 分）使用多米诺晶体管逻辑门实现函数 <span class="math">F</span>；<br/>
+      (iii)（4 分）基于 (i) 中电路的最坏上拉和最坏下拉情况，按照“最坏”条件使之与一个 <span class="math">(W/L)<sub>p</sub> = 3</span>，<span class="math">(W/L)<sub>n</sub> = 1</span> 的对称反相器等价，请写出各个晶体管的尺寸值。</h3>
+      <span class="q-badge">16 分 · 第7章 德摩根 + 多米诺 + 尺寸</span>
+    </div>
+    <div class="ans-bar">
+      <span class="ans-label">各问要点</span>
+      <span class="ans-text">(i) 6管德摩根图 <span class="math">F = <span class="ov"><span class="ov">A</span>(<span class="ov">B</span>+<span class="ov">C</span>)</span></span>；(ii) 8管多米诺完整晶体管图；(iii) PMOS：<span class="math"><span class="ov">A</span>=3, <span class="ov">B</span>=<span class="ov">C</span>=6</span>；NMOS：<span class="math"><span class="ov">A</span>=<span class="ov">B</span>=<span class="ov">C</span>=2</span></span>
+      <span class="src-tag">来源：教材 §7.2 (p.118–120) &amp; 例 7-7 (p.124–125) &amp; 习题 7-8/7-16</span>
+    </div>
+
+    <div class="solution">
+      <div class="subq-title">(i) 使用德摩根等价电路实现 F = A + BC（输出端不引入反相器，6 分）</div>
+      <p>静态 CMOS 天然实现反相逻辑，若要在<strong>输出端省去反相器</strong>直接输出正逻辑 <span class="math">F</span>，需先对 <span class="math">F</span> 进行双重取反并运用德摩根定律化出最外层单重取反形式（见教材 §7.2 图 7-2、例 7-4/7-5）：</p>
+      <div class="math-block">
+        F = A + BC
+        = <span class="ov"><span class="ov">A + BC</span></span>
+        = <span class="ov"><span class="ov">A</span> · <span class="ov">BC</span></span>
+        = <span class="ans-hi"><span class="ov"><span class="ov">A</span> · (<span class="ov">B</span> + <span class="ov">C</span>)</span></span>
+      </div>
+      <ul class="step-list">
+        <li><strong>NMOS 下拉网络（PDN，3 管）</strong>：直接对应外层取反号内部的 <span class="math"><span class="ov">A</span> · (<span class="ov">B</span> + <span class="ov">C</span>)</span> —— 管 <span class="math"><span class="ov">A</span></span> 与并联组合 <span class="math">(<span class="ov">B</span> ∥ <span class="ov">C</span>)</span> <strong>串联</strong>。</li>
+        <li><strong>PMOS 上拉网络（PUN，3 管）</strong>：与 PDN 拓扑<strong>串并对偶</strong> —— 管 <span class="math"><span class="ov">A</span></span> 与串联组合 <span class="math">(<span class="ov">B</span> 串 <span class="ov">C</span>)</span> <strong>并联</strong>。</li>
+        <li><strong>输入极性说明（教材 §7.2 p.119）</strong>：德摩根综合直接利用前级或触发器自带的互补信号 <span class="math"><span class="ov">A</span>, <span class="ov">B</span>, <span class="ov">C</span></span> 驱动各管栅极，从而省去输出级反相器、减小门延时（全门仅需 <strong>6 只 MOS 管</strong>）。</li>
+      </ul>
+
+      <div class="fig-box">
+        <svg viewBox="0 0 736 412" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第16题德摩根等价6管CMOS电路与最坏条件尺寸图">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+<rect x="16" y="46" width="360" height="152" rx="10" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.4" stroke-dasharray="5,3"/><rect x="16" y="218" width="360" height="154" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.4" stroke-dasharray="5,3"/><text x="364" y="65" font-size="11" fill="#6d28d9" text-anchor="end" font-weight="700">PUN: Ā ∥ (B̄ 串 C̄)</text><text x="364" y="360" font-size="11" fill="#1d4ed8" text-anchor="end" font-weight="700">PDN: Ā 串 (B̄ ∥ C̄)</text><line x1="165" y1="28" x2="195" y2="28" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/><text x="180" y="21" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">V<tspan dy='3' font-size='9.5'>DD</tspan></text><line x1="120" y1="28" x2="250" y2="28" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><circle cx="180" cy="28" r="3.2" fill="#1e293b"/><line x1="120" y1="28" x2="120" y2="100" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="120,100 120,111 107,111 107,133 120,133 120,144" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="102" y1="111" x2="102" y2="133" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><circle cx="97.8" cy="122" r="3.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><line x1="94.0" y1="122" x2="84.0" y2="122" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="79.0" y="126.5" font-size="13" fill="#7c3aed" text-anchor="end" font-weight="700">A</text><line x1="69.66" y1="115.32" x2="78.5" y2="115.32" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round"/><text x="129" y="126" font-size="11" fill="#6d28d9" text-anchor="start" font-weight="700">W/L = 3</text><line x1="120" y1="144" x2="120" y2="208" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="250" y1="28" x2="250" y2="66" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="250,66 250,77 237,77 237,99 250,99 250,110" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="232" y1="77" x2="232" y2="99" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><circle cx="227.8" cy="88" r="3.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><line x1="224.0" y1="88" x2="214.0" y2="88" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="209.0" y="92.5" font-size="13" fill="#7c3aed" text-anchor="end" font-weight="700">B</text><line x1="199.66" y1="81.32" x2="208.5" y2="81.32" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round"/><text x="259" y="92" font-size="11" fill="#6d28d9" text-anchor="start" font-weight="700">W/L = 6</text><line x1="250" y1="110" x2="250" y2="134" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="250,134 250,145 237,145 237,167 250,167 250,178" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="232" y1="145" x2="232" y2="167" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><circle cx="227.8" cy="156" r="3.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><line x1="224.0" y1="156" x2="214.0" y2="156" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="209.0" y="160.5" font-size="13" fill="#7c3aed" text-anchor="end" font-weight="700">C</text><line x1="199.66" y1="149.32" x2="208.5" y2="149.32" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round"/><text x="259" y="160" font-size="11" fill="#6d28d9" text-anchor="start" font-weight="700">W/L = 6</text><line x1="250" y1="178" x2="250" y2="208" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="120" y1="208" x2="396" y2="208" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><circle cx="185" cy="208" r="3.2" fill="#1e293b"/><circle cx="250" cy="208" r="3.2" fill="#1e293b"/><circle cx="396" cy="208" r="4.2" fill="#ffffff" stroke="#1e293b" stroke-width="2.0"/><text x="408" y="213" font-size="14.5" fill="#0f172a" text-anchor="start" font-weight="800">F = A + BC</text><line x1="185" y1="208" x2="185" y2="232" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="185,232 185,243 172,243 172,265 185,265 185,276" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="167" y1="243" x2="167" y2="265" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><line x1="167" y1="254" x2="153.0" y2="254" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="148.0" y="258.5" font-size="13" fill="#1d4ed8" text-anchor="end" font-weight="700">A</text><line x1="138.66" y1="247.32" x2="147.5" y2="247.32" stroke="#1d4ed8" stroke-width="1.4" stroke-linecap="round"/><text x="194" y="258" font-size="11" fill="#1d4ed8" text-anchor="start" font-weight="700">W/L = 2</text><line x1="185" y1="276" x2="185" y2="290" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><circle cx="185" cy="290" r="3.2" fill="#1e293b"/><line x1="120" y1="290" x2="250" y2="290" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="120" y1="290" x2="120" y2="300" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="120,300 120,311 107,311 107,333 120,333 120,344" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="102" y1="311" x2="102" y2="333" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><line x1="102" y1="322" x2="88.0" y2="322" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="83.0" y="326.5" font-size="13" fill="#1d4ed8" text-anchor="end" font-weight="700">B</text><line x1="73.66" y1="315.32" x2="82.5" y2="315.32" stroke="#1d4ed8" stroke-width="1.4" stroke-linecap="round"/><text x="129" y="326" font-size="11" fill="#1d4ed8" text-anchor="start" font-weight="700">W/L = 2</text><line x1="120" y1="344" x2="120" y2="358" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="250" y1="290" x2="250" y2="300" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="250,300 250,311 237,311 237,333 250,333 250,344" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="232" y1="311" x2="232" y2="333" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><line x1="232" y1="322" x2="218.0" y2="322" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="213.0" y="326.5" font-size="13" fill="#1d4ed8" text-anchor="end" font-weight="700">C</text><line x1="203.66" y1="315.32" x2="212.5" y2="315.32" stroke="#1d4ed8" stroke-width="1.4" stroke-linecap="round"/><text x="259" y="326" font-size="11" fill="#1d4ed8" text-anchor="start" font-weight="700">W/L = 2</text><line x1="250" y1="344" x2="250" y2="358" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="120" y1="358" x2="250" y2="358" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><circle cx="185" cy="358" r="3.2" fill="#1e293b"/><line x1="185" y1="358" x2="185" y2="382" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="185" y1="382" x2="185" y2="391" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="172" y1="391" x2="198" y2="391" stroke="#1e293b" stroke-width="2.0" stroke-linecap="round"/><line x1="177" y1="396" x2="193" y2="396" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="181.5" y1="401" x2="188.5" y2="401" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><rect x="496" y="46" width="224" height="326" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/><text x="608" y="70" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="800">参考对称反相器（3 : 1）</text><line x1="581" y1="98" x2="611" y2="98" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/><text x="596" y="91" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">V<tspan dy='3' font-size='9.5'>DD</tspan></text><line x1="596" y1="98" x2="596" y2="114" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="596,114 596,125 583,125 583,147 596,147 596,158" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="578" y1="125" x2="578" y2="147" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><circle cx="573.8" cy="136" r="3.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><line x1="570.0" y1="136" x2="560.0" y2="136" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="605" y="140" font-size="11" fill="#6d28d9" text-anchor="start" font-weight="700">(W/L)p = 3</text><line x1="596" y1="158" x2="596" y2="200" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><circle cx="596" cy="179" r="3.2" fill="#1e293b"/><line x1="596" y1="179" x2="646" y2="179" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><circle cx="646" cy="179" r="3.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><text x="656" y="183" font-size="11.5" fill="#0f172a" text-anchor="start" font-weight="700">Out</text><polyline points="596,200 596,211 583,211 583,233 596,233 596,244" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="578" y1="211" x2="578" y2="233" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><line x1="578" y1="222" x2="564.0" y2="222" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="605" y="226" font-size="11" fill="#1d4ed8" text-anchor="start" font-weight="700">(W/L)n = 1</text><line x1="596" y1="244" x2="596" y2="258" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="596" y1="258" x2="596" y2="267" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="583" y1="267" x2="609" y2="267" stroke="#1e293b" stroke-width="2.0" stroke-linecap="round"/><line x1="588" y1="272" x2="604" y2="272" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="592.5" y1="277" x2="599.5" y2="277" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><polyline points="560,136 546,136 546,222 564,222" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="546" cy="179" r="3.2" fill="#1e293b"/><line x1="524" y1="179" x2="546" y2="179" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="520" y="183" font-size="11.5" fill="#0f172a" text-anchor="end" font-weight="700">In</text><rect x="510" y="290" width="196" height="70" rx="8" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.4"/><text x="608" y="310" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="800">最坏路径尺寸配置结果</text><text x="608" y="330" font-size="11.5" fill="#6d28d9" text-anchor="middle" font-weight="700">PMOS：Ā=3，B̄=6，C̄=6</text><text x="608" y="350" font-size="11.5" fill="#1d4ed8" text-anchor="middle" font-weight="700">NMOS：Ā=2，B̄=2，C̄=2</text>
+</svg>
+        <div class="fig-cap">图 4：第 16 题(i) 德摩根等价 6 管静态 CMOS 完整电路图与 (iii) 最坏条件尺寸配置</div>
+      </div>
+
+      <p><strong>逻辑功能快速自检</strong>：PMOS 低电平导通、NMOS 高电平导通——
+        ① 若 <span class="math">A=1</span>（<span class="math"><span class="ov">A</span>=0</span>），PUN 左侧 <span class="math"><span class="ov">A</span></span> 管导通且 PDN 顶部 <span class="math"><span class="ov">A</span></span> 管截止 <span class="math">⇒ F=1</span>；
+        ② 若 <span class="math">B=C=1</span>（<span class="math"><span class="ov">B</span>=<span class="ov">C</span>=0</span>），PUN 右侧 <span class="math"><span class="ov">B</span>, <span class="ov">C</span></span> 串联导通且 PDN 底部并联双管均截止 <span class="math">⇒ F=1</span>；
+        ③ 其余情况（<span class="math">A=0</span> 且 <span class="math">B,C</span> 至少一者为 0），PUN 全断、PDN 导通 <span class="math">⇒ F=0</span>。严格等价于 <span class="math">F = A + BC</span>！</p>
+
+      <div class="subq-title">(ii) 使用多米诺（Domino）晶体管逻辑门实现 F = A + BC（6 分）</div>
+      <p>本题为教材 <strong>例 7-7（p.124–125）原题</strong>！多米诺逻辑由“<strong>动态 NMOS 求值级 + 弱反馈 PMOS 锁存管 + 静态输出反相器</strong>”三部分组成，因输出端静态反相器抵消了动态级的取反，故动态 NMOS 逻辑模块直接按正函数 <span class="math">F = A + BC</span> 搭建（即 <strong><span class="math">A</span> 与 <span class="math">(B 串 C)</span> 并联</strong>）。</p>
+      <p style="color:#b91c1c;font-size:14.2px;"><strong>⚠ 严格遵守卷首注意事项（1）</strong>：考场作图时务必将输出端的静态反相器<strong>完整展开为 1 只 PMOS + 1 只 NMOS 晶体管</strong>，不可仅画三角形逻辑符号！完整电路共 <strong>8 只 MOS 管</strong>（含弱反馈 PMOS 锁存管，若省略锁存管则为 7 管，按教材例 7-7 强烈建议画出弱反馈管并注明功能）：</p>
+
+      <div class="fig-box">
+        <svg viewBox="0 0 792 438" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第16题(ii)多米诺CMOS逻辑门8管完整晶体管电路图">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+<rect x="18" y="14" width="384" height="412" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5,3"/><text x="210" y="34" font-size="11.5" fill="#475569" text-anchor="middle" font-weight="800">动态求值级（动态节点输出 F̄ = (A+BC)̄）</text><rect x="426" y="108" width="250" height="266" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" stroke-dasharray="5,3"/><text x="551" y="128" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="800">静态 CMOS 反相器（展开 2 管）</text><line x1="209" y1="62" x2="239" y2="62" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/><text x="224" y="55" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">V<tspan dy='3' font-size='9.5'>DD</tspan></text><line x1="146" y1="62" x2="314" y2="62" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><circle cx="224" cy="62" r="3.2" fill="#1e293b"/><line x1="146" y1="62" x2="146" y2="100" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="146,100 146,111 133,111 133,133 146,133 146,144" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="128" y1="111" x2="128" y2="133" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><circle cx="123.8" cy="122" r="3.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><line x1="120.0" y1="122" x2="110.0" y2="122" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="155" y="126" font-size="11" fill="#6d28d9" text-anchor="start" font-weight="700">Mp(预充)</text><line x1="146" y1="144" x2="146" y2="182" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="314" y1="62" x2="314" y2="100" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="314,100 314,111 327,111 327,133 314,133 314,144" stroke="#b45309" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="332" y1="111" x2="332" y2="133" stroke="#b45309" stroke-width="2.1" stroke-linecap="round"/><circle cx="336.2" cy="122" r="3.6" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/><line x1="340.0" y1="122" x2="350.0" y2="122" stroke="#b45309" stroke-width="1.8" stroke-linecap="round"/><text x="305" y="126" font-size="11" fill="#b45309" text-anchor="end" font-weight="700">弱反馈管</text><line x1="314" y1="144" x2="314" y2="182" stroke="#b45309" stroke-width="1.8" stroke-linecap="round"/><line x1="146" y1="182" x2="480" y2="182" stroke="#dc2626" stroke-width="2.3" stroke-linecap="round"/><circle cx="224" cy="182" r="3.2" fill="#dc2626"/><circle cx="314" cy="182" r="3.2" fill="#dc2626"/><text x="412" y="172" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="700">动态节点</text><text x="412" y="200" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700">F</text><line x1="407.58" y1="188.82" x2="416.42" y2="188.82" stroke="#dc2626" stroke-width="1.4" stroke-linecap="round"/><line x1="224" y1="182" x2="224" y2="202" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><circle cx="224" cy="202" r="3.2" fill="#1e293b"/><line x1="164" y1="202" x2="286" y2="202" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="164" y1="202" x2="164" y2="240" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="164,240 164,251 151,251 151,273 164,273 164,284" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="146" y1="251" x2="146" y2="273" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><line x1="146" y1="262" x2="132.0" y2="262" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="127.0" y="266.5" font-size="13" fill="#1d4ed8" text-anchor="end" font-weight="700">A</text><line x1="164" y1="284" x2="164" y2="330" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="286" y1="202" x2="286" y2="212" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="286,212 286,223 273,223 273,245 286,245 286,256" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="268" y1="223" x2="268" y2="245" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><line x1="268" y1="234" x2="254.0" y2="234" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="249.0" y="238.5" font-size="13" fill="#1d4ed8" text-anchor="end" font-weight="700">B</text><line x1="286" y1="256" x2="286" y2="272" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="286,272 286,283 273,283 273,305 286,305 286,316" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="268" y1="283" x2="268" y2="305" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><line x1="268" y1="294" x2="254.0" y2="294" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="249.0" y="298.5" font-size="13" fill="#1d4ed8" text-anchor="end" font-weight="700">C</text><line x1="286" y1="316" x2="286" y2="330" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="164" y1="330" x2="286" y2="330" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><circle cx="224" cy="330" r="3.2" fill="#1e293b"/><line x1="224" y1="330" x2="224" y2="342" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="224,342 224,353 211,353 211,375 224,375 224,386" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="206" y1="353" x2="206" y2="375" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><line x1="206" y1="364" x2="192.0" y2="364" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="233" y="368" font-size="11" fill="#1d4ed8" text-anchor="start" font-weight="700">Me(求值)</text><line x1="224" y1="386" x2="224" y2="400" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="224" y1="400" x2="224" y2="409" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="211" y1="409" x2="237" y2="409" stroke="#1e293b" stroke-width="2.0" stroke-linecap="round"/><line x1="216" y1="414" x2="232" y2="414" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="220.5" y1="419" x2="227.5" y2="419" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><polyline points="110,122 66,122 66,364 192,364" stroke="#7c3aed" fill="none" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><circle cx="66" cy="240" r="3.2" fill="#7c3aed"/><line x1="38" y1="240" x2="66" y2="240" stroke="#7c3aed" stroke-width="2.1" stroke-linecap="round"/><text x="34" y="244.5" font-size="13.5" fill="#7c3aed" text-anchor="end" font-weight="800">Clk</text><line x1="535" y1="162" x2="565" y2="162" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/><text x="550" y="155" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">V<tspan dy='3' font-size='9.5'>DD</tspan></text><line x1="550" y1="162" x2="550" y2="178" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="550,178 550,189 537,189 537,211 550,211 550,222" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="532" y1="189" x2="532" y2="211" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><circle cx="527.8" cy="200" r="3.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><line x1="524.0" y1="200" x2="514.0" y2="200" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="559" y="204" font-size="11" fill="#6d28d9" text-anchor="start" font-weight="700">PMOS</text><line x1="550" y1="222" x2="550" y2="268" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="550,268 550,279 537,279 537,301 550,301 550,312" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="532" y1="279" x2="532" y2="301" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><line x1="532" y1="290" x2="518.0" y2="290" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="559" y="294" font-size="11" fill="#1d4ed8" text-anchor="start" font-weight="700">NMOS</text><line x1="550" y1="312" x2="550" y2="336" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="550" y1="336" x2="550" y2="345" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="537" y1="345" x2="563" y2="345" stroke="#1e293b" stroke-width="2.0" stroke-linecap="round"/><line x1="542" y1="350" x2="558" y2="350" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="546.5" y1="355" x2="553.5" y2="355" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><polyline points="480,182 480,290 518,290" stroke="#dc2626" fill="none" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/><line x1="480" y1="200" x2="514" y2="200" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round"/><circle cx="480" cy="200" r="3.2" fill="#dc2626"/><circle cx="550" cy="245" r="3.2" fill="#1e293b"/><line x1="550" y1="245" x2="700" y2="245" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/><circle cx="700" cy="245" r="4.2" fill="#ffffff" stroke="#15803d" stroke-width="2.0"/><text x="710" y="250" font-size="14" fill="#15803d" text-anchor="start" font-weight="800">F = A + BC</text><circle cx="648" cy="245" r="3.2" fill="#b45309"/><polyline points="648,245 648,86 370,86 370,122 350,122" stroke="#b45309" fill="none" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,3"/><text x="535" y="76" font-size="10.8" fill="#b45309" text-anchor="middle" font-weight="700">正反馈回至弱 PMOS 锁存管（抑制电荷共享与漏电）</text>
+</svg>
+        <div class="fig-cap">图 5：第 16 题(ii) 多米诺 CMOS 逻辑门完整 8 管晶体管电路图（对应教材例 7-7）</div>
+      </div>
+
+      <ul class="step-list">
+        <li><strong>预充电阶段（<span class="math">Clk = 0</span>）</strong>：预充管 <span class="math">M<sub>p</sub></span> 导通、底部求值管 <span class="math">M<sub>e</sub></span> 截止，内部动态节点 <span class="math"><span class="ov">F</span></span> 预充至 <span class="math">V<sub>DD</sub></span>，经静态反相器使输出强制为 <strong><span class="math">F = 0</span></strong>（同时反馈开启弱 PMOS 锁存管维持高电平，并使下级多米诺输入自然归零，杜绝级联误求值）。</li>
+        <li><strong>求值阶段（<span class="math">Clk = 1</span>）</strong>：<span class="math">M<sub>p</sub></span> 截止、<span class="math">M<sub>e</sub></span> 导通。当 <span class="math">A=1</span> 或 <span class="math">B=C=1</span> 时，动态节点 <span class="math"><span class="ov">F</span></span> 经 NMOS 逻辑块迅速放电至 0，经反相器使输出由 0 跳变为 <strong><span class="math">F = 1</span></strong>（同时关断弱锁存管）；否则 <span class="math"><span class="ov">F</span></span> 在弱锁存管保护下保持为 1，输出维持 <strong><span class="math">F = 0</span></strong>。</li>
+      </ul>
+
+      <div class="subq-title">(iii) 基于 (i) 德摩根电路的最坏条件等效宽长比尺寸设计（4 分）</div>
+      <p>目标：使电路在<strong>最坏上拉</strong>（仅一条上拉支路导通）和<strong>最坏下拉</strong>（仅一条下拉支路导通）时的等效宽长比，分别匹配参考对称反相器的 <strong><span class="math">(W/L)<sub>p,ref</sub> = 3</span></strong> 与 <strong><span class="math">(W/L)<sub>n,ref</sub> = 1</span></strong>。</p>
+      <ol class="step-list">
+        <li><strong>上拉网络 PUN（<span class="math"><span class="ov">A</span> ∥ (<span class="ov">B</span> 串 <span class="ov">C</span>)</span>）</strong>：
+          <ul>
+            <li>左侧支路（仅单管 <span class="math"><span class="ov">A</span></span> 导通上拉，串联数 = 1）：
+              <span class="math">(W/L)<sub>p,<span class="ov">A</span></sub> = 1 × 3 = <span class="ans-hi">3</span></span>；</li>
+            <li>右侧支路（<span class="math"><span class="ov">B</span>, <span class="ov">C</span></span> 两管串联共同上拉，串联数 = 2）：由串联等效规则 <span class="math"><span class="frac"><span class="num">1</span><span class="den">(W/L)<sub>p,<span class="ov">B</span></sub></span></span> + <span class="frac"><span class="num">1</span><span class="den">(W/L)<sub>p,<span class="ov">C</span></sub></span></span> = <span class="frac"><span class="num">1</span><span class="den">3</span></span></span>，取两管等宽：
+              <span class="math">(W/L)<sub>p,<span class="ov">B</span></sub> = (W/L)<sub>p,<span class="ov">C</span></sub> = 2 × 3 = <span class="ans-hi">6</span></span>。</li>
+          </ul>
+        </li>
+        <li><strong>下拉网络 PDN（<span class="math"><span class="ov">A</span> 串 (<span class="ov">B</span> ∥ <span class="ov">C</span>)</span>）</strong>：
+          <ul>
+            <li>最坏下拉发生在顶部管 <span class="math"><span class="ov">A</span></span> 仅与底部并联双管之一（<span class="math"><span class="ov">B</span></span> 或 <span class="math"><span class="ov">C</span></span> 单独导通）组成 <strong>2 管串联</strong>通路；由串联等效规则 <span class="math"><span class="frac"><span class="num">1</span><span class="den">(W/L)<sub>n,<span class="ov">A</span></sub></span></span> + <span class="frac"><span class="num">1</span><span class="den">(W/L)<sub>n,<span class="ov">B/C</span></sub></span></span> = <span class="frac"><span class="num">1</span><span class="den">1</span></span></span>，取等宽：
+              <span class="math">(W/L)<sub>n,<span class="ov">A</span></sub> = (W/L)<sub>n,<span class="ov">B</span></sub> = (W/L)<sub>n,<span class="ov">C</span></sub> = 2 × 1 = <span class="ans-hi">2</span></span>。</li>
+          </ul>
+        </li>
+      </ol>
+      <table class="tbl">
+        <thead><tr><th>所属网络</th><th>晶体管（栅极信号）</th><th>最坏路径串联管数</th><th>计算式</th><th>最终宽长比 <span class="math">W/L</span></th></tr></thead>
+        <tbody>
+          <tr><td rowspan="2"><strong>PMOS 上拉网络 (PUN)</strong><br/>目标等效 <span class="math">(W/L)<sub>p</sub> = 3</span></td><td>PMOS（<span class="math"><span class="ov">A</span></span>）</td><td>1</td><td><span class="math">1 × 3</span></td><td><strong>3</strong></td></tr>
+          <tr><td>PMOS（<span class="math"><span class="ov">B</span></span>）、PMOS（<span class="math"><span class="ov">C</span></span>）</td><td>2</td><td><span class="math">2 × 3</span></td><td><strong>6，6</strong></td></tr>
+          <tr class="ok-row"><td><strong>NMOS 下拉网络 (PDN)</strong><br/>目标等效 <span class="math">(W/L)<sub>n</sub> = 1</span></td><td>NMOS（<span class="math"><span class="ov">A</span></span>）、NMOS（<span class="math"><span class="ov">B</span></span>）、NMOS（<span class="math"><span class="ov">C</span></span>）</td><td>2</td><td><span class="math">2 × 1</span></td><td><strong>2，2，2</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <!-- ========================================================= -->
+  <!-- 四、计算分析题 -->
+  <!-- ========================================================= -->
+  <div class="sec-header" id="sec4">
+    <h2>四、计算分析题（本大题共 3 小题，每小题 10 分）</h2>
+    <span class="sec-pts">共 30 分</span>
+  </div>
+
+  <!-- Q17 -->
+  <article class="q-card" id="q17">
+    <div class="q-head">
+      <h3 class="q-title">17. 一根金属线的尺寸如右图所示（厚 <span class="math">t = 0.5 μm</span>，宽 <span class="math">w = 0.25 μm</span>，长 <span class="math">l = 50 μm</span>），求：<br/>
+      (i)（6 分）假设导线分别是由 (a) 铝、(b) 钨制成，分别求解和比较电阻；<br/>
+      (ii)（4 分）若该导线是铜制的，请利用方块电阻计算该导线的电阻。<br/>
+      （已知 20°C 时，<span class="math">ρ<sub>Al</sub> = 2.82 μΩ·cm</span>，<span class="math">ρ<sub>Cu</sub> = 1.72 μΩ·cm</span>，<span class="math">ρ<sub>W</sub> = 5.60 μΩ·cm</span>）</h3>
+      <span class="q-badge">10 分 · 第4章 例 4-1 &amp; 4-3</span>
+    </div>
+    <div class="fig-box">
+      <svg viewBox="0 0 680 246" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第17题金属互连线尺寸与方块电阻示意图">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+<rect x="10" y="10" width="660" height="226" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/><text x="340" y="32" font-size="12.5" fill="#0f172a" text-anchor="middle" font-weight="800">第 17 题（教材例 4-1 &amp; 例 4-3）：金属互连线几何尺寸与方块电阻划分示意图</text><polygon points="116,124 301,62 359,62 174,124" fill="#dbeafe" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/><polygon points="174,124 359,62 359,128 174,190" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/><rect x="116" y="124" width="58" height="66" fill="#3b82f6" fill-opacity="0.72" stroke="#1e293b" stroke-width="2.0"/><text x="145.0" y="161.0" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="800">A</text><line x1="134.5" y1="117.8" x2="192.5" y2="117.8" stroke="#1d4ed8" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="3,2"/><line x1="153.0" y1="111.6" x2="211.0" y2="111.6" stroke="#1d4ed8" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="3,2"/><line x1="171.5" y1="105.4" x2="229.5" y2="105.4" stroke="#1d4ed8" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="3,2"/><line x1="190.0" y1="99.2" x2="248.0" y2="99.2" stroke="#1d4ed8" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="3,2"/><line x1="264.0" y1="74.4" x2="322.0" y2="74.4" stroke="#1d4ed8" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="3,2"/><line x1="282.5" y1="68.19999999999999" x2="340.5" y2="68.19999999999999" stroke="#1d4ed8" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="3,2"/><rect x="114" y="52" width="184" height="22" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.1"/><text x="206" y="67" font-size="10.8" fill="#1d4ed8" text-anchor="middle" font-weight="700">共 N = l / w = 200 个正方形方块</text><line x1="206" y1="74" x2="218" y2="92" stroke="#1d4ed8" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3,2" marker-end="url(#arr-blue)"/><line x1="98" y1="124" x2="98" y2="190" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-red)" marker-start="url(#arr-red)"/><text x="92" y="161.0" font-size="12" fill="#dc2626" text-anchor="end" font-weight="800">t = 0.5 μm</text><line x1="116" y1="204" x2="174" y2="204" stroke="#1d4ed8" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-blue)" marker-start="url(#arr-blue)"/><text x="145.0" y="222" font-size="12" fill="#1d4ed8" text-anchor="middle" font-weight="800">w = 0.25 μm</text><line x1="188" y1="196" x2="373" y2="134" stroke="#15803d" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-green)" marker-start="url(#arr-green)"/><text x="301.75" y="175.9" font-size="12.5" fill="#15803d" text-anchor="start" font-weight="800">l = 50 μm</text><rect x="428" y="52" width="224" height="166" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/><text x="540" y="74" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="800">三种金属电阻速览（20°C）</text><line x1="442" y1="82" x2="638" y2="82" stroke="#e2e8f0" stroke-width="1.4" stroke-linecap="round"/><text x="444" y="106" font-size="12" fill="#b91c1c" text-anchor="start" font-weight="700">钨 (W)：  R = 22.40 Ω</text><text x="444" y="130" font-size="12" fill="#1d4ed8" text-anchor="start" font-weight="700">铝 (Al)： R = 11.28 Ω</text><text x="444" y="154" font-size="12" fill="#15803d" text-anchor="start" font-weight="800">铜 (Cu)： R =  6.88 Ω</text><line x1="442" y1="166" x2="638" y2="166" stroke="#e2e8f0" stroke-width="1.4" stroke-linecap="round"/><text x="540" y="186" font-size="11.5" fill="#0f766e" text-anchor="middle" font-weight="700">铜方块电阻 R□ = 34.4 mΩ/□</text><text x="540" y="206" font-size="11.5" fill="#475569" text-anchor="middle" font-weight="700">RW / RAl ≈ 1.99 倍</text>
+</svg>
+      <div class="fig-cap">图 6：第 17 题金属互连线尺寸标注、方块数划分与三种金属电阻对比</div>
+    </div>
+    <div class="ans-bar">
+      <span class="ans-label">参考答案</span>
+      <span class="ans-text">(i) <span class="math">R<sub>Al</sub> = 11.28 Ω</span>，<span class="math">R<sub>W</sub> = 22.40 Ω</span>（钨约为铝的 1.99 倍）；(ii) <span class="math">R<sub>□,Cu</sub> = 34.4 mΩ/□</span>，<span class="math">R<sub>Cu</sub> = 6.88 Ω</span></span>
+      <span class="src-tag">来源：教材 例 4-1 (p.62) + 例 4-3 (p.63–64)</span>
+    </div>
+
+    <div class="solution">
+      <p><strong>单位换算要点（防算错 10 的幂次！）</strong>：<span class="math">1 cm = 10<sup>4</sup> μm</span>，故 <span class="math">1 μΩ·cm = 10<sup>−6</sup> Ω × 10<sup>4</sup> μm = 10<sup>−2</sup> Ω·μm</span>（或按教材书写，直接乘以换算因子 <span class="math"><span class="frac"><span class="num">10<sup>4</sup> μm</span><span class="den">cm</span></span></span>，将 <span class="math">μΩ</span> 中的 <span class="math">10<sup>−6</sup></span> 与 <span class="math">10<sup>4</sup></span> 合并为 <span class="math">10<sup>−2</sup></span>）。</p>
+
+      <div class="subq-title">(i) 分别求解铝导线、钨导线电阻并比较（6 分）</div>
+      <p>由互连线电阻定义式 <span class="math">R = ρ <span class="frac"><span class="num">l</span><span class="den">w · t</span></span></span>，导线横截面积 <span class="math">A = w · t = 0.25 μm × 0.5 μm = 0.125 μm<sup>2</sup></span>，几何比值 <span class="math"><span class="frac"><span class="num">l</span><span class="den">w · t</span></span> = <span class="frac"><span class="num">50 μm</span><span class="den">0.125 μm<sup>2</sup></span></span> = 400 μm<sup>−1</sup></span>：</p>
+      <div class="math-block">
+        (a) 铝导线：R<sub>Al</sub> = ρ<sub>Al</sub> · <span class="frac"><span class="num">l</span><span class="den">w · t</span></span>
+        = 2.82 μΩ·cm × <span class="frac"><span class="num">50 μm</span><span class="den">0.25 μm × 0.5 μm</span></span> × <span class="frac"><span class="num">10<sup>4</sup> μm</span><span class="den">cm</span></span>
+        = 2.82 × 10<sup>−2</sup> × 400 Ω = <span class="ans-hi">11.28 Ω</span><br/>
+        (b) 钨导线：R<sub>W</sub> = ρ<sub>W</sub> · <span class="frac"><span class="num">l</span><span class="den">w · t</span></span>
+        = 5.60 μΩ·cm × <span class="frac"><span class="num">50 μm</span><span class="den">0.25 μm × 0.5 μm</span></span> × <span class="frac"><span class="num">10<sup>4</sup> μm</span><span class="den">cm</span></span>
+        = 5.60 × 10<sup>−2</sup> × 400 Ω = <span class="ans-hi">22.40 Ω</span>
+      </div>
+      <p><strong>比较结论</strong>：相同几何尺寸下，<strong>钨导线电阻显著大于铝导线电阻</strong>，其比值为 <span class="math"><span class="frac"><span class="num">R<sub>W</sub></span><span class="den">R<sub>Al</sub></span></span> = <span class="frac"><span class="num">22.40</span><span class="den">11.28</span></span> = <span class="frac"><span class="num">5.60</span><span class="den">2.82</span></span> ≈ <strong>1.99 倍</strong></span>（约差 2 倍，钨比铝高出 <span class="math">11.12 Ω</span>）。因此在集成电路中，钨通常只用于短距接触孔/通孔与底层局部互连，而不宜用于长信号线，以免引入过大的 RC 延时。</p>
+
+      <div class="subq-title">(ii) 利用方块电阻计算铜导线电阻（4 分）</div>
+      <ol class="step-list">
+        <li><strong>求铜薄膜的方块电阻（薄膜电阻）<span class="math">R<sub>□,Cu</sub></span></strong>：
+          <div class="math-block">
+            R<sub>□,Cu</sub> = <span class="frac"><span class="num">ρ<sub>Cu</sub></span><span class="den">t</span></span>
+            = <span class="frac"><span class="num">1.72 μΩ·cm</span><span class="den">0.5 μm</span></span> × <span class="frac"><span class="num">10<sup>4</sup> μm</span><span class="den">cm</span></span>
+            = 0.0344 Ω/□ = <strong>34.4 mΩ/□</strong>
+          </div>
+        </li>
+        <li><strong>求导线的正方形方块数 <span class="math">N</span></strong>：
+          <div class="math-block">
+            N = <span class="frac"><span class="num">l</span><span class="den">w</span></span>
+            = <span class="frac"><span class="num">50 μm</span><span class="den">0.25 μm</span></span> = <strong>200（方块）</strong>
+          </div>
+        </li>
+        <li><strong>求铜导线总电阻 <span class="math">R<sub>Cu</sub></span></strong>：
+          <div class="math-block">
+            R<sub>Cu</sub> = R<sub>□,Cu</sub> × N
+            = 34.4 mΩ/□ × 200 = 6880 mΩ = <span class="ans-hi">6.88 Ω</span>
+          </div>
+        </li>
+      </ol>
+      <p style="font-size:14px;color:#475569;"><em>（对比验证：用定义式直接算 <span class="math">1.72 × 10<sup>−2</sup> × 400 = 6.88 Ω</span>，完全一致！铜电阻仅为铝的 61%、钨的 31%，这是深亚微米工艺全面转向铜互连的直接原因。）</em></p>
+    </div>
+  </article>
+
+  <!-- Q18 -->
+  <article class="q-card" id="q18">
+    <div class="q-head">
+      <h3 class="q-title">18. 对于如下图所示的基本动态逻辑电路，已知 <span class="math">V<sub>DD</sub> = 1.5 V</span>，<span class="math">V<sub>tn</sub> = 0.4 V</span>，<span class="math">C<sub>L</sub> = 150 fF</span>，<span class="math">C<sub>1</sub> = 25 fF</span>，<span class="math">C<sub>2</sub> = 50 fF</span>。<br/>
+      (i)（3 分）写出此电路实现的布尔表达式；<br/>
+      (ii)（7 分）假设该电路已经预充电，最上边的晶体管 <span class="math">M<sub>1</sub></span> 导通，此时该电路会出现什么现象？计算该现象发生后的输出电压终值。</h3>
+      <span class="q-badge">10 分 · 第7章 例 7-6 原题</span>
+    </div>
+    <div class="ans-bar">
+      <span class="ans-label">参考答案</span>
+      <span class="ans-text">(i) <span class="math">V<sub>o</sub> = <span class="ov">M<sub>1</sub> · M<sub>2</sub> · M<sub>3</sub></span></span>（三输入与非门）；　(ii) <strong>电荷共享（Charge Sharing）</strong>；输出电压终值 <span class="math">V<sub>o,final</sub> ≈ 1.317 V</span>（或 <span class="math">1.32 V</span>）</span>
+      <span class="src-tag">来源：教材 §7.3.2 例 7-6 (p.122) 原题！</span>
+    </div>
+
+    <div class="solution">
+      <div class="subq-title">(i) 写出此电路实现的布尔表达式（3 分）</div>
+      <p>在动态 CMOS 逻辑门中，预充电阶段（<span class="math">Clk = 0</span>）输出 <span class="math">V<sub>o</sub></span> 被预充为高电平 1；求值阶段（<span class="math">Clk = 1</span>）顶部预充 PMOS 截止、底部求值 NMOS 导通，当且仅当中间串联的三只逻辑 NMOS 晶体管 <strong><span class="math">M<sub>1</sub>, M<sub>2</sub>, M<sub>3</sub></span> 全部导通</strong>时，输出节点才通过下拉通路放电至低电平 0（自带外层取反）。因此该电路为<strong>动态三输入“与非”门（3-NAND）</strong>，布尔表达式为：</p>
+      <div class="math-block">
+        <span class="ans-hi">V<sub>o</sub> = <span class="ov">M<sub>1</sub> · M<sub>2</sub> · M<sub>3</sub></span></span>
+        &nbsp;（若记三个输入信号为 A, B, C，亦可写作 <span class="math">V<sub>o</sub> = <span class="ov">ABC</span></span>）
+      </div>
+
+      <div class="subq-title">(ii) 现象判断与输出电压终值计算（7 分）</div>
+      <p><strong>1. 出现的现象</strong>：<strong>电荷共享（Charge Sharing）现象</strong>。预充电结束后进入求值阶段（<span class="math">Clk = 1</span>），虽然 <span class="math">M<sub>2</sub>, M<sub>3</sub></span> 截止、输出到地无直流通路（理想输出应维持高电平 1.5 V），但由于最上方的 <span class="math">M<sub>1</sub></span> 导通，输出节点负载电容 <span class="math">C<sub>L</sub></span> 与原本电压为 0 V 的内部寄生电容 <span class="math">C<sub>1</sub></span> 连通，发生电荷重分配，致使输出高电平跌落、噪声容限恶化（严重时可引发逻辑误判）。</p>
+
+      <div class="fig-box">
+        <svg viewBox="0 0 752 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第18题动态三输入与非门电荷共享与M1提前截止分析图">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+<rect x="14" y="12" width="376" height="396" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/><text x="202" y="34" font-size="12.2" fill="#0f172a" text-anchor="middle" font-weight="800">求值阶段（Clk=1, 仅 M₁ 导通）电荷共享路径</text><line x1="149" y1="62" x2="179" y2="62" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/><text x="164" y="55" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">1.5 V</text><line x1="164" y1="62" x2="164" y2="70" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="164,70 164,81 151,81 151,103 164,103 164,114" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="146" y1="81" x2="146" y2="103" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><circle cx="141.8" cy="92" r="3.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><line x1="138.0" y1="92" x2="128.0" y2="92" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="173" y="96" font-size="11" fill="#94a3b8" text-anchor="start" font-weight="700">截止</text><line x1="164" y1="114" x2="164" y2="130" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="164" y1="130" x2="316" y2="130" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/><circle cx="164" cy="130" r="3.2" fill="#dc2626"/><text x="264" y="121" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="800">Vo (初态 1.5V)</text><line x1="316" y1="130" x2="316" y2="142.5" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/><line x1="305" y1="142.5" x2="327" y2="142.5" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><line x1="305" y1="149.5" x2="327" y2="149.5" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><line x1="316" y1="149.5" x2="316" y2="162" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/><text x="332" y="150" font-size="11.5" fill="#dc2626" text-anchor="start" font-weight="700">CL=150fF</text><line x1="316" y1="162" x2="316" y2="171" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/><line x1="303" y1="171" x2="329" y2="171" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round"/><line x1="308" y1="176" x2="324" y2="176" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/><line x1="312.5" y1="181" x2="319.5" y2="181" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/><line x1="164" y1="130" x2="164" y2="146" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/><polyline points="164,146 164,157 151,157 151,179 164,179 164,190" stroke="#15803d" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="146" y1="157" x2="146" y2="179" stroke="#15803d" stroke-width="2.1" stroke-linecap="round"/><line x1="146" y1="168" x2="132.0" y2="168" stroke="#15803d" stroke-width="1.8" stroke-linecap="round"/><text x="127.0" y="172.5" font-size="13" fill="#15803d" text-anchor="end" font-weight="700">1.5V</text><text x="173" y="172" font-size="11" fill="#15803d" text-anchor="start" font-weight="700">M₁ (导通!)</text><line x1="164" y1="190" x2="164" y2="206" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/><line x1="252" y1="138" x2="252" y2="196" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arr-red)"/><text x="258" y="174" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="700">Q₁ 泄放</text><circle cx="164" cy="206" r="3.2" fill="#1d4ed8"/><line x1="164" y1="206" x2="266" y2="206" stroke="#1d4ed8" stroke-width="2.3" stroke-linecap="round"/><text x="208" y="198" font-size="11" fill="#1d4ed8" text-anchor="middle" font-weight="800">VS1 ≤ 1.1V</text><line x1="266" y1="206" x2="266" y2="218.5" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/><line x1="255" y1="218.5" x2="277" y2="218.5" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/><line x1="255" y1="225.5" x2="277" y2="225.5" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/><line x1="266" y1="225.5" x2="266" y2="238" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/><text x="282" y="226" font-size="11.5" fill="#1d4ed8" text-anchor="start" font-weight="700">C₁=25fF</text><line x1="266" y1="238" x2="266" y2="247" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/><line x1="253" y1="247" x2="279" y2="247" stroke="#1d4ed8" stroke-width="2.0" stroke-linecap="round"/><line x1="258" y1="252" x2="274" y2="252" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/><line x1="262.5" y1="257" x2="269.5" y2="257" stroke="#1d4ed8" stroke-width="1.6" stroke-linecap="round"/><line x1="164" y1="206" x2="164" y2="218" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/><polyline points="164,218 164,229 151,229 151,251 164,251 164,262" stroke="#94a3b8" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="146" y1="229" x2="146" y2="251" stroke="#94a3b8" stroke-width="2.1" stroke-linecap="round"/><line x1="146" y1="240" x2="132.0" y2="240" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/><text x="127.0" y="244.5" font-size="13" fill="#94a3b8" text-anchor="end" font-weight="700">0V</text><text x="173" y="244" font-size="11" fill="#94a3b8" text-anchor="start" font-weight="700">M₂ (截止)</text><line x1="164" y1="262" x2="164" y2="274" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/><circle cx="164" cy="274" r="3.2" fill="#94a3b8"/><line x1="164" y1="274" x2="234" y2="274" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/><line x1="234" y1="274" x2="234" y2="286.5" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/><line x1="223" y1="286.5" x2="245" y2="286.5" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/><line x1="223" y1="293.5" x2="245" y2="293.5" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/><line x1="234" y1="293.5" x2="234" y2="306" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/><text x="250" y="294" font-size="11.5" fill="#94a3b8" text-anchor="start" font-weight="700">C₂=50fF(被隔离)</text><line x1="234" y1="306" x2="234" y2="315" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/><line x1="221" y1="315" x2="247" y2="315" stroke="#94a3b8" stroke-width="2.0" stroke-linecap="round"/><line x1="226" y1="320" x2="242" y2="320" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/><line x1="230.5" y1="325" x2="237.5" y2="325" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/><polyline points="164,274 164,285 151,285 151,307 164,307 164,318" stroke="#94a3b8" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="146" y1="285" x2="146" y2="307" stroke="#94a3b8" stroke-width="2.1" stroke-linecap="round"/><line x1="146" y1="296" x2="132.0" y2="296" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/><text x="127.0" y="300.5" font-size="13" fill="#94a3b8" text-anchor="end" font-weight="700">0V</text><text x="173" y="300" font-size="11" fill="#94a3b8" text-anchor="start" font-weight="700">M₃ (截止)</text><line x1="164" y1="318" x2="164" y2="326" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/><polyline points="164,326 164,337 151,337 151,359 164,359 164,370" stroke="#64748b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="146" y1="337" x2="146" y2="359" stroke="#64748b" stroke-width="2.1" stroke-linecap="round"/><line x1="146" y1="348" x2="132.0" y2="348" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/><text x="173" y="352" font-size="11" fill="#64748b" text-anchor="start" font-weight="700">求值管(通)</text><line x1="164" y1="370" x2="164" y2="378" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/><line x1="164" y1="378" x2="164" y2="387" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/><line x1="151" y1="387" x2="177" y2="387" stroke="#64748b" stroke-width="2.0" stroke-linecap="round"/><line x1="156" y1="392" x2="172" y2="392" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/><line x1="160.5" y1="397" x2="167.5" y2="397" stroke="#64748b" stroke-width="1.6" stroke-linecap="round"/><polyline points="128,92 62,92 62,348 132,348" stroke="#7c3aed" fill="none" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/><circle cx="62" cy="92" r="3.2" fill="#7c3aed"/><line x1="32" y1="92" x2="62" y2="92" stroke="#7c3aed" stroke-width="2.0" stroke-linecap="round"/><text x="46" y="84" font-size="11.5" fill="#7c3aed" text-anchor="middle" font-weight="800">Clk=1</text><rect x="406" y="12" width="332" height="396" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/><text x="572" y="38" font-size="12.8" fill="#92400e" text-anchor="middle" font-weight="800">电荷共享两步判定法（教材例 7-6）</text><line x1="422" y1="48" x2="722" y2="48" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round"/><text x="424" y="76" font-size="12" fill="#0f172a" text-anchor="start" font-weight="700">① 预充阶段初始总电荷：</text><text x="434" y="98" font-size="11.8" fill="#dc2626" text-anchor="start" font-weight="700">Qinit = CL · VDD = 150 fF × 1.5 V = 225 fC</text><text x="424" y="132" font-size="12" fill="#0f172a" text-anchor="start" font-weight="700">② 先假设等电位试算（仅 C₁ 参与）：</text><text x="434" y="154" font-size="11.8" fill="#475569" text-anchor="start" font-weight="600">V' = 225 fC / (150 + 25) fF = 1.286 V</text><text x="434" y="174" font-size="10.8" fill="#64748b" text-anchor="start" font-weight="600">（C₂ = 50 fF 被截止的 M₂ 隔断，不参与！）</text><text x="424" y="210" font-size="12" fill="#b91c1c" text-anchor="start" font-weight="800">③ 检验 NMOS 管 M₁ 是否提前截止：</text><text x="434" y="232" font-size="11.8" fill="#b91c1c" text-anchor="start" font-weight="700">VS1,max = VG1 − Vtn = 1.5 − 0.4 = 1.1 V</text><text x="434" y="252" font-size="11.5" fill="#b91c1c" text-anchor="start" font-weight="700">因 1.286 V &gt; 1.1 V ⇒ M₁ 在 1.1 V 提前关断！</text><text x="424" y="288" font-size="12" fill="#15803d" text-anchor="start" font-weight="800">④ 扣除泄放电荷 Q₁，求最终输出电压：</text><text x="434" y="310" font-size="11.8" fill="#1e293b" text-anchor="start" font-weight="700">Q₁ = C₁ · VS1,max = 25 fF × 1.1 V = 27.5 fC</text><rect x="424" y="326" width="296" height="46" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.4"/><text x="572" y="346" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">Vo,final = (225 − 27.5) / 150</text><text x="572" y="364" font-size="13" fill="#14532d" text-anchor="middle" font-weight="800">= 197.5 / 150 ≈ 1.317 V（≈ 1.32 V）</text>
+</svg>
+        <div class="fig-cap">图 7：第 18 题动态三输入与非门电荷共享路径与 M₁ 提前截止判定（教材例 7-6）</div>
+      </div>
+
+      <p><strong>2. 规范两步求解过程（务必检验 <span class="math">M<sub>1</sub></span> 是否提前截止！）</strong>：</p>
+      <ol class="step-list">
+        <li><strong>确定参与电荷共享的电容与初始总电荷</strong>：<br/>
+          预充后输出电容 <span class="math">C<sub>L</sub> = 150 fF</span> 电压为 <span class="math">V<sub>DD</sub> = 1.5 V</span>，初始电荷：
+          <div class="math-block">
+            Q<sub>init</sub> = C<sub>L</sub> · V<sub>DD</sub> = 150 fF × 1.5 V = <strong>225 fC</strong>
+          </div>
+          由于仅有 <span class="math">M<sub>1</sub></span> 导通、<span class="math">M<sub>2</sub></span> 截止，内部节点中<strong>只有 <span class="math">C<sub>1</sub> = 25 fF</span> 参与电荷共享</strong>（<span class="math">C<sub>2</sub> = 50 fF</span> 被截止的 <span class="math">M<sub>2</sub></span> 隔开，属于干扰条件，不参与计算！）。
+        </li>
+        <li><strong>第一步试算（假设 <span class="math">C<sub>L</sub></span> 与 <span class="math">C<sub>1</sub></span> 最终达到等电位 <span class="math">V'<sub>final</sub></span>）</strong>：
+          <div class="math-block">
+            Q<sub>init</sub> = (C<sub>L</sub> + C<sub>1</sub>) · V'<sub>final</sub>
+            &nbsp;⇒&nbsp; V'<sub>final</sub> = <span class="frac"><span class="num">225 fC</span><span class="den">150 fF + 25 fF</span></span>
+            = <span class="frac"><span class="num">225</span><span class="den">175</span></span> V ≈ 1.286 V
+          </div>
+        </li>
+        <li><strong>第二步校验（检查 NMOS 管 <span class="math">M<sub>1</sub></span> 是否提前截止——核心得分点！）</strong>：<br/>
+          <span class="math">M<sub>1</sub></span> 为 NMOS 管，导通时栅极电压 <span class="math">V<sub>G1</sub> = V<sub>DD</sub> = 1.5 V</span>，其源极（<span class="math">C<sub>1</sub></span> 上极板）电位最高只能上升到：
+          <div class="math-block">
+            V<sub>S1,max</sub> = V<sub>G1</sub> − V<sub>tn</sub> = 1.5 V − 0.4 V = <strong>1.1 V</strong>
+          </div>
+          因为试算等电位 <span class="math">1.286 V &gt; 1.1 V</span>，所以当 <span class="math">C<sub>1</sub></span> 电压攀升至 <strong>1.1 V</strong> 时，<span class="math">V<sub>GS1</sub> = V<sub>tn</sub></span>，<strong><span class="math">M<sub>1</sub></span> 提前关断截止</strong>，电荷转移立即终止！上述等电位假设不成立。
+        </li>
+        <li><strong>计算实际泄放电荷与最终输出电压 <span class="math">V<sub>o,final</sub></span></strong>：
+          <div class="math-block">
+            泄放至 C<sub>1</sub> 的电荷：Q<sub>1</sub> = C<sub>1</sub> · V<sub>S1,max</sub> = 25 fF × 1.1 V = <strong>27.5 fC</strong><br/>
+            最终输出电压：V<sub>o,final</sub> = <span class="frac"><span class="num">Q<sub>init</sub> − Q<sub>1</sub></span><span class="den">C<sub>L</sub></span></span>
+            = <span class="frac"><span class="num">225 fC − 27.5 fC</span><span class="den">150 fF</span></span>
+            = <span class="frac"><span class="num">197.5</span><span class="den">150</span></span> V ≈ <span class="ans-hi">1.317 V</span>（保留两位小数为 1.32 V）
+          </div>
+        </li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- Q19 -->
+  <article class="q-card" id="q19">
+    <div class="q-head">
+      <h3 class="q-title">19. 已知边沿 D 触发器如下图所示：<br/>
+      (i)（2 分）试判断一下该边沿触发器的类型，并给出理由；<br/>
+      (ii)（3 分）若暂时切换该触发器的触发类型，并如下图所示分别给出 <span class="math">D</span>、<span class="math">Clk</span> 以及初始 <span class="math">Q</span>（为逻辑 1）的时序波形，请补充画出完整的 <span class="math">Q</span> 波形图（可暂忽略各元件上的延时影响）；<br/>
+      (iii)（5 分）对于给定各元件上的延时如下表所示，请计算该条件下的 <span class="math">t<sub>su</sub></span>、<span class="math">t<sub>hold</sub></span>、<span class="math">t<sub>cq</sub></span> 以及 <span class="math">Clk = 1</span> 和 <span class="math">Clk = 0</span> 时的最小时钟脉宽。</h3>
+      <span class="q-badge">10 分 · 第8章 例 8-2 &amp; 8-3</span>
+    </div>
+    <div class="ans-bar">
+      <span class="ans-label">参考答案</span>
+      <span class="ans-text">(i) <strong>下降沿触发 D 触发器</strong>；(ii) 切为上升沿触发，见图 9；(iii) <span class="math">t<sub>su</sub>=5 ns, t<sub>hold</sub>=0 ns, t<sub>cq</sub>=3 ns, t<sub>pw</sub>(1)=5 ns, t<sub>pw</sub>(0)=5 ns</span></span>
+      <span class="src-tag">来源：教材 例 8-2 &amp; 例 8-3 (p.144) 原题！</span>
+    </div>
+
+    <div class="solution">
+      <div class="subq-title">(i) 判断触发器类型并给出理由（2 分）</div>
+      <div class="fig-box">
+        <svg viewBox="0 0 752 346" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第19题下降沿主从D触发器结构与双相位分析图">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+<rect x="12" y="10" width="728" height="326" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/><text x="376" y="32" font-size="12.5" fill="#0f172a" text-anchor="middle" font-weight="800">第 19 题（教材例 8-3）：传输门主从 D 触发器（下降沿触发）结构与双相位通断分析</text><rect x="72" y="48" width="286" height="194" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.4" stroke-dasharray="5,3"/><text x="215" y="65" font-size="11" fill="#1d4ed8" text-anchor="middle" font-weight="800">主锁存器（Master：Clk=1 采样，Clk=0 锁存）</text><rect x="384" y="48" width="302" height="194" rx="10" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.4" stroke-dasharray="5,3"/><text x="535" y="65" font-size="11" fill="#6d28d9" text-anchor="middle" font-weight="800">从锁存器（Slave：Clk=1 保持，Clk=0 透明输出）</text><circle cx="42" cy="112" r="3.5" fill="#0f172a"/><text x="34" y="116.5" font-size="14" fill="#0f172a" text-anchor="end" font-weight="800">D</text><line x1="42" y1="112" x2="108" y2="112" stroke="#1e293b" stroke-width="2.0" stroke-linecap="round"/><polygon points="108,101 108,123 122,112" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/><polygon points="136,101 136,123 122,112" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/><circle cx="122" cy="101" r="3.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.7"/><line x1="122" y1="97.4" x2="122" y2="86" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round"/><line x1="122" y1="119" x2="122" y2="135" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round"/><text x="122" y="81" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">C</text><line x1="117.75" y1="70.25" x2="126.25" y2="70.25" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round"/><text x="122" y="149" font-size="12.5" fill="#1d4ed8" text-anchor="middle" font-weight="700">C</text><text x="139" y="98" font-size="12.5" fill="#0f172a" text-anchor="start" font-weight="800">T₁</text><line x1="136" y1="112" x2="250" y2="112" stroke="#1e293b" stroke-width="2.0" stroke-linecap="round"/><circle cx="164" cy="112" r="3.2" fill="#1e293b"/><polygon points="250,99 250,125 276,112" fill="#dbeafe" stroke="#1e293b" stroke-width="1.9" stroke-linejoin="round"/><circle cx="280.5" cy="112" r="4.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.9"/><text x="268" y="94" font-size="12.5" fill="#0f172a" text-anchor="middle" font-weight="700">I₁</text><line x1="286" y1="112" x2="414" y2="112" stroke="#1e293b" stroke-width="2.0" stroke-linecap="round"/><circle cx="336" cy="112" r="3.2" fill="#1e293b"/><polyline points="336,112 336,180 286,180" stroke="#1e293b" fill="none" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><polygon points="286,167 286,193 260,180" fill="#dbeafe" stroke="#1e293b" stroke-width="1.9" stroke-linejoin="round"/><circle cx="255.5" cy="180" r="4.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.9"/><text x="268" y="205" font-size="12.5" fill="#0f172a" text-anchor="middle" font-weight="700">I₂</text><line x1="250" y1="180" x2="218" y2="180" stroke="#1e293b" stroke-width="1.9" stroke-linecap="round"/><polygon points="190,169 190,191 204,180" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/><polygon points="218,169 218,191 204,180" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/><circle cx="204" cy="169" r="3.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.7"/><line x1="204" y1="165.4" x2="204" y2="154" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round"/><line x1="204" y1="187" x2="204" y2="203" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round"/><text x="204" y="149" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">C</text><text x="204" y="217" font-size="12.5" fill="#1d4ed8" text-anchor="middle" font-weight="700">C</text><line x1="199.75" y1="206.25" x2="208.25" y2="206.25" stroke="#1d4ed8" stroke-width="1.4" stroke-linecap="round"/><text x="221" y="166" font-size="12.5" fill="#0f172a" text-anchor="start" font-weight="800">T₂</text><polyline points="190,180 164,180 164,112" stroke="#1e293b" fill="none" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><polygon points="414,101 414,123 428,112" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/><polygon points="442,101 442,123 428,112" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/><circle cx="428" cy="101" r="3.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.7"/><line x1="428" y1="97.4" x2="428" y2="86" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round"/><line x1="428" y1="119" x2="428" y2="135" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round"/><text x="428" y="81" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">C</text><text x="428" y="149" font-size="12.5" fill="#1d4ed8" text-anchor="middle" font-weight="700">C</text><line x1="423.75" y1="138.25" x2="432.25" y2="138.25" stroke="#1d4ed8" stroke-width="1.4" stroke-linecap="round"/><text x="445" y="98" font-size="12.5" fill="#0f172a" text-anchor="start" font-weight="800">T₃</text><line x1="442" y1="112" x2="564" y2="112" stroke="#1e293b" stroke-width="2.0" stroke-linecap="round"/><circle cx="468" cy="112" r="3.2" fill="#1e293b"/><polygon points="564,99 564,125 590,112" fill="#ede9fe" stroke="#1e293b" stroke-width="1.9" stroke-linejoin="round"/><circle cx="594.5" cy="112" r="4.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.9"/><text x="582" y="94" font-size="12.5" fill="#0f172a" text-anchor="middle" font-weight="700">I₃</text><line x1="600" y1="112" x2="710" y2="112" stroke="#1e293b" stroke-width="2.0" stroke-linecap="round"/><circle cx="646" cy="112" r="3.2" fill="#1e293b"/><circle cx="710" cy="112" r="3.8" fill="#ffffff" stroke="#0f172a" stroke-width="2.0"/><text x="719" y="116.5" font-size="14" fill="#0f172a" text-anchor="start" font-weight="800">Q</text><polyline points="646,112 646,180 600,180" stroke="#1e293b" fill="none" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><polygon points="600,167 600,193 574,180" fill="#ede9fe" stroke="#1e293b" stroke-width="1.9" stroke-linejoin="round"/><circle cx="569.5" cy="180" r="4.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.9"/><text x="582" y="205" font-size="12.5" fill="#0f172a" text-anchor="middle" font-weight="700">I₄</text><line x1="564" y1="180" x2="526" y2="180" stroke="#1e293b" stroke-width="1.9" stroke-linecap="round"/><polygon points="498,169 498,191 512,180" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/><polygon points="526,169 526,191 512,180" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/><circle cx="512" cy="169" r="3.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.7"/><line x1="512" y1="165.4" x2="512" y2="154" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round"/><line x1="512" y1="187" x2="512" y2="203" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round"/><text x="512" y="149" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">C</text><line x1="507.75" y1="138.25" x2="516.25" y2="138.25" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round"/><text x="512" y="217" font-size="12.5" fill="#1d4ed8" text-anchor="middle" font-weight="700">C</text><text x="529" y="166" font-size="12.5" fill="#0f172a" text-anchor="start" font-weight="800">T₄</text><polyline points="498,180 468,180 468,112" stroke="#1e293b" fill="none" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><rect x="28" y="256" width="336" height="64" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/><text x="196" y="276" font-size="12" fill="#1d4ed8" text-anchor="middle" font-weight="800">当 Clk = 1（C=1, C̄=0）</text><text x="196" y="294" font-size="11.2" fill="#334155" text-anchor="middle" font-weight="600">T₁ 通、T₂ 断 → 主锁存器透明采样 D</text><text x="196" y="310" font-size="11.2" fill="#334155" text-anchor="middle" font-weight="600">T₃ 断、T₄ 通 → 从锁存器保持原 Q 不变</text><rect x="384" y="256" width="340" height="64" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/><text x="554" y="276" font-size="12" fill="#b91c1c" text-anchor="middle" font-weight="800">当 Clk：1 → 0（下降沿瞬间，C=0, C̄=1）</text><text x="554" y="294" font-size="11.2" fill="#7f1d1d" text-anchor="middle" font-weight="600">T₁ 关断、T₂ 导通 → 主锁存器锁定新数据</text><text x="554" y="310" font-size="11.2" fill="#7f1d1d" text-anchor="middle" font-weight="700">T₃ 导通、T₄ 关断 → 新数据经 I₃ 更新至 Q！</text>
+</svg>
+        <div class="fig-cap">图 8：第 19 题(i) 传输门主从 D 触发器（下降沿触发）原图复现与双相位通断分析</div>
+      </div>
+      <p><strong>结论</strong>：该电路为<strong><span class="ans-hi">下降沿（负边沿）触发 D 触发器</span></strong>。</p>
+      <p><strong>判定理由</strong>：CMOS 传输门带圆圈端控制 PMOS（低有效）、无圆圈端控制 NMOS（高有效）：</p>
+      <ul class="step-list">
+        <li><span class="math">T<sub>1</sub>, T<sub>4</sub></span> 上端接 <span class="math"><span class="ov">C</span></span>、下端接 <span class="math">C</span> ⇒ <strong>在 <span class="math">Clk = 1</span> 时导通，<span class="math">Clk = 0</span> 时截止</strong>；</li>
+        <li><span class="math">T<sub>2</sub>, T<sub>3</sub></span> 上端接 <span class="math">C</span>、下端接 <span class="math"><span class="ov">C</span></span> ⇒ <strong>在 <span class="math">Clk = 0</span> 时导通，<span class="math">Clk = 1</span> 时截止</strong>。</li>
+        <li>因此：当 <span class="math">Clk = 1</span> 时，主锁存器（<span class="math">T<sub>1</sub></span> 通、<span class="math">T<sub>2</sub></span> 断）处于透明采样模式接收数据 <span class="math">D</span>，从锁存器（<span class="math">T<sub>3</sub></span> 断、<span class="math">T<sub>4</sub></span> 通）保持原输出 <span class="math">Q</span>；当 <span class="math">Clk</span> 由 <strong><span class="math">1 → 0</span>（下降沿）</strong>跳变瞬间，<span class="math">T<sub>1</sub></span> 关断、<span class="math">T<sub>2</sub></span> 导通锁存主数据，同时 <span class="math">T<sub>3</sub></span> 导通、<span class="math">T<sub>4</sub></span> 关断将新数据送至输出 <span class="math">Q</span>。故为<strong>下降沿触发</strong>。</li>
+      </ul>
+
+      <div class="subq-title">(ii) 切换触发类型后补画完整 Q 波形图（3 分）</div>
+      <p>由 (i) 知原触发器为下降沿触发，<strong>暂时切换其触发类型</strong>即变为<strong>上升沿（正边沿）触发 D 触发器</strong>：输出 <span class="math">Q</span> 仅在 <span class="math">Clk</span> 的每个<strong>上升沿（<span class="math">0 → 1</span>）</strong>瞬间采样此时的 <span class="math">D</span> 值并保持到下一个上升沿（忽略元件延时，图中初始 <span class="math">Q = 1</span> 的线段恰好止于第 1 个上升沿处）：</p>
+      <div class="fig-box">
+        <svg viewBox="0 0 740 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第19题(ii)上升沿触发D触发器完整Q输出时序波形图">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+<rect x="10" y="10" width="720" height="292" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/><text x="370" y="32" font-size="12.5" fill="#0f172a" text-anchor="middle" font-weight="800">第 19 题(ii)：切换为“上升沿触发 D 触发器”后的完整 Q 波形（初始 Q=1，忽略延时）</text><line x1="169.7" y1="50" x2="169.7" y2="266" stroke="#dc2626" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5,4"/><text x="169.7" y="284" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="800">↑第1上升沿(D=0⇒Q: 1→0)</text><line x1="349.7" y1="50" x2="349.7" y2="266" stroke="#dc2626" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5,4"/><text x="349.7" y="284" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="800">↑第2上升沿(D=1⇒Q: 0→1)</text><line x1="540.5" y1="50" x2="540.5" y2="266" stroke="#dc2626" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5,4"/><text x="540.5" y="284" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="800">↑第3上升沿(D=0⇒Q: 1→0)</text><text x="66" y="94" font-size="15" fill="#1d4ed8" text-anchor="end" font-weight="800">D</text><text x="66" y="162" font-size="15" fill="#7c3aed" text-anchor="end" font-weight="800">Clk</text><text x="66" y="232" font-size="15" fill="#15803d" text-anchor="end" font-weight="800">Q</text><polyline points="86.0,72 129.2,72 140.0,108 266.0,108 276.8,72 392.0,72 404.6,108 414.5,108 426.2,72 474.8,72 485.6,108 572.0,108 584.6,72 689.0,72" stroke="#1d4ed8" fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="368.0" y="44" width="92" height="19" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.0"/><text x="414.0" y="57" font-size="9.8" fill="#92400e" text-anchor="middle" font-weight="700">负毛刺(被忽略)</text><rect x="534.3" y="44" width="108" height="19" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.0"/><text x="588.3" y="57" font-size="9.5" fill="#475569" text-anchor="middle" font-weight="700">高电平内变高(忽略)</text><polyline points="86.0,172 165.2,172 174.2,136 239.0,136 249.8,172 345.2,172 354.2,136 420.8,136 433.4,172 536.0,172 545.0,136 613.4,136 626.0,172 689.0,172" stroke="#7c3aed" fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><line x1="169.7" y1="165" x2="169.7" y2="143" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round" marker-end="url(#arr-red)"/><line x1="349.7" y1="165" x2="349.7" y2="143" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round" marker-end="url(#arr-red)"/><line x1="540.5" y1="165" x2="540.5" y2="143" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round" marker-end="url(#arr-red)"/><line x1="86.0" y1="208" x2="169.7" y2="208" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/><text x="127.85" y="201" font-size="10.5" fill="#334155" text-anchor="middle" font-weight="700">初始 1</text><polyline points="169.7,208 169.7,244 349.7,244 349.7,208 540.5,208 540.5,244 689.0,244" stroke="#15803d" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><text x="259.7" y="237" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="800">逻辑 0</text><text x="445.1" y="201" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="800">逻辑 1（无毛刺）</text><text x="614.75" y="237" font-size="11.5" fill="#15803d" text-anchor="middle" font-weight="800">逻辑 0</text>
+</svg>
+        <div class="fig-cap">图 9：第 19 题(ii) 切换为上升沿触发 D 触发器后的完整 Q 时序波形（绿色为补画答案）</div>
+      </div>
+      <ol class="step-list">
+        <li><strong>第 1 个上升沿</strong>：此时 <span class="math">D</span> 已提前降为 <code>0</code> ⇒ <span class="math">Q</span> 由初始 <code>1</code> 立即跳变为 <strong><code>0</code></strong>，并保持至第 2 个上升沿；</li>
+        <li><strong>第 2 个上升沿</strong>：此时 <span class="math">D = 1</span> ⇒ <span class="math">Q</span> 由 <code>0</code> 跳变为 <strong><code>1</code></strong>；随后在 <span class="math">Clk = 1</span> 脉宽期间 <span class="math">D</span> 出现短暂负向毛刺（<code>1→0→1</code>），因上升沿后输入传输门 <span class="math">T<sub>1</sub></span> 已关断，<strong>毛刺被完全屏蔽</strong>，<span class="math">Q</span> 稳定保持 <strong><code>1</code></strong>；</li>
+        <li><strong>第 3 个上升沿</strong>：此时 <span class="math">D = 0</span> ⇒ <span class="math">Q</span> 由 <code>1</code> 跳变为 <strong><code>0</code></strong>；尽管随后在 <span class="math">Clk = 1</span> 中途 <span class="math">D</span> 再次变高为 <code>1</code>，同样不影响输出，<span class="math">Q</span> 保持 <strong><code>0</code></strong> 至波形结束。</li>
+      </ol>
+
+      <div class="subq-title">(iii) 根据给定元件延时表计算时序参数（5 分）</div>
+      <p>对照原题表格（教材例 8-3 p.144）：</p>
+      <table class="tbl">
+        <thead><tr><th>元件</th><th><span class="math">T<sub>1</sub></span></th><th><span class="math">T<sub>2</sub></span></th><th><span class="math">T<sub>3</sub></span></th><th><span class="math">T<sub>4</sub></span></th><th><span class="math">I<sub>1</sub></span></th><th><span class="math">I<sub>2</sub></span></th><th><span class="math">I<sub>3</sub></span></th><th><span class="math">I<sub>4</sub></span></th></tr></thead>
+        <tbody><tr><td><strong><span class="math">t<sub>PD</sub> / ns</span></strong></td><td>2</td><td>0</td><td>2</td><td>0</td><td>1</td><td>2</td><td>1</td><td>2</td></tr></tbody>
+      </table>
+      <p>按照教材 §8.3.1 与例 8-3 标准定义逐项求解：</p>
+      <div class="math-block">
+        ① 建立时间（数据从 D 经 T<sub>1</sub> → I<sub>1</sub> → I<sub>2</sub> 在主锁存器建立稳定）：<br/>
+        &nbsp;&nbsp;&nbsp;t<sub>su</sub> = (T<sub>1</sub> + I<sub>1</sub> + I<sub>2</sub>)<sub>t<sub>PD</sub></sub> = (2 + 1 + 2) ns = <span class="ans-hi">5 ns</span><br/>
+        ② 保持时间（时钟同时到达 T<sub>1</sub> 与 T<sub>3</sub>，且时钟沿到 T<sub>1</sub> 关断无延时）：<br/>
+        &nbsp;&nbsp;&nbsp;t<sub>hold</sub> = <span class="ans-hi">0 ns</span><br/>
+        ③ 时钟到 Q 延时（有效时钟沿触发后经 T<sub>3</sub> → I<sub>3</sub> 到达输出 Q）：<br/>
+        &nbsp;&nbsp;&nbsp;t<sub>cq</sub> = (T<sub>3</sub> + I<sub>3</sub>)<sub>t<sub>PD</sub></sub> = (2 + 1) ns = <span class="ans-hi">3 ns</span><br/>
+        ④ Clk = 1 时的最小时钟脉宽（原下降沿触发器中 Clk = 1 时主锁存器采样稳定时间）：<br/>
+        &nbsp;&nbsp;&nbsp;t<sub>pw</sub>(Clk = 1) = (T<sub>1</sub> + I<sub>1</sub> + I<sub>2</sub>)<sub>t<sub>PD</sub></sub> = (2 + 1 + 2) ns = <span class="ans-hi">5 ns</span><br/>
+        ⑤ Clk = 0 时的最小时钟脉宽（原下降沿触发器中 Clk = 0 时从锁存器传输稳定时间）：<br/>
+        &nbsp;&nbsp;&nbsp;t<sub>pw</sub>(Clk = 0) = (T<sub>3</sub> + I<sub>3</sub> + I<sub>4</sub>)<sub>t<sub>PD</sub></sub> = (2 + 1 + 2) ns = <span class="ans-hi">5 ns</span>
+      </div>
+      <p style="font-size:14px;color:#475569;"><em>（注：因为主锁存器与从锁存器元件延时完全对称，即使按 (ii) 问切换后的上升沿触发器来对应主、从脉宽，<span class="math">t<sub>pw</sub>(Clk=0)</span> 与 <span class="math">t<sub>pw</sub>(Clk=1)</span> 仍均为 <strong>5 ns</strong>；且本题未给 <span class="math">T<sub>2</sub>, T<sub>4</sub></span> 延时，均为 0 ns，不影响闭环反馈稳定时间。）</em></p>
+    </div>
+  </article>
+
+  <!-- ========================================================= -->
+  <!-- 五、综合题 -->
+  <!-- ========================================================= -->
+  <div class="sec-header" id="sec5">
+    <h2>五、综合题（本大题共 14 分）</h2>
+    <span class="sec-pts">共 14 分</span>
+  </div>
+
+  <!-- Q20 -->
+  <article class="q-card" id="q20">
+    <div class="q-head">
+      <h3 class="q-title">20. 已知在一个三输入的“与非”门 <span class="math">F = <span class="ov">ABC</span></span> 中，<span class="math">V<sub>DD</sub> = 2.0 V</span>，<span class="math">C<sub>L</sub> = 50 fF</span>，<span class="math">f<sub>clk</sub> = 1.5 GHz</span>。<br/>
+      (i)（4 分）画出静态 CMOS 逻辑门的晶体管电路图；<br/>
+      (ii)（5 分）使用真值表计算两种逻辑翻转的活跃系数；<br/>
+      (iii)（5 分）计算总的预期功耗。</h3>
+      <span class="q-badge">14 分 · 第7章 §7.8 压轴综合</span>
+    </div>
+    <div class="ans-bar">
+      <span class="ans-label">各问答案</span>
+      <span class="ans-text">(i) 6 管 3-NAND 电路图；(ii) <span class="math">α<sub>0→1</sub> = α<sub>1→0</sub> = 7/64 ≈ 0.109</span>，<span class="math">α<sub>total</sub> = 7/32 = 0.21875 ≈ 0.219</span>；(iii) <span class="math">P = 32.81 μW</span></span>
+      <span class="src-tag">来源：教材 §7.8 例 7-10 / 例 7-12 (p.128–131)</span>
+    </div>
+
+    <div class="solution">
+      <div class="subq-title">(i) 三输入“与非”门静态 CMOS 晶体管电路图（4 分）</div>
+      <p>对于 <span class="math">F = <span class="ov">ABC</span></span>：下拉网络 PDN 为 <strong>3 只 NMOS 串联</strong>（仅当 <span class="math">A=B=C=1</span> 时下拉至地），上拉网络 PUN 为对偶结构 <strong>3 只 PMOS 并联</strong>（任一输入为 0 即上拉至 <span class="math">V<sub>DD</sub></span>），共 6 只 MOS 管：</p>
+      <div class="fig-box">
+        <svg viewBox="0 0 640 424" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第20题(i)三输入与非门静态CMOS完整6管晶体管电路图">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+<rect x="18" y="46" width="418" height="118" rx="10" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.4" stroke-dasharray="5,3"/><rect x="18" y="186" width="396" height="206" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.4" stroke-dasharray="5,3"/><text x="332" y="65" font-size="10.8" fill="#6d28d9" text-anchor="start" font-weight="700">PUN：3 PMOS 并联</text><text x="406" y="380" font-size="10.8" fill="#1d4ed8" text-anchor="end" font-weight="700">PDN：3 NMOS 串联</text><line x1="199" y1="28" x2="229" y2="28" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/><text x="214" y="21" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">V<tspan dy='3' font-size='9.5'>DD</tspan> = 2.0 V</text><line x1="106" y1="28" x2="322" y2="28" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><circle cx="214" cy="28" r="3.2" fill="#1e293b"/><line x1="106" y1="28" x2="106" y2="82" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="106,82 106,93 93,93 93,115 106,115 106,126" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="88" y1="93" x2="88" y2="115" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><circle cx="83.8" cy="104" r="3.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><line x1="80.0" y1="104" x2="70.0" y2="104" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="65.0" y="108.5" font-size="13" fill="#7c3aed" text-anchor="end" font-weight="700">A</text><line x1="106" y1="126" x2="106" y2="174" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="214" y1="28" x2="214" y2="82" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="214,82 214,93 201,93 201,115 214,115 214,126" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="196" y1="93" x2="196" y2="115" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><circle cx="191.8" cy="104" r="3.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><line x1="188.0" y1="104" x2="178.0" y2="104" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="173.0" y="108.5" font-size="13" fill="#7c3aed" text-anchor="end" font-weight="700">B</text><line x1="214" y1="126" x2="214" y2="174" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="322" y1="28" x2="322" y2="82" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="322,82 322,93 309,93 309,115 322,115 322,126" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="304" y1="93" x2="304" y2="115" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><circle cx="299.8" cy="104" r="3.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><line x1="296.0" y1="104" x2="286.0" y2="104" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="281.0" y="108.5" font-size="13" fill="#7c3aed" text-anchor="end" font-weight="700">C</text><line x1="322" y1="126" x2="322" y2="174" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="106" y1="174" x2="488" y2="174" stroke="#1e293b" stroke-width="2.3" stroke-linecap="round"/><circle cx="214" cy="174" r="3.2" fill="#1e293b"/><circle cx="322" cy="174" r="3.2" fill="#1e293b"/><circle cx="456" cy="174" r="3.2" fill="#1e293b"/><circle cx="488" cy="174" r="4.2" fill="#ffffff" stroke="#1e293b" stroke-width="2.0"/><text x="498" y="179" font-size="14.5" fill="#0f172a" text-anchor="start" font-weight="800">F = (ABC)̄</text><line x1="456" y1="174" x2="456" y2="198" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="456" y1="198" x2="456" y2="210.5" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round"/><line x1="445" y1="210.5" x2="467" y2="210.5" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round"/><line x1="445" y1="217.5" x2="467" y2="217.5" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round"/><line x1="456" y1="217.5" x2="456" y2="230" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round"/><text x="472" y="218" font-size="11.5" fill="#0f766e" text-anchor="start" font-weight="700">CL = 50 fF</text><line x1="456" y1="230" x2="456" y2="239" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round"/><line x1="443" y1="239" x2="469" y2="239" stroke="#0f766e" stroke-width="2.0" stroke-linecap="round"/><line x1="448" y1="244" x2="464" y2="244" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round"/><line x1="452.5" y1="249" x2="459.5" y2="249" stroke="#0f766e" stroke-width="1.6" stroke-linecap="round"/><line x1="214" y1="174" x2="214" y2="200" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="214,200 214,211 201,211 201,233 214,233 214,244" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="196" y1="211" x2="196" y2="233" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><line x1="196" y1="222" x2="182.0" y2="222" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="177.0" y="226.5" font-size="13" fill="#1d4ed8" text-anchor="end" font-weight="700">A</text><line x1="214" y1="244" x2="214" y2="260" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="214,260 214,271 201,271 201,293 214,293 214,304" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="196" y1="271" x2="196" y2="293" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><line x1="196" y1="282" x2="182.0" y2="282" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="177.0" y="286.5" font-size="13" fill="#1d4ed8" text-anchor="end" font-weight="700">B</text><line x1="214" y1="304" x2="214" y2="320" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><polyline points="214,320 214,331 201,331 201,353 214,353 214,364" stroke="#1e293b" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="196" y1="331" x2="196" y2="353" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round"/><line x1="196" y1="342" x2="182.0" y2="342" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><text x="177.0" y="346.5" font-size="13" fill="#1d4ed8" text-anchor="end" font-weight="700">C</text><line x1="214" y1="364" x2="214" y2="396" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="214" y1="396" x2="214" y2="405" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="201" y1="405" x2="227" y2="405" stroke="#1e293b" stroke-width="2.0" stroke-linecap="round"/><line x1="206" y1="410" x2="222" y2="410" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><line x1="210.5" y1="415" x2="217.5" y2="415" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><rect x="436" y="276" width="186" height="116" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/><text x="529" y="298" font-size="12" fill="#166534" text-anchor="middle" font-weight="800">动态功耗核心参数</text><line x1="448" y1="306" x2="610" y2="306" stroke="#bbf7d0" stroke-width="1.4" stroke-linecap="round"/><text x="529" y="326" font-size="11.5" fill="#334155" text-anchor="middle" font-weight="700">p₀ = 1/8，p₁ = 7/8</text><text x="529" y="346" font-size="11.5" fill="#1d4ed8" text-anchor="middle" font-weight="700">α₀→₁ = α₁→₀ = 7/64</text><text x="529" y="366" font-size="11.5" fill="#7c3aed" text-anchor="middle" font-weight="700">αtotal = 7/32 ≈ 0.219</text><text x="529" y="384" font-size="12.5" fill="#15803d" text-anchor="middle" font-weight="800">P = 32.81 μW</text>
+</svg>
+        <div class="fig-cap">图 10：第 20 题(i) 三输入“与非”门 F = (ABC)̄ 完整 6 管静态 CMOS 电路图</div>
+      </div>
+
+      <div class="subq-title">(ii) 使用真值表计算两种逻辑翻转的活跃系数（5 分）</div>
+      <p>列出三输入“与非”门 <span class="math">F = <span class="ov">ABC</span></span> 的完整真值表（共 <span class="math">2<sup>3</sup> = 8</span> 种独立等概输入组合）：</p>
+      <table class="tbl">
+        <thead><tr><th>序号</th><th>A</th><th>B</th><th>C</th><th><span class="math">F = <span class="ov">ABC</span></span></th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>1</strong></td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td>1</td><td><strong>1</strong></td></tr>
+          <tr><td>2</td><td>0</td><td>1</td><td>0</td><td><strong>1</strong></td></tr>
+          <tr><td>3</td><td>0</td><td>1</td><td>1</td><td><strong>1</strong></td></tr>
+          <tr><td>4</td><td>1</td><td>0</td><td>0</td><td><strong>1</strong></td></tr>
+          <tr><td>5</td><td>1</td><td>0</td><td>1</td><td><strong>1</strong></td></tr>
+          <tr><td>6</td><td>1</td><td>1</td><td>0</td><td><strong>1</strong></td></tr>
+          <tr class="hl"><td>7</td><td>1</td><td>1</td><td>1</td><td><strong>0</strong></td></tr>
+        </tbody>
+      </table>
+      <p>由真值表统计输出为 0 与输出为 1 的状态数及对应概率：<span class="math">N<sub>0</sub> = 1</span>，<span class="math">N<sub>1</sub> = 7</span>，因此：</p>
+      <div class="math-block">
+        p<sub>0</sub> = <span class="frac"><span class="num">N<sub>0</sub></span><span class="den">2<sup>3</sup></span></span> = <span class="frac"><span class="num">1</span><span class="den">8</span></span> = 0.125 ，&nbsp;&nbsp;
+        p<sub>1</sub> = <span class="frac"><span class="num">N<sub>1</sub></span><span class="den">2<sup>3</sup></span></span> = <span class="frac"><span class="num">7</span><span class="den">8</span></span> = 0.875
+      </div>
+      <p>根据教材式 (7-6)、(7-7) 及例 7-12（p.128–131），分别计算 <span class="math">0 → 1</span> 与 <span class="math">1 → 0</span> 两种逻辑翻转的活跃系数及二者总和：</p>
+      <div class="math-block">
+        0 → 1 翻转活跃系数：α<sub>0→1</sub> = p<sub>0</sub> · p<sub>1</sub> = <span class="frac"><span class="num">1</span><span class="den">8</span></span> × <span class="frac"><span class="num">7</span><span class="den">8</span></span> = <span class="frac"><span class="num">7</span><span class="den">64</span></span> = <span class="ans-hi">0.109375</span>（≈ 0.109）<br/>
+        1 → 0 翻转活跃系数：α<sub>1→0</sub> = p<sub>1</sub> · p<sub>0</sub> = <span class="frac"><span class="num">7</span><span class="den">8</span></span> × <span class="frac"><span class="num">1</span><span class="den">8</span></span> = <span class="frac"><span class="num">7</span><span class="den">64</span></span> = <span class="ans-hi">0.109375</span>（≈ 0.109）<br/>
+        两种翻转的总活跃系数：α<sub>total</sub> = α<sub>0→1</sub> + α<sub>1→0</sub> = <span class="frac"><span class="num">7</span><span class="den">64</span></span> + <span class="frac"><span class="num">7</span><span class="den">64</span></span> = <span class="frac"><span class="num">7</span><span class="den">32</span></span> = <span class="ans-hi">0.21875</span>（≈ 0.219）
+      </div>
+
+      <div class="subq-title">(iii) 计算总的预期功耗（5 分）</div>
+      <p>套用教材式 (7-4) 与例 7-12(c)（p.128, 131）电容充放电总动态功耗公式 <span class="math">P = <span class="frac"><span class="num">1</span><span class="den">2</span></span> α<sub>total</sub> C<sub>L</sub> V<sub>DD</sub><sup>2</sup> f<sub>clk</sub></span>（物理本质：每次 <span class="math">0 → 1</span> 充电 PMOS 耗热 <span class="math"><span class="frac"><span class="num">1</span><span class="den">2</span></span> C<sub>L</sub> V<sub>DD</sub><sup>2</sup></span>，每次 <span class="math">1 → 0</span> 放电 NMOS 耗热 <span class="math"><span class="frac"><span class="num">1</span><span class="den">2</span></span> C<sub>L</sub> V<sub>DD</sub><sup>2</sup></span>，故 <span class="math"><span class="frac"><span class="num">1</span><span class="den">2</span></span> α<sub>total</sub> C<sub>L</sub> V<sub>DD</sub><sup>2</sup> f<sub>clk</sub></span> 与单向充电口径 <span class="math">α<sub>0→1</sub> C<sub>L</sub> V<sub>DD</sub><sup>2</sup> f<sub>clk</sub></span> <strong>数值完全相等</strong>！）：</p>
+      <div class="math-block">
+        P = <span class="frac"><span class="num">1</span><span class="den">2</span></span> · α<sub>total</sub> · C<sub>L</sub> · V<sub>DD</sub><sup>2</sup> · f<sub>clk</sub><br/>
+        &nbsp;&nbsp;= <span class="frac"><span class="num">1</span><span class="den">2</span></span> × <span class="frac"><span class="num">7</span><span class="den">32</span></span> × (50 × 10<sup>−15</sup> F) × (2.0 V)<sup>2</sup> × (1.5 × 10<sup>9</sup> Hz)<br/>
+        &nbsp;&nbsp;= <span class="frac"><span class="num">7</span><span class="den">64</span></span> × 300 × 10<sup>−6</sup> W
+        = <span class="frac"><span class="num">2100</span><span class="den">64</span></span> μW
+        = <span class="ans-hi">32.8125 μW ≈ 32.81 μW</span>（约 32.8 μW）
+      </div>
+      <div class="callout ok" style="margin-top:10px;">
+        <div class="callout-title">💡 考场规范书写小贴士</div>
+        本题题干结构与教材 <strong>例 7-12（p.130–131）</strong>完全一致（三小问字面一一对应！）。先分别算出 <span class="math">α<sub>0→1</sub> = α<sub>1→0</sub> = 7/64 ≈ 0.109</span>，再求和写出 <span class="math">α<sub>total</sub> = 7/32 = 0.21875 ≈ 0.219</span>，最后用 <span class="math">P = ½ α<sub>total</sub> C<sub>L</sub> V<sub>DD</sub><sup>2</sup> f<sub>clk</sub> = 32.81 μW</span>（若代入三位小数 0.219 则得 32.85 μW，保留分数中间值更精确），步骤严谨、稳拿全分！
+      </div>
+    </div>
+  </article>
+
+  <footer>
+    重庆邮电大学 2025-2026 学年第一学期《数字集成电路设计 A》（A 卷）全卷详析 · 依据课程教材《CMOS数字集成电路设计》与教学课件核验编写 · 支持直接离线浏览与 Ctrl+P 清晰打印
+  </footer>
+
+</main>
+
+<script>
+  function toggleQuiz() {
+    const isQuiz = document.body.classList.toggle('quiz-mode');
+    const btn = document.getElementById('quizToggle');
+    btn.textContent = isQuiz ? '👁️ 显示全部解析' : '🙈 隐藏答案自测';
+  }
+</script>
+</body>
+</html>
