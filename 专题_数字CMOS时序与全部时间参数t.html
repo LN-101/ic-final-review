@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数字 CMOS 集成电路设计 — 期末复习专题：全部时间与时序参数 t（τ、δ、T）大一统精讲</title>
+  <link rel="stylesheet" href="assets/katex/katex.min.css" />
+  <script defer src="assets/katex/katex.min.js"></script>
+  <script defer src="assets/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+  <link rel="stylesheet" href="assets/lecture.css" />
+  <style>
+    .hero.review-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0f766e 100%);
+      box-shadow: 0 12px 32px rgba(15, 118, 110, 0.2);
+      padding: 28px 32px;
+    }
+    .camp-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .camp-gate { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
+    .camp-ff   { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+    .camp-sys  { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .camp-bad  { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+
+    .dual-svg {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .dual-svg .svg-box {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .svg-cap {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--ink-light);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .formula-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 17px;
+      min-width: 0;
+    }
+    .formula-card.indigo-accent { border-top: 3px solid var(--primary); }
+    .formula-card.teal-accent   { border-top: 3px solid var(--teal); }
+    .formula-card.amber-accent  { border-top: 3px solid #d97706; }
+    .formula-card.rose-accent   { border-top: 3px solid var(--rose); }
+    .formula-card h4 { margin: 0 0 8px; font-size: 15px; }
+    .formula-card p  { margin: 6px 0; font-size: 14px; color: var(--ink-muted); }
+
+    .block-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .block-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 15px;
+      min-width: 0;
+    }
+    .block-card.indigo { border-top: 3px solid var(--primary); }
+    .block-card.teal   { border-top: 3px solid var(--teal); }
+    .block-card.amber  { border-top: 3px solid #d97706; }
+    .block-card h4 { margin: 0 0 6px; font-size: 14.5px; }
+    .block-card p  { margin: 0; font-size: 13.5px; color: var(--ink-muted); line-height: 1.55; }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .preset-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+    .seg-btn {
+      font: inherit;
+      font-size: 12.8px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn:hover { border-color: var(--primary); color: var(--primary); background: #f8faff; }
+    .seg-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .seg-btn.teal-active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .slider-grid .slider-row {
+      margin-bottom: 0;
+      padding: 9px 12px;
+      gap: 10px;
+    }
+    .slider-grid .slider-row label {
+      min-width: 120px;
+      font-size: 13.5px;
+    }
+    .slider-grid .val-readout {
+      min-width: 74px;
+      font-size: 13.5px;
+      padding: 2px 8px;
+    }
+
+    .iron-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .iron-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 15px;
+    }
+    .iron-card.teal  { border-left-color: var(--teal); }
+    .iron-card.amber { border-left-color: #d97706; }
+    .iron-card.rose  { border-left-color: var(--rose); }
+    .iron-title { font-weight: 700; font-size: 14.5px; color: var(--ink); margin-bottom: 4px; }
+    .iron-body  { font-size: 13.5px; color: var(--ink-muted); line-height: 1.55; }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+      align-items: center;
+    }
+    .sym-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+    code.inline-sym {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid #e2e8f0;
+    }
+    .hero code.inline-sym {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .sign-up   { color: #be123c; font-weight: 700; }
+    .sign-down { color: #0f766e; font-weight: 700; }
+    .sign-flat { color: #475569; font-weight: 700; }
+
+    details.orig-slide {
+      margin: 12px 0;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    details.orig-slide summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13.8px;
+      color: var(--primary-dark);
+    }
+    .slide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .slide-grid .fig-wrap { margin: 0; padding: 10px; }
+
+    .exam-chip {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #0f172a;
+      color: #fff;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .exam-chip.indigo { background: var(--primary); }
+    .exam-chip.teal   { background: var(--teal); }
+    .exam-chip.amber  { background: #b45309; }
+
+    @media (max-width: 840px) {
+      .dual-svg, .formula-grid, .block-grid-3, .slider-grid, .iron-grid, .slide-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media print {
+      .dual-svg, .formula-grid, .iron-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .block-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .preset-bar, .filter-bar, .slider-grid { display: none !important; }
+    }
+  </style>
+</head>
+<body class="lecture">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>← 复习总览</span>
+        <span class="brand-badge">数电专题</span>
+        <span>全部时间与时序参数 t（τ、δ、T）</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#sec-map">① 全部 t 总图鉴</a>
+        <a href="#sec-ff">② 触发器与延时元件</a>
+        <a href="#sec-sys">③ 漂移 δ 与抖动 t<sub>jit</sub></a>
+        <a href="#sec-gate">④ 门级与互连时间</a>
+        <a href="#sec-exam">⑤ 真题与自测</a>
+        <a href="数字CMOS_零基础期末复习.html" class="hw-link">数电主讲义</a>
+        <button class="print-btn" onclick="window.print()">打印 / PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero review-hero">
+      <h1>专题：数字 CMOS 全部时间与时序参数 $t$（$\tau, \delta, T$）大一统精讲</h1>
+      <p>打通《数字 CMOS 集成电路设计》第 4、5、6、8 章全部时间符号：从互连线 $RC$/Elmore、反相器 $\tau_r/\tau_f$ 与 $t_{PLH}/t_r$，到触发器 $t_{su}$（$t_{setup}$）、$t_{hold}$、$t_{cq}$、$t_{cw}$、D/Clk/Q 延时平移，再到系统级 $t_{logic}$、$t_{logic,cd}$、时钟漂移 $\delta$ 与抖动 $t_{jit}$——彻底消灭正负号混淆与下标 <code class="inline-sym">cd</code> 盲区。</p>
+      <div class="hero-meta">
+        <span class="hero-pill">出处：课件 Slide 88–90 / 113–127 / 202–226</span>
+        <span class="hero-pill">真题：23-24A 第 19–21 题 &amp; 25-26A 第 8、19 题</span>
+        <span class="hero-pill">周期铁律：$T > t_{cq}+t_{logic}+t_{su}-\delta+2t_{jit}$</span>
+        <span class="hero-pill">保持铁律：$t_{hold} < t_{cq,cd}+t_{logic,cd}-\delta-2t_{jit}$</span>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <nav class="roadmap" aria-label="本专题学习路线">
+      <a class="road-step" href="#sec-map">
+        <span class="road-num">01 · 全局图鉴</span>
+        <div class="road-title">全书所有 $t$ 一张表</div>
+        <div class="road-desc">三层级分类速查 + 厘清 <code class="inline-sym">tset</code> 与下标 <code class="inline-sym">cd</code> 的真正含义</div>
+      </a>
+      <a class="road-step" href="#sec-ff">
+        <span class="road-num">02 · 触发器级</span>
+        <div class="road-title">$t_{su}/t_{hold}/t_{cq}$ 与延时</div>
+        <div class="road-desc">内部路径公式 + D/Clk/Q 延时元件波形平移 + 交互沙盘 1</div>
+      </a>
+      <a class="road-step" href="#sec-sys">
+        <span class="road-num">03 · 系统级</span>
+        <div class="road-title">$t_{logic}$、$\delta$ 与 $t_{jit}$</div>
+        <div class="road-desc">空间漂移 vs 随机抖动、两条终极约束 + 流水线沙盘 2</div>
+      </a>
+      <a class="road-step" href="#sec-gate">
+        <span class="road-num">04 · 器件/门级</span>
+        <div class="road-title">RC、$\tau_r/\tau_f$ 与短路时间</div>
+        <div class="road-desc">Elmore $0.5RC$、$0.693RC$ vs $2.2RC$、P87 与 P90 速通</div>
+      </a>
+      <a class="road-step" href="#sec-exam">
+        <span class="road-num">05 · 真题验收</span>
+        <div class="road-title">压轴真题 + 8 条铁律</div>
+        <div class="road-desc">23-24A / 25-26A / Slide 226 全拆解 + 6 道易错自测</div>
+      </a>
+    </nav>
+
+    <!-- ==================== SECTION 1: COMPLETE SYMBOL ATLAS ==================== -->
+    <article class="card" id="sec-map">
+      <div class="lec-header">
+        <h2 class="lec-title"><span class="lec-num">专题 · 01</span> 全书“所有 $t$”三层全景图鉴（彻底分清谁管哪一层）</h2>
+        <span class="lec-tag">24 个时间符号一次归位，支持按层级筛选</span>
+      </div>
+
+      <div class="teacher-say">
+        <span class="teacher-label">为什么平时总觉得各种 $t$ 乱成一锅粥？</span>
+        因为书里横跨了<strong>三个尺度</strong>：第 4～6 章聊的是<strong>单个导线和逻辑门</strong>翻转要多久（$\tau, t_r, t_f, t_{PLH}$）；第 8 章前半段聊的是<strong>单个触发器</strong>端口上要守什么规矩（$t_{su}, t_{hold}, t_{cq}, t_{cw}$）；第 8 章后半段聊的是<strong>两级触发器 + 组合逻辑 + 时钟树</strong>组成的流水线系统怎么不出错（$T, t_{logic}, t_{logic,cd}, \delta, t_{jit}$）。只要先分清它在哪一层，公式永远不会串味！
+      </div>
+
+      <div class="block-grid-3">
+        <div class="block-card indigo">
+          <h4>① 器件 / 门 / 互连级（第 4–6 章）</h4>
+          <p>关心<strong>“0↔1 翻转有多快”</strong>：导线 $RC$ / Elmore 常数 $\tau$、P87 恒流 $\tau_r/\tau_f$、50% 传播延时 $t_{PLH}/t_{PHL}$、10–90% 边沿 $t_r/t_f$、缓冲器 $t_d$、短路时间 $t_1\text{–}t_3$。</p>
+        </div>
+        <div class="block-card teal">
+          <h4>② 单个触发器级（第 8.3–8.6 节）</h4>
+          <p>关心<strong>“数据怎么稳稳锁进主从锁存器”</strong>：建立 $t_{su}$、保持 $t_{hold}$、时钟到输出 $t_{cq}$、最小时钟脉宽 $t_{cw0}/t_{cw1}$、外接延时元件 $t_{D\text{-delay}}/t_{Clk\text{-delay}}$。</p>
+        </div>
+        <div class="block-card amber">
+          <h4>③ 流水线系统级（第 8.9–8.10 节）</h4>
+          <p>关心<strong>“两级寄存器之间既别迟到、也别抢跑”</strong>：时钟周期 $T$、组合逻辑最慢/最快延时 $t_{logic}/t_{logic,cd}$、时钟漂移 $\delta$、时钟抖动 $t_{jit}$。</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="按层级筛选时间参数">
+        <span class="preset-label">筛选层级：</span>
+        <button type="button" class="seg-btn active" data-tier="all">全部（24 项）</button>
+        <button type="button" class="seg-btn" data-tier="sys">③ 系统流水线级</button>
+        <button type="button" class="seg-btn" data-tier="ff">② 单个触发器级</button>
+        <button type="button" class="seg-btn" data-tier="gate">① 门级与互连级</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="symbolTable">
+          <thead>
+            <tr>
+              <th style="width:125px;">符号 / 常见别名</th>
+              <th style="width:88px;">层级</th>
+              <th style="width:170px;">中文名称</th>
+              <th>物理含义与核心表达式</th>
+              <th style="width:140px;">课件 / 考题出处</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Tier 3: System -->
+            <tr data-tier="sys">
+              <td>$T$ / $T_{\text{period}}$</td>
+              <td><span class="camp-badge camp-sys">③ 系统级</span></td>
+              <td>时钟周期 / 最小周期 $T_{\min}$</td>
+              <td>相邻两个有效时钟沿之间的标称间隔；最高工作频率 $F_{\max}=1/T_{\min}$。决定系统跑多快，但<strong>调大 $T$ 不能修复保持违例</strong>。</td>
+              <td>Slide 222、225；23-24A 第 20 题</td>
+            </tr>
+            <tr data-tier="sys">
+              <td>$t_{logic}$</td>
+              <td><span class="camp-badge camp-sys">③ 系统级</span></td>
+              <td>组合逻辑<strong>最大</strong>传播延时</td>
+              <td>两级寄存器之间组合逻辑电路里<strong>最慢那条关键路径</strong>的传输延时（Propagation Delay）。用于<strong>周期/建立约束</strong>（防迟到）。</td>
+              <td>Slide 222、225；23-24A 第 20 题</td>
+            </tr>
+            <tr data-tier="sys">
+              <td>$t_{logic,cd}$</td>
+              <td><span class="camp-badge camp-sys">③ 系统级</span></td>
+              <td>组合逻辑<strong>最小</strong>污染延时</td>
+              <td>组合逻辑里<strong>最快那条最短路径</strong>从输入刚变到输出最早开始晃动的时间（Contamination Delay）。用于<strong>保持约束</strong>（防抢跑冲掉旧值）。</td>
+              <td>Slide 224、225；23-24A 第 20 题</td>
+            </tr>
+            <tr data-tier="sys">
+              <td>$\delta$（Skew）</td>
+              <td><span class="camp-badge camp-sys">③ 系统级</span></td>
+              <td>时钟漂移（时钟偏斜）</td>
+              <td><strong>空间上的确定性到达时间差</strong>：$\delta = t_{\text{Clk-B}} - t_{\text{Clk-A}}$，<strong>可正可负</strong>。$\delta>0$（B 晚到）放宽建立但收紧保持；$\delta<0$（B 早到）收紧建立但放宽保持。</td>
+              <td>Slide 220、223–225；23-24A 第 20 题</td>
+            </tr>
+            <tr data-tier="sys">
+              <td>$t_{jit}$ / $2t_{jit}$</td>
+              <td><span class="camp-badge camp-sys">③ 系统级</span></td>
+              <td>时钟抖动（Jitter）</td>
+              <td><strong>时间上的随机噪声波动</strong>（源于 PLL 噪声、电源地弹）。单沿在 $[-t_{jit}, +t_{jit}]$ 内随机摆动，总宽度 $2t_{jit}$；最坏情况在周期与保持约束中<strong>两边都吃亏 $2t_{jit}$</strong>。</td>
+              <td>Slide 220、225；23-24A 第 20 题</td>
+            </tr>
+
+            <!-- Tier 2: Flip-flop -->
+            <tr data-tier="ff">
+              <td>$t_{su}$（$t_{\text{setup}}$ / <code class="inline-sym">tset</code>）</td>
+              <td><span class="camp-badge camp-ff">② 触发器</span></td>
+              <td>建立时间</td>
+              <td>有效时钟沿到来<strong>之前</strong>，输入 <code class="inline-sym">D</code> 须提前稳定的最短时间（$\text{Clk前沿} - \text{D前沿}$）。主从 D 触发器内：$t_{su} = t_{T1}+t_{I1}+t_{I2}$。</td>
+              <td>Slide 202–205；25-26A 第 8、19 题</td>
+            </tr>
+            <tr data-tier="ff">
+              <td>$t_{su,cd}$</td>
+              <td><span class="camp-badge camp-ff">② 触发器</span></td>
+              <td>统计建立时间（含工艺扰动）</td>
+              <td>课件 Slide 202–203 特有写法：$t_{su,cd} = t_{su} + cd$，表示叠加制造工艺扰动余量后的建立时间（注：见下方 <code class="inline-sym">cd</code> 专门辨析）。</td>
+              <td>Slide 202、203</td>
+            </tr>
+            <tr data-tier="ff">
+              <td>$t_{hold}$</td>
+              <td><span class="camp-badge camp-ff">② 触发器</span></td>
+              <td>保持时间</td>
+              <td>有效时钟沿到来<strong>之后</strong>，输入 <code class="inline-sym">D</code> 仍须维持稳定的最短时间（$\text{D后沿} - \text{Clk前沿}$）。$t_{hold}=t_{T1\text{-off}}-t_{T3\text{-on}}$，理想主从结构为 $0$；加 D 线延时后可变为<strong>负数</strong>。</td>
+              <td>Slide 202–205、208；25-26A 第 19 题</td>
+            </tr>
+            <tr data-tier="ff">
+              <td>$t_{cq}$</td>
+              <td><span class="camp-badge camp-ff">② 触发器</span></td>
+              <td>时钟到输出<strong>最大</strong>传播延时</td>
+              <td>有效时钟沿触发后，输出 <code class="inline-sym">Q</code> 稳定更新到新值所需的最长时间（$\text{Q前沿}-\text{Clk前沿}$）。主从结构内：$t_{cq} = t_{T3}+t_{I3}$。用于<strong>周期约束</strong>。</td>
+              <td>Slide 202–205；23-24A 第 20 题</td>
+            </tr>
+            <tr data-tier="ff">
+              <td>$t_{cq,cd}$</td>
+              <td><span class="camp-badge camp-ff">② 触发器</span></td>
+              <td>时钟到输出<strong>最小</strong>污染延时</td>
+              <td>系统保持约束（Slide 224–225）中指时钟沿后输出 <code class="inline-sym">Q</code> <strong>最早</strong>开始改变的最短时间（如 23-24A 中 $t_{cq}=350\text{ ps}, t_{cq,cd}=300\text{ ps}$）。</td>
+              <td>Slide 202、224–225；23-24A 第 20 题</td>
+            </tr>
+            <tr data-tier="ff">
+              <td>$t_{cw0}$ / $t_{pw}(0)$<br>$t_{cw1}$ / $t_{pw}(1)$</td>
+              <td><span class="camp-badge camp-ff">② 触发器</span></td>
+              <td>最小时钟脉宽（低/高电平）</td>
+              <td>保证主、从锁存器内部正反馈闭环来得及建立稳定所需的最小电平持续时间。上升沿触发器：$t_{cw0}=T_1+I_1+I_2$，$t_{cw1}=T_3+I_3+I_4$（下降沿则 0/1 角色互换）。</td>
+              <td>Slide 203–205；25-26A 第 19 题</td>
+            </tr>
+            <tr data-tier="ff">
+              <td>$t_{D\text{-delay}}$ / $t_D$</td>
+              <td><span class="camp-badge camp-ff">② 触发器</span></td>
+              <td>D 数据线附加延时</td>
+              <td>插在外部 <code class="inline-sym">D</code> 与 <code class="inline-sym">T1</code> 之间的延时元件。使采样窗口<strong>整体左移</strong>：$t_{su} + t_D$，$t_{hold} - t_D$，$t_{cq}$ 不变。</td>
+              <td>Slide 208–209、212、226</td>
+            </tr>
+            <tr data-tier="ff">
+              <td>$t_{Clk\text{-delay}}$ / $t_C$</td>
+              <td><span class="camp-badge camp-ff">② 触发器</span></td>
+              <td>Clk 时钟线附加延时</td>
+              <td>插在外部 <code class="inline-sym">Clk</code> 与内部 <code class="inline-sym">T1~T4</code> 之间的延时元件。使采样窗口<strong>整体右移</strong>：$t_{su} - t_C$，$t_{hold} + t_C$。</td>
+              <td>Slide 210–212、226</td>
+            </tr>
+            <tr data-tier="ff">
+              <td>$t_{Q\text{-delay}}$ / $t_Q$</td>
+              <td><span class="camp-badge camp-ff">② 触发器</span></td>
+              <td>Q 输出端附加延时</td>
+              <td>插在 <code class="inline-sym">I3</code> 与外部 <code class="inline-sym">Q</code> 之间的延时元件（见 Slide 226 的 80 ps 延时）。不影响 $t_{su}$ 与 $t_{hold}$，只直接拉长 $t_{cq} + t_Q$。</td>
+              <td>Slide 226</td>
+            </tr>
+            <tr data-tier="ff">
+              <td>$t_{T1}\!\sim\!t_{T4}$<br>$t_{I1}\!\sim\!t_{I4}$ / $t_{PD}$</td>
+              <td><span class="camp-badge camp-ff">② 触发器</span></td>
+              <td>内部传输门 / 反相器延时</td>
+              <td>触发器内部单个传输门（<code class="inline-sym">T1~T4</code>）与反相器（<code class="inline-sym">I1~I4</code>）的传播延时 $t_{PD}$。注意 <code class="inline-sym">T2, T4</code> 处于反馈闭环，不进常规 $t_{su}/t_{cq}$ 公式。</td>
+              <td>Slide 203–206；25-26A 第 19 题</td>
+            </tr>
+            <tr data-tier="ff">
+              <td><code class="inline-sym">tset</code> / <code class="inline-sym">set, reset</code></td>
+              <td><span class="camp-badge camp-ff">② 触发器</span></td>
+              <td>易混简称辨析</td>
+              <td>① 口语/部分习题把建立时间 $t_{setup}$ 简写成 <code class="inline-sym">tset</code>（即本课 $t_{su}$）；② Slide 213 为含异步置位(<code class="inline-sym">set</code>)/复位(<code class="inline-sym">reset</code>)触发器（本课不考异步恢复时间 $t_{rec}/t_{rem}$ 计算，只考逻辑功能）。</td>
+              <td>Slide 202、213</td>
+            </tr>
+
+            <!-- Tier 1: Gate & Interconnect -->
+            <tr data-tier="gate">
+              <td>$\tau = RC$</td>
+              <td><span class="camp-badge camp-gate">① 门/互连</span></td>
+              <td>集总 RC 时间常数</td>
+              <td>短导线/单阶 RC 网络的充放电特征时间常数，反映输出达到终值 $63.2\%$（$1-e^{-1}$）的时间。</td>
+              <td>Slide 88；23-24A 第 19 题</td>
+            </tr>
+            <tr data-tier="gate">
+              <td>$\tau_{Di}$ / $\tau_N$</td>
+              <td><span class="camp-badge camp-gate">① 门/互连</span></td>
+              <td>Elmore 分布式延时常数</td>
+              <td>RC 树节点 $i$ 延时 $\tau_{Di} = \sum C_k R_{ik}$；均匀 $N$ 段链 $\tau_N = \frac{N+1}{2N}RC \xrightarrow{N\to\infty} 0.5RC$（恰好是集总模型的一半）。</td>
+              <td>Slide 89–90；23-24A 第 19 题</td>
+            </tr>
+            <tr data-tier="gate">
+              <td>$\tau_{rise}$ ($\tau_r$)<br>$\tau_{fall}$ ($\tau_f$)</td>
+              <td><span class="camp-badge camp-gate">① 门/互连</span></td>
+              <td>反相器恒流翻转时间（P87 核心！）</td>
+              <td>第 5.7 节把饱和 MOS 近似为恒定电流源，电容从 $0\to V_{DD}$ 或 $V_{DD}\to 0$ 的时间：$\tau = \dfrac{C_L V_{DD}}{I_0}$。期末 15 分压轴换算核心！</td>
+              <td>Slide 113–114；教材 P87（重中之重）</td>
+            </tr>
+            <tr data-tier="gate">
+              <td>$t_{PLH}, t_{PHL}, t_p$</td>
+              <td><span class="camp-badge camp-gate">① 门/互连</span></td>
+              <td>50% 传播延迟时间</td>
+              <td>从输入跳变 50% 到输出越过 50% 中点的时间。一阶 RC 充电：$t_{PLH} = R C_L \ln 2 \approx 0.693 R C_L$；平均延时 $t_p = \frac{1}{2}(t_{PLH}+t_{PHL})$。</td>
+              <td>23-24A 第 21 题</td>
+            </tr>
+            <tr data-tier="gate">
+              <td>$t_r, t_f$（10%–90%）</td>
+              <td><span class="camp-badge camp-gate">① 门/互连</span></td>
+              <td>10%–90% 上升 / 下降时间</td>
+              <td>更精确工程定义：$t_f = t_B - t_A$（90%→10%），$t_r = t_D - t_C$（10%→90%）。一阶 RC 下：$t_r = t_f = R C_L \ln 9 \approx 2.2 R C_L$。</td>
+              <td>Slide 127；基础教程试卷</td>
+            </tr>
+            <tr data-tier="gate">
+              <td>$t_{di}$、$t_d$、$\tau_0$</td>
+              <td><span class="camp-badge camp-gate">① 门/互连</span></td>
+              <td>锥形缓冲器级延时与总延时</td>
+              <td>每级尺寸放大 $\alpha$ 倍，单级延时 $t_{di}=\alpha\tau_0$，总延时 $t_d = n\alpha\tau_0 = \ln(C_L/C_{in})\frac{\alpha}{\ln\alpha}\tau_0$，当 $\alpha_{opt}=e\approx 2.7$ 时总延时最小。</td>
+              <td>Slide 122–123；25-26A 填空</td>
+            </tr>
+            <tr data-tier="gate">
+              <td>$t_1, t_2, t_3$ 与 $\tau$</td>
+              <td><span class="camp-badge camp-gate">① 门/互连</span></td>
+              <td>短路电流导通时间点（P90 核心！）</td>
+              <td>输入斜坡跨越 $[V_{tn}, V_{DD}-|V_{tp}|]$ 期间 NMOS/PMOS 同时导通产生短路电流 $i_{sc}$：$t_1 = \frac{V_t}{V_{DD}}\tau$、$t_2=\frac{\tau}{2}$，决定 $I_{\text{mean}}$ 与 $P_{sc}=V_{DD}I_{\text{mean}}$。</td>
+              <td>Slide 118–119；教材 P90 自测 5-17</td>
+            </tr>
+            <tr data-tier="gate">
+              <td>⚠️ $T_{ox}$ / $t_{ox}$</td>
+              <td><span class="camp-badge camp-bad">非时间！</span></td>
+              <td>栅氧化层厚度（易混排雷）</td>
+              <td>注意在 $C_{ox} = \varepsilon_{ox}/t_{ox}$ 中小写 $t_{ox}$ 表示 <strong>thickness（厚度，单位 nm）</strong>，绝不是时间！</td>
+              <td>Slide 114</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pitfall">
+        <strong class="box-title">⚠️ 两大必考术语排雷：① <code class="inline-sym">tset</code> 是什么？② 下标 <code class="inline-sym">cd</code> 为什么在 Slide 202 和 Slide 225 看起来像两回事？</strong>
+        <ul style="margin:6px 0 0;">
+          <li><strong>关于 <code class="inline-sym">tset</code></strong>：不少同学和参考书会把建立时间 $t_{\text{setup}}$ 简写成 <code class="inline-sym">tset</code>，但在本课课件（Slide 202–225）与期末真题中，官方统一写作 <strong>$t_{su}$</strong>；而 Slide 213 的 <code class="inline-sym">set</code> / <code class="inline-sym">reset</code> 是触发器的异步置位/复位控制端口名。答题请规范写 $t_{su}$。</li>
+          <li><strong>关于下标 <code class="inline-sym">cd</code>（Contamination Delay，污染延时）</strong>：
+            <br>① 在<strong>系统时序计算与期末真题（Slide 224–225，23-24A 第 20 题）</strong>里，不带 <code class="inline-sym">cd</code> 的 $t_{cq}, t_{logic}$ 是<strong>最慢路径（最大传播延时）</strong>，用来算周期约束 $T$；带 <code class="inline-sym">cd</code> 的 $t_{cq,cd}, t_{logic,cd}$ 是<strong>最快路径（最小污染延时，数值一定比不带 <code class="inline-sym">cd</code> 的小！）</strong>，用来算保持时间约束（如 23-24A 第 20 题中 $t_{cq}=350\text{ ps} > t_{cq,cd}=300\text{ ps}$，$t_{logic}=600\text{ ps} > t_{logic,cd}=500\text{ ps}$）。
+            <br>② Slide 202 中文写了一句“$t_{cq,cd}=t_{cq}+cd$，考虑了工艺扰动”，这是译文里把统计学波动符号写成 <code class="inline-sym">+cd</code>（可正可负的偏差，取下界时即得最小污染延时）。<strong>考场算题一律记住：周期/建立选大（最慢，$t_{cq}, t_{logic}$），保持约束选小（最快，$t_{cq,cd}, t_{logic,cd}$）！</strong></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ==================== SECTION 2: FLIP-FLOP INTERNALS & DELAY ELEMENTS ==================== -->
+    <article class="card" id="sec-ff">
+      <div class="lec-header">
+        <h2 class="lec-title"><span class="lec-num">专题 · 02</span> 单个触发器内部公式 + 带延时元件（D 线 / Clk 线 / Q 线）</h2>
+        <span class="lec-tag">吃透 Slide 202–212 &amp; Slide 226，正负号永不出错</span>
+      </div>
+
+      <h3>2.1 内部时序参数的“路径直觉”：一眼背出 5 个公式</h3>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="上升沿主从D触发器内部关键路径与五大时序公式">
+          <defs>
+            <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/>
+            </marker>
+            <marker id="arr-ind" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4338ca"/>
+            </marker>
+            <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#be123c"/>
+            </marker>
+          </defs>
+          <rect x="8" y="8" width="744" height="234" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="380" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">上升沿主从 D 触发器（Clk=0 主透明，Clk: 0→1 触发锁存并送出 Q）内部关键路径</text>
+
+          <!-- Master box (tsu & tcw0) -->
+          <rect x="64" y="42" width="302" height="162" rx="10" fill="#eef2ff" stroke="#818cf8" stroke-width="1.6" stroke-dasharray="6,3"/>
+          <text x="215" y="59" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4338ca">主锁存器：t<tspan dy="2" font-size="8.5">su</tspan><tspan dy="-2"> = t</tspan><tspan dy="2" font-size="8.5">cw0</tspan><tspan dy="-2"> = T</tspan><tspan dy="2" font-size="8.5">1</tspan><tspan dy="-2"> + I</tspan><tspan dy="2" font-size="8.5">1</tspan><tspan dy="-2"> + I</tspan><tspan dy="2" font-size="8.5">2</tspan></text>
+
+          <!-- Slave box (tcq & tcw1) -->
+          <rect x="392" y="42" width="308" height="162" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.6" stroke-dasharray="6,3"/>
+          <text x="546" y="59" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c">从锁存器：t<tspan dy="2" font-size="8.5">cq</tspan><tspan dy="-2"> = T</tspan><tspan dy="2" font-size="8.5">3</tspan><tspan dy="-2"> + I</tspan><tspan dy="2" font-size="8.5">3</tspan><tspan dy="-2"> ｜ t</tspan><tspan dy="2" font-size="8.5">cw1</tspan><tspan dy="-2"> = T</tspan><tspan dy="2" font-size="8.5">3</tspan><tspan dy="-2"> + I</tspan><tspan dy="2" font-size="8.5">3</tspan><tspan dy="-2"> + I</tspan><tspan dy="2" font-size="8.5">4</tspan></text>
+
+          <!-- Input D -->
+          <circle cx="34" cy="108" r="3.8" fill="#0f172a"/>
+          <text x="23" y="113" text-anchor="end" font-size="14" font-weight="800" fill="#0f172a">D</text>
+          <line x1="38" y1="108" x2="96" y2="108" stroke="#4338ca" stroke-width="2.6"/>
+
+          <!-- T1 (Clk=0 on => PMOS C top, NMOS Cbar bottom) -->
+          <polygon points="96,97 96,119 110,108" fill="#fff" stroke="#4338ca" stroke-width="2"/>
+          <polygon points="124,97 124,119 110,108" fill="#fff" stroke="#4338ca" stroke-width="2"/>
+          <circle cx="110" cy="96.5" r="3.4" fill="#fff" stroke="#4338ca" stroke-width="1.8"/>
+          <line x1="110" y1="93" x2="110" y2="83" stroke="#4338ca" stroke-width="1.6"/>
+          <line x1="110" y1="115" x2="110" y2="128" stroke="#4338ca" stroke-width="1.6"/>
+          <text x="110" y="79" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4338ca">C</text>
+          <text x="110" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4338ca">C̄</text>
+          <text x="130" y="96" font-size="12" font-weight="800" fill="#4338ca">T₁</text>
+
+          <!-- Node after T1 to I1 -->
+          <line x1="124" y1="108" x2="244" y2="108" stroke="#4338ca" stroke-width="2.6"/>
+          <circle cx="158" cy="108" r="3.3" fill="#4338ca"/>
+          <!-- I1 -->
+          <polygon points="244,95 244,121 270,108" fill="#c7d2fe" stroke="#4338ca" stroke-width="2"/>
+          <circle cx="274.5" cy="108" r="4" fill="#fff" stroke="#4338ca" stroke-width="2"/>
+          <text x="256" y="90" text-anchor="middle" font-size="12" font-weight="800" fill="#4338ca">I₁</text>
+
+          <!-- Line I1 to T3 -->
+          <line x1="279" y1="108" x2="424" y2="108" stroke="#0f172a" stroke-width="2.2"/>
+          <circle cx="332" cy="108" r="3.3" fill="#4338ca"/>
+
+          <!-- Master feedback loop (I2 -> T2) -->
+          <polyline points="332,108 332,172 278,172" fill="none" stroke="#4338ca" stroke-width="2.2" marker-end="url(#arr-ind)"/>
+          <polygon points="276,159 276,185 250,172" fill="#c7d2fe" stroke="#4338ca" stroke-width="2"/>
+          <circle cx="245.5" cy="172" r="4" fill="#fff" stroke="#4338ca" stroke-width="2"/>
+          <text x="264" y="197" text-anchor="middle" font-size="12" font-weight="800" fill="#4338ca">I₂</text>
+          <line x1="241" y1="172" x2="210" y2="172" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,2"/>
+          <!-- T2 -->
+          <polygon points="182,161 182,183 196,172" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+          <polygon points="210,161 210,183 196,172" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+          <circle cx="196" cy="160.5" r="3.2" fill="#fff" stroke="#64748b" stroke-width="1.6"/>
+          <text x="196" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">C̄</text>
+          <text x="196" y="196" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">C (T₂ 截止)</text>
+          <polyline points="182,172 158,172 158,108" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,2"/>
+
+          <!-- T3 (Clk=1 on => PMOS Cbar top, NMOS C bottom) -->
+          <polygon points="424,97 424,119 438,108" fill="#fff" stroke="#be123c" stroke-width="2"/>
+          <polygon points="452,97 452,119 438,108" fill="#fff" stroke="#be123c" stroke-width="2"/>
+          <circle cx="438" cy="96.5" r="3.4" fill="#fff" stroke="#be123c" stroke-width="1.8"/>
+          <line x1="438" y1="93" x2="438" y2="83" stroke="#be123c" stroke-width="1.6"/>
+          <line x1="438" y1="115" x2="438" y2="128" stroke="#be123c" stroke-width="1.6"/>
+          <text x="438" y="79" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">C̄</text>
+          <text x="438" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">C</text>
+          <text x="458" y="96" font-size="12" font-weight="800" fill="#be123c">T₃</text>
+
+          <!-- Line T3 -> I3 -> Q -->
+          <line x1="452" y1="108" x2="574" y2="108" stroke="#be123c" stroke-width="2.6"/>
+          <circle cx="486" cy="108" r="3.3" fill="#be123c"/>
+          <!-- I3 -->
+          <polygon points="574,95 574,121 600,108" fill="#fecdd3" stroke="#be123c" stroke-width="2"/>
+          <circle cx="604.5" cy="108" r="4" fill="#fff" stroke="#be123c" stroke-width="2"/>
+          <text x="586" y="90" text-anchor="middle" font-size="12" font-weight="800" fill="#be123c">I₃</text>
+          <line x1="609" y1="108" x2="718" y2="108" stroke="#be123c" stroke-width="2.6" marker-end="url(#arr-rose)"/>
+          <circle cx="662" cy="108" r="3.3" fill="#be123c"/>
+          <circle cx="724" cy="108" r="3.8" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+          <text x="735" y="113" font-size="14" font-weight="800" fill="#0f172a">Q</text>
+
+          <!-- Slave feedback (I4 -> T4) -->
+          <polyline points="662,108 662,172 608,172" fill="none" stroke="#be123c" stroke-width="2.0" stroke-dasharray="5,2"/>
+          <polygon points="606,159 606,185 580,172" fill="#ffe4e6" stroke="#be123c" stroke-width="1.8"/>
+          <circle cx="575.5" cy="172" r="4" fill="#fff" stroke="#be123c" stroke-width="1.8"/>
+          <text x="594" y="197" text-anchor="middle" font-size="12" font-weight="800" fill="#be123c">I₄</text>
+          <line x1="571" y1="172" x2="540" y2="172" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,2"/>
+          <polygon points="512,161 512,183 526,172" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+          <polygon points="540,161 540,183 526,172" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+          <circle cx="526" cy="160.5" r="3.2" fill="#fff" stroke="#64748b" stroke-width="1.6"/>
+          <text x="526" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">C</text>
+          <text x="526" y="196" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">C̄ (T₄ 截止)</text>
+          <polyline points="512,172 486,172 486,108" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,2"/>
+
+          <!-- Bottom tip -->
+          <text x="380" y="227" text-anchor="middle" font-size="11.8" font-weight="700" fill="#334155">为什么 t<tspan dy="2" font-size="8.5">su</tspan><tspan dy="-2"> 包含 I</tspan><tspan dy="2" font-size="8.5">2</tspan><tspan dy="-2"> 但不含 T</tspan><tspan dy="2" font-size="8.5">2</tspan><tspan dy="-2">？因为 Clk=0 时 T</tspan><tspan dy="2" font-size="8.5">2</tspan><tspan dy="-2"> 关断，数据须提前穿过 I</tspan><tspan dy="2" font-size="8.5">2</tspan><tspan dy="-2"> 候在 T</tspan><tspan dy="2" font-size="8.5">2</tspan><tspan dy="-2"> 门口，等上升沿一来 T</tspan><tspan dy="2" font-size="8.5">2</tspan><tspan dy="-2"> 接通就能无缝接力自锁！</tspan></text>
+        </svg>
+      </div>
+
+      <div class="intuition">
+        <strong class="box-title">一秒判别“上升沿触发”还是“下降沿触发”（真题必送 2 分！）</strong>
+        盯住最左边第一个输入传输门 <strong>$T_1$</strong>（圆圈端是 PMOS，低电平导通；无圈端是 NMOS，高电平导通）：
+        <br>① 若 $T_1$ 在 <strong>$C=0$ 时导通</strong>（上面带圈接 $C$，下面接 $\overline{C}$），说明 $C=0$ 时主锁存器吃数据，$C: 0 \to 1$ 时 $T_1$ 关门锁存、$T_3$ 开门放行 $\Rightarrow$ <strong>上升沿触发</strong>；
+        <br>② 若 $T_1$ 在 <strong>$C=1$ 时导通</strong>（上面带圈接 $\overline{C}$，下面接 $C$），说明 $C=1$ 时吃数据，$C: 1 \to 0$ 时放行 $\Rightarrow$ <strong>下降沿触发</strong>（23-24A 第 20 题、25-26A 第 19 题原图均考此结构！）。
+      </div>
+
+      <h3>2.2 D 线 / Clk 线 / Q 线加延时元件：参数怎么变？</h3>
+      <p>本质上只有一条第一性原理：<strong>不管外部线加了什么延时，到达内部传输门 $T_1$ 门口的信号必须照旧满足触发器原本的内部 $t_{su,0}$ 和 $t_{hold,0}$</strong>。据此把外部端口的波形反推回去，就能秒得下表（设初始 $t_{hold,0}=0$，一般情况把 $0$ 换为 $t_{hold,0}$ 即可）：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:160px;">延时元件位置</th>
+              <th style="width:125px;">采样窗口移动</th>
+              <th>新建立时间 $t_{su}$</th>
+              <th>新保持时间 $t_{hold}$</th>
+              <th>时钟到输出 $t_{cq}$（外部端口口径）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Case 1：D 线加 $t_D$</strong><br><small>Slide 208–209</small></td>
+              <td>整体<strong>左移</strong> $t_D$</td>
+              <td><span class="sign-up">$t_{su,0} + t_D$（增大）</span></td>
+              <td><span class="sign-down">$t_{hold,0} - t_D$（减小，可负）</span></td>
+              <td><span class="sign-flat">$t_{cq,0}$（不变）</span></td>
+            </tr>
+            <tr>
+              <td><strong>Case 2：Clk 线加 $t_C$</strong><br><small>Slide 210–211</small></td>
+              <td>整体<strong>右移</strong> $t_C$</td>
+              <td><span class="sign-down">$t_{su,0} - t_C$（减小，可负）</span></td>
+              <td><span class="sign-up">$t_{hold,0} + t_C$（增大）</span></td>
+              <td>外部 Clk 起算：$t_{cq,0} + t_C$<br><small>（按内部 $T_3$ 处 Clk 起算为 $t_{cq,0}$）</small></td>
+            </tr>
+            <tr>
+              <td><strong>Case 3：D+Clk 均延时</strong><br><small>Slide 212</small></td>
+              <td>净移 $t_D - t_C$</td>
+              <td>$t_{su,0} + t_D - t_C$</td>
+              <td>$t_{hold,0} - t_D + t_C$</td>
+              <td>外部：$t_{cq,0} + t_C$<br><small>（Slide 212 简写为 $t_{cq,0}$）</small></td>
+            </tr>
+            <tr>
+              <td><strong>Case 4：三端全延时</strong><br><small>Slide 226（加 Q 线 $t_Q$）</small></td>
+              <td>窗口同 Case 3</td>
+              <td>$t_{su,0} + t_D - t_C$</td>
+              <td>$t_{hold,0} - t_D + t_C$</td>
+              <td><span class="sign-up">外部：$t_{cq,0} + t_C + t_Q$</span><br><small>（两级同构流水线时 $t_C$ 在总周期中正好抵消！）</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pitfall">
+        <strong class="box-title">📌 避坑两连：负时间代表什么？Slide 212 哪儿有笔误？</strong>
+        <ul style="margin:6px 0 0;">
+          <li><strong>负的 $t_{hold}$（如 $-1.8\text{ ns}$）</strong>：因为 D 线延时元件帮你把旧数据“暂存/拖延”在路上了，外部 <code class="inline-sym">D</code> 在时钟沿到来前 $1.8\text{ ns}$ 就可以提前撤掉，等时钟沿关断 $T_1$ 时，旧数据才刚好走完延时线！</li>
+          <li><strong>负的 $t_{su}$（如 $-0.3\text{ ns}$）</strong>：因为 Clk 线延时让内部采样沿晚到 $1.8\text{ ns}$，比原来 $1.5\text{ ns}$ 的建立需求还多拖延了 $0.3\text{ ns}$，所以外部 <code class="inline-sym">D</code> 甚至可以在外部 <code class="inline-sym">Clk</code> 上升沿到来<strong>之后 $0.3\text{ ns}$ 才到</strong>，依然能追上内部晚到的时钟沿！</li>
+          <li><strong>Slide 212 笔误勘误</strong>：课件中间那行印作 $t_{hold,DC} = t_{su,D} + t_{Clk\text{-delay}} = t_{Clk\text{-delay}} - t_{D\text{-delay}}$，中间的 $t_{su,D}$ 是打印笔误，本应写 $t_{hold,D} + t_{Clk\text{-delay}}$，最右边答案是对的。</li>
+        </ul>
+      </div>
+
+      <!-- INTERACTIVE LAB 1 -->
+      <div class="lab-box" id="lab-ff">
+        <div class="lab-head">
+          <span class="lab-title"><span class="lab-badge">交互沙盘 1</span> 触发器带 D / Clk / Q 延时元件 · 实时波形平移仿真器</span>
+          <span style="font-size:12.5px;color:var(--ink-light);">拖动滑块或点击课件原例预设，观察窗口如何左右平移</span>
+        </div>
+
+        <div class="preset-bar">
+          <span class="preset-label">一键载入课件例题：</span>
+          <button type="button" class="seg-btn active" data-ff-preset="s209">Slide 209 · 仅 D 线 (1.8 ns)</button>
+          <button type="button" class="seg-btn" data-ff-preset="s211">Slide 211 · 仅 Clk 线 (1.8 ns)</button>
+          <button type="button" class="seg-btn" data-ff-preset="s212">Slide 212 · D=2 / Clk=1 ns</button>
+          <button type="button" class="seg-btn" data-ff-preset="s226">Slide 226 · 三端 (70/50/80 ps)</button>
+          <button type="button" class="seg-btn" data-ff-preset="zero">清零无延时</button>
+        </div>
+
+        <div class="slider-grid">
+          <div class="slider-row">
+            <label for="ff-td">D 线延时 $t_D$</label>
+            <input type="range" id="ff-td" min="0" max="3" step="0.1" value="1.8" />
+            <span class="val-readout" id="ff-td-val">1.8 ns</span>
+          </div>
+          <div class="slider-row">
+            <label for="ff-tc">Clk 线延时 $t_C$</label>
+            <input type="range" id="ff-tc" min="0" max="3" step="0.1" value="0" />
+            <span class="val-readout" id="ff-tc-val">0.0 ns</span>
+          </div>
+          <div class="slider-row">
+            <label for="ff-tq">Q 线延时 $t_Q$</label>
+            <input type="range" id="ff-tq" min="0" max="2" step="0.1" value="0" />
+            <span class="val-readout" id="ff-tq-val">0.0 ns</span>
+          </div>
+          <div class="slider-row">
+            <label for="ff-tsu0">原始 $t_{su,0}$</label>
+            <input type="range" id="ff-tsu0" min="0.5" max="2.5" step="0.1" value="1.5" />
+            <span class="val-readout" id="ff-tsu0-val">1.5 ns</span>
+          </div>
+        </div>
+
+        <div class="svg-box">
+          <svg id="ff-svg" viewBox="0 0 740 332" width="740" height="332" role="img" aria-label="带延时元件的D触发器动态时序波形"></svg>
+        </div>
+
+        <div class="status-grid">
+          <div class="stat-pill" id="ff-pill-tsu">
+            <span class="stat-name">新建立时间 $t_{su}$</span>
+            <span class="stat-val" id="ff-out-tsu">3.3 ns</span>
+          </div>
+          <div class="stat-pill" id="ff-pill-thold">
+            <span class="stat-name">新保持时间 $t_{hold}$</span>
+            <span class="stat-val" id="ff-out-thold">-1.8 ns</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-name">窗口宽度 $t_{su}+t_{hold}$</span>
+            <span class="stat-val" id="ff-out-win">1.5 ns（不变）</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-name">新 $t_{cq}$（外部 / 内部沿）</span>
+            <span class="stat-val" id="ff-out-tcq">1.0 / 1.0 ns</span>
+          </div>
+        </div>
+
+        <div class="lab-comment" id="ff-comment"></div>
+      </div>
+
+      <details class="orig-slide">
+        <summary>📷 展开核对课件原图：Slide 202（参数定义）、Slide 208（D 线延时）、Slide 210（Clk 线延时）、Slide 226（三端延时）</summary>
+        <div class="slide-grid">
+          <div class="fig-wrap">
+            <a href="assets/slides/cmos_slide_202.jpg" target="_blank"><img src="assets/slides/cmos_slide_202.jpg" alt="Slide 202 边沿触发器时序参数" class="md" /></a>
+            <div class="fig-caption">Slide 202：8.3 边沿触发器时序参数定义</div>
+          </div>
+          <div class="fig-wrap">
+            <a href="assets/slides/cmos_slide_208.jpg" target="_blank"><img src="assets/slides/cmos_slide_208.jpg" alt="Slide 208 Case1 D线延时" class="md" /></a>
+            <div class="fig-caption">Slide 208：8.5 Case 1 — D 线延时公式与波形左移</div>
+          </div>
+          <div class="fig-wrap">
+            <a href="assets/slides/cmos_slide_210.jpg" target="_blank"><img src="assets/slides/cmos_slide_210.jpg" alt="Slide 210 Case2 Clk线延时" class="md" /></a>
+            <div class="fig-caption">Slide 210：8.5 Case 2 — Clk 线延时公式与波形右移</div>
+          </div>
+          <div class="fig-wrap">
+            <a href="assets/slides/cmos_slide_226.jpg" target="_blank"><img src="assets/slides/cmos_slide_226.jpg" alt="Slide 226 三端延时例题" class="md" /></a>
+            <div class="fig-caption">Slide 226：D(70ps) + Clk(50ps) + Q(80ps) 三端综合题</div>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <!-- ==================== SECTION 3: SKEW, JITTER & SYSTEM TIMING ==================== -->
+    <article class="card" id="sec-sys">
+      <div class="lec-header">
+        <h2 class="lec-title"><span class="lec-num">专题 · 03</span> 时钟漂移 $\delta$、抖动 $t_{jit}$ 与流水线系统双约束</h2>
+        <span class="lec-tag">期末 10 分压轴大题核心（Slide 220–225）</span>
+      </div>
+
+      <h3>3.1 一图分清两大时钟不理想因素：$\delta$（空间确定差） vs $t_{jit}$（时间随机晃）</h3>
+
+      <div class="dual-svg">
+        <!-- SVG 3A: Skew delta -->
+        <div class="svg-box">
+          <svg viewBox="0 0 460 220" width="460" height="220" role="img" aria-label="时钟漂移 delta 正负方向与物理意义">
+            <text x="230" y="21" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">(a) 时钟漂移 δ = t<tspan dy="2" font-size="9">Clk-B</tspan><tspan dy="-2"> − t</tspan><tspan dy="2" font-size="9">Clk-A</tspan><tspan dy="-2">（空间固定差，可正可负）</tspan></text>
+
+            <!-- Clk-A -->
+            <text x="58" y="68" text-anchor="end" font-size="12.5" font-weight="700" fill="#4338ca">Clk-A</text>
+            <polyline points="68,78 120,78 120,48 210,48 210,78 300,78 300,48 390,48 390,78 440,78" fill="none" stroke="#4338ca" stroke-width="2.2"/>
+            <line x1="120" y1="44" x2="120" y2="178" stroke="#4338ca" stroke-width="1.3" stroke-dasharray="4,3"/>
+            <line x1="300" y1="44" x2="300" y2="178" stroke="#4338ca" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+            <!-- Clk-B positive skew -->
+            <text x="58" y="122" text-anchor="end" font-size="12.5" font-weight="700" fill="#0f766e">Clk-B</text>
+            <text x="58" y="135" text-anchor="end" font-size="10" font-weight="700" fill="#0f766e">(δ &gt; 0)</text>
+            <polyline points="68,134 156,134 156,104 246,104 246,134 336,134 336,104 426,104 426,134 440,134" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+            <line x1="156" y1="98" x2="156" y2="164" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="4,3"/>
+            <line x1="336" y1="98" x2="336" y2="164" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+            <!-- Delta span highlight -->
+            <rect x="120" y="144" width="36" height="16" rx="3" fill="#ccfbf1" stroke="#0f766e" stroke-width="1"/>
+            <text x="138" y="156" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">+δ</text>
+            <rect x="300" y="144" width="36" height="16" rx="3" fill="#ccfbf1" stroke="#0f766e" stroke-width="1"/>
+            <text x="318" y="156" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">+δ</text>
+
+            <rect x="10" y="174" width="440" height="38" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
+            <text x="230" y="189" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f766e">δ &gt; 0（B 晚到）：下一拍多给 δ（利 Setup），本拍晚关门（害 Hold）</text>
+            <text x="230" y="205" text-anchor="middle" font-size="10.2" font-weight="700" fill="#be123c">δ &lt; 0（B 早到）：下一拍少给 |δ|（害 Setup），本拍早关门（利 Hold）</text>
+          </svg>
+          <div class="svg-cap">漂移 $\delta$ 是<strong>双刃剑</strong>：放宽建立就必然收紧保持，反之亦然（Slide 223–224）</div>
+        </div>
+
+        <!-- SVG 3B: Jitter 2*t_jit -->
+        <div class="svg-box">
+          <svg viewBox="0 0 460 220" width="460" height="220" role="img" aria-label="时钟抖动为何按 2*t_jit 计算最坏情况">
+            <text x="230" y="21" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">(b) 时钟抖动 t<tspan dy="2" font-size="9">jit</tspan><tspan dy="-2">（PLL 随机波动，为何两边都罚 2t</tspan><tspan dy="2" font-size="9">jit</tspan><tspan dy="-2">？）</tspan></text>
+
+            <!-- Jitter bands on launch and capture -->
+            <rect x="100" y="42" width="56" height="114" fill="#ffe4e6" stroke="#fda4af" stroke-dasharray="3,2"/>
+            <rect x="304" y="42" width="56" height="114" fill="#ffe4e6" stroke="#fda4af" stroke-dasharray="3,2"/>
+
+            <!-- Nominal edges -->
+            <line x1="128" y1="40" x2="128" y2="160" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+            <line x1="332" y1="40" x2="332" y2="160" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+            <!-- Worst-case setup edges: Launch late (+tjit) & Capture early (-tjit) -->
+            <polyline points="42,102 156,102 156,64 238,64 238,102 304,102 304,64 420,64" fill="none" stroke="#be123c" stroke-width="2.4"/>
+            <text x="114" y="54" text-anchor="middle" font-size="9.8" font-weight="700" fill="#9f1239">−t<tspan dy="2" font-size="7.5">jit</tspan></text>
+            <text x="142" y="54" text-anchor="middle" font-size="9.8" font-weight="700" fill="#9f1239">+t<tspan dy="2" font-size="7.5">jit</tspan></text>
+            <text x="318" y="54" text-anchor="middle" font-size="9.8" font-weight="700" fill="#9f1239">−t<tspan dy="2" font-size="7.5">jit</tspan></text>
+            <text x="346" y="54" text-anchor="middle" font-size="9.8" font-weight="700" fill="#9f1239">+t<tspan dy="2" font-size="7.5">jit</tspan></text>
+
+            <!-- Shrunk effective period -->
+            <line x1="156" y1="126" x2="304" y2="126" stroke="#be123c" stroke-width="2"/>
+            <line x1="156" y1="118" x2="156" y2="134" stroke="#be123c" stroke-width="2"/>
+            <line x1="304" y1="118" x2="304" y2="134" stroke="#be123c" stroke-width="2"/>
+            <text x="230" y="121" text-anchor="middle" font-size="11.2" font-weight="800" fill="#be123c">最坏有效周期 = T − 2t<tspan dy="2" font-size="8.5">jit</tspan></text>
+            <text x="230" y="146" text-anchor="middle" font-size="10.2" font-weight="700" fill="#475569">发射沿最晚(+t<tspan dy="2" font-size="8">jit</tspan><tspan dy="-2">) + 捕获沿最早(−t</tspan><tspan dy="2" font-size="8">jit</tspan><tspan dy="-2">) ⇒ 净缩水 2t</tspan><tspan dy="2" font-size="8">jit</tspan><tspan dy="-2">!</tspan></text>
+
+            <rect x="10" y="174" width="440" height="38" rx="7" fill="#fff1f2" stroke="#fecdd3"/>
+            <text x="230" y="189" text-anchor="middle" font-size="10.2" font-weight="700" fill="#9f1239">周期约束：有效周期缩水 2t<tspan dy="2" font-size="8">jit</tspan><tspan dy="-2"> ⇒ 右边 +2t</tspan><tspan dy="2" font-size="8">jit</tspan><tspan dy="-2">（迫使 T 增大）</tspan></text>
+            <text x="230" y="205" text-anchor="middle" font-size="10.2" font-weight="700" fill="#9f1239">保持约束：A 最早(−t<tspan dy="2" font-size="8">jit</tspan><tspan dy="-2">)发新数、B 最晚(+t</tspan><tspan dy="2" font-size="8">jit</tspan><tspan dy="-2">)关门 ⇒ 右边 −2t</tspan><tspan dy="2" font-size="8">jit</tspan><tspan dy="-2">（更严！）</tspan></text>
+          </svg>
+          <div class="svg-cap">抖动 $t_{jit}$ <strong>百害无一利</strong>：两个沿总能凑出最倒霉的相反方向，所以两边都扣 $2t_{jit}$！</div>
+        </div>
+      </div>
+
+      <h3>3.2 两条终极系统时序铁律（从“赛跑”直觉秒推！）</h3>
+      <div class="formula-grid">
+        <div class="formula-card indigo-accent">
+          <h4>① 建立时间 / 时钟周期约束（防迟到 · 看最慢路径）</h4>
+          <div class="formula-block">
+            $$T_{\text{period}} > t_{cq} + t_{logic} + t_{su} - \delta + 2t_{jit}$$
+            $$F_{\max} = \frac{1}{T_{\min}} = \frac{1}{t_{cq} + t_{logic} + t_{su} - \delta + 2t_{jit}}$$
+          </div>
+          <p><strong>人话推导</strong>：第 1 拍 Clk-A 发射的数据，走完最慢的 $t_{cq} + t_{logic}$，还得提前 $t_{su}$ 站稳，才能赶上第 2 拍 Clk-B 的采样沿（$T + \delta - 2t_{jit}$）。即：$t_{cq} + t_{logic} + t_{su} < T + \delta - 2t_{jit}$，移项即得！</p>
+          <p><strong>怎么修 Setup 违例？</strong>① 降频（增大 $T$）；② 减小 $t_{logic}$（插流水线寄存器/优化关键路径）；③ 提高 $V_{DD}$ 加速；④ 引入适量正漂移 $\delta>0$。</p>
+        </div>
+
+        <div class="formula-card rose-accent">
+          <h4>② 保持时间约束（防抢跑 · 看最快路径）</h4>
+          <div class="formula-block">
+            $$t_{hold} < t_{cq,cd} + t_{logic,cd} - \delta - 2t_{jit}$$
+          </div>
+          <p><strong>人话推导</strong>：同一拍中，Clk-A 刚发出的<strong>新数据</strong>走最快的污染路径 $t_{cq,cd} + t_{logic,cd}$ 冲向 B，绝不能在 Clk-B（晚到 $\delta$ 且可能抖动到最晚）还没彻底过完保持期 $t_{hold}$ 之前就把旧数据冲掉！即：$t_{cq,cd} + t_{logic,cd} > t_{hold} + \delta + 2t_{jit}$，移项即得！</p>
+          <p><strong>怎么修 Hold 违例？</strong><strong style="color:#be123c;">注意式子里根本没有 $T$！降频/拉大周期完全无效！</strong>必须：① 在数据路径插缓冲器（增大 $t_{logic,cd}$ / 加 D 线延时）；② 减小正漂移 $\delta$ 与抖动 $t_{jit}$。</p>
+        </div>
+      </div>
+
+      <div class="takeaway">
+        <strong class="box-title">💡 Slide 223 课堂提问满分答法：“若 Clk-A 和 Clk-B 上均有相同延时呢？”</strong>
+        因为漂移的定义是<strong>两路时钟到达时间之差</strong> $\delta = t_{\text{Clk-B}} - t_{\text{Clk-A}}$，如果 A 和 B 串联了完全相同的延时 $\Delta t$，则 $\delta = (t_0+\Delta t)-(t_0+\Delta t)=0$，两级时钟一起平移，<strong>对周期约束 $T$（最高主频 $F_{\max}$）和保持约束 $t_{hold}$ 均无影响！</strong>
+      </div>
+
+      <!-- INTERACTIVE LAB 2 -->
+      <div class="lab-box" id="lab-sys">
+        <div class="lab-head">
+          <span class="lab-title"><span class="lab-badge">交互沙盘 2</span> 两级流水线系统时序预算与违例诊断仪（单位：ps）</span>
+          <span style="font-size:12.5px;color:var(--ink-light);">实时看 $\delta$、$t_{jit}$、$t_{logic,cd}$ 和 $T$ 如何左右 Setup / Hold 红绿灯</span>
+        </div>
+
+        <div class="preset-bar">
+          <span class="preset-label">一键载入情景：</span>
+          <button type="button" class="seg-btn active" data-sys-preset="exam23">23-24A 第 20 题（δ=−60, t_jit=40）</button>
+          <button type="button" class="seg-btn" data-sys-preset="holdbad">🔥 正漂移诱发 Hold 违例</button>
+          <button type="button" class="seg-btn" data-sys-preset="setupbad">🔥 高频诱发 Setup 违例</button>
+          <button type="button" class="seg-btn" data-sys-preset="fixhold">✅ 插 Buffer（增 D 延时）修 Hold</button>
+        </div>
+
+        <div class="slider-grid">
+          <div class="slider-row">
+            <label for="sys-T">设定周期 $T$</label>
+            <input type="range" id="sys-T" min="1000" max="2600" step="20" value="1800" />
+            <span class="val-readout" id="sys-T-val">1800 ps</span>
+          </div>
+          <div class="slider-row">
+            <label for="sys-delta">时钟漂移 $\delta$</label>
+            <input type="range" id="sys-delta" min="-200" max="260" step="10" value="-60" />
+            <span class="val-readout" id="sys-delta-val">-60 ps</span>
+          </div>
+          <div class="slider-row">
+            <label for="sys-tjit">时钟抖动 $t_{jit}$</label>
+            <input type="range" id="sys-tjit" min="0" max="120" step="10" value="40" />
+            <span class="val-readout" id="sys-tjit-val">40 ps</span>
+          </div>
+          <div class="slider-row">
+            <label for="sys-tlogic">组合最大 $t_{logic}$</label>
+            <input type="range" id="sys-tlogic" min="200" max="1100" step="20" value="600" />
+            <span class="val-readout" id="sys-tlogic-val">600 ps</span>
+          </div>
+          <div class="slider-row">
+            <label for="sys-tlogic-cd">组合最小 $t_{logic,cd}$</label>
+            <input type="range" id="sys-tlogic-cd" min="0" max="700" step="20" value="500" />
+            <span class="val-readout" id="sys-tlogic-cd-val">500 ps</span>
+          </div>
+          <div class="slider-row">
+            <label for="sys-thold">寄存器 $t_{hold}$</label>
+            <input type="range" id="sys-thold" min="0" max="350" step="10" value="0" />
+            <span class="val-readout" id="sys-thold-val">0 ps</span>
+          </div>
+        </div>
+
+        <div class="svg-box">
+          <svg id="sys-svg" viewBox="0 0 740 248" width="740" height="248" role="img" aria-label="两级流水线时序预算与保持竞速动态时间轴"></svg>
+        </div>
+
+        <div class="status-grid">
+          <div class="stat-pill">
+            <span class="stat-name">最小周期 $T_{\min}$</span>
+            <span class="stat-val" id="sys-out-tmin">1640 ps</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-name">最高频率 $F_{\max}$</span>
+            <span class="stat-val" id="sys-out-fmax">609.8 MHz</span>
+          </div>
+          <div class="stat-pill" id="sys-pill-setup">
+            <span class="stat-name">Setup 裕度（$T - T_{\min}$）</span>
+            <span class="stat-val" id="sys-out-setup">+160 ps ✓</span>
+          </div>
+          <div class="stat-pill" id="sys-pill-hold">
+            <span class="stat-name">Hold 裕度（上限 $- t_{hold}$）</span>
+            <span class="stat-val" id="sys-out-hold">+780 ps ✓</span>
+          </div>
+        </div>
+
+        <div class="lab-comment" id="sys-comment"></div>
+      </div>
+
+      <details class="orig-slide">
+        <summary>📷 展开核对课件原图：Slide 220（漂移与抖动）、Slide 223（正负漂移）、Slide 225（终极双约束）</summary>
+        <div class="slide-grid">
+          <div class="fig-wrap">
+            <a href="assets/slides/cmos_slide_220.jpg" target="_blank"><img src="assets/slides/cmos_slide_220.jpg" alt="Slide 220 时钟漂移和抖动" class="md" /></a>
+            <div class="fig-caption">Slide 220：8.9 时钟漂移（可正可负）与抖动（范围 $2t_{jit}$）</div>
+          </div>
+          <div class="fig-wrap">
+            <a href="assets/slides/cmos_slide_223.jpg" target="_blank"><img src="assets/slides/cmos_slide_223.jpg" alt="Slide 223 延时在Clk-B与Clk-A对比" class="md" /></a>
+            <div class="fig-caption">Slide 223：延时在 Clk-B（$-\delta$）vs 延时在 Clk-A（$+\delta$）</div>
+          </div>
+          <div class="fig-wrap" style="grid-column:1 / -1;">
+            <a href="assets/slides/cmos_slide_225.jpg" target="_blank"><img src="assets/slides/cmos_slide_225.jpg" alt="Slide 225 考虑漂移和抖动的时序约束" class="md" /></a>
+            <div class="fig-caption">Slide 225：8.10 考虑漂移和抖动的终极双约束公式</div>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <!-- ==================== SECTION 4: GATE & INTERCONNECT TIMING ==================== -->
+    <article class="card" id="sec-gate">
+      <div class="lec-header">
+        <h2 class="lec-title"><span class="lec-num">专题 · 04</span> 门级与互连级全部时间参数速通（第 4–6 章必考 $t$ 与 $\tau$）</h2>
+        <span class="lec-tag">把 $0.5RC$、$0.693RC$、$2.2RC$、P87 与 P90 一次打穿</span>
+      </div>
+
+      <p>除了第 8 章的时序约束，整本《数字 CMOS》还有 <strong>4 组高频时间参数</strong>，尤其 <strong>P87 的 $\tau_r / \tau_f$（15 分综合大题）</strong> 与 <strong>P90 的短路功耗时间参数（10 分计算题）</strong> 是今年《重中之重》直接点名的核心！</p>
+
+      <div class="formula-grid">
+        <div class="formula-card indigo-accent">
+          <h4>1. 第 4 章：互连线集总 $RC$ 与 Elmore 延时 $\tau$</h4>
+          <div class="formula-block">
+            $$\tau_{Di} = \sum_{k=1}^{N} C_k R_{ik}$$
+            $$\tau_N = \frac{N+1}{2N}RC \xrightarrow{N\to\infty} \mathbf{0.5\,RC}$$
+          </div>
+          <p><strong>物理直觉</strong>：RC 树中 $R_{ik}$ 是源端分别走到节点 $i$ 和节点 $k$ 的<strong>共享路径电阻</strong>。均匀长导线无限细分的 Elmore 延时为 <strong>$0.5RC$</strong>（集总模型 $RC$ 的一半，因为前段电容无需流过后段电阻；23-24A 第 19 题原题）。</p>
+        </div>
+
+        <div class="formula-card teal-accent">
+          <h4>2. 一阶 RC 的三大时间系数：$0.693$ vs $1$ vs $2.2$</h4>
+          <div class="formula-block">
+            $$t_{PLH} = t_{PHL} = RC\ln 2 \approx \mathbf{0.693\,RC}\quad(0 \to 50\%)$$
+            $$\tau = \mathbf{1.0\,RC}\;(63.2\%),\quad t_r = t_f = RC\ln 9 \approx \mathbf{2.2\,RC}$$
+          </div>
+          <p><strong>考场极速避坑</strong>（23-24A 第 21 题 &amp; 教程试卷）：问<strong>传播延迟 $t_{PLH}/t_{PHL}$</strong> 算 $50\%$ 用 $\ln 2 \approx 0.693$；问<strong>10%–90% 上升/下降时间 $t_r/t_f$</strong> 用 $\ln 9 \approx 2.2$（如 $RC=50\text{ ns} \Rightarrow t_f \approx 110\text{ ns}$）！</p>
+        </div>
+
+        <div class="formula-card amber-accent">
+          <h4>3. 第 5.7 节（🔥 P87 15 分大题）：恒定电流源 $\tau_{rise}$ / $\tau_{fall}$</h4>
+          <div class="formula-block">
+            $$\tau_r = \frac{C_L V_{DD}}{I_{Dp}} = \frac{2L\,C_L V_{DD}}{W\mu_p C_{ox}(-V_{DD}-V_{tp})^2}$$
+            $$\tau_f = \frac{C_L V_{DD}}{I_{Dn}} = \frac{2L\,C_L V_{DD}}{W\mu_n C_{ox}(V_{DD}-V_{tn})^2}$$
+          </div>
+          <p><strong>提分技巧</strong>：和前面指数模型不同，P87 把翻转中的 MOS 管当作恒流源 $\Delta V = \frac{I_0}{C_L}\Delta t$，故 $\tau \propto \dfrac{C_L}{(W/L)\cdot\mu\cdot(V_{DD}-|V_t|)^2}$。多输入 NAND/NOR 考最坏支路：<strong>$N$ 个串联管等效宽长比 $\div N$（延时 $\times N$）</strong>，并联单管导通看最慢 1 支！</p>
+        </div>
+
+        <div class="formula-card rose-accent">
+          <h4>4. 第 5.10 节锥形缓冲器 $t_d$ &amp; 第 5.8 节 P90 短路时间</h4>
+          <div class="formula-block">
+            $$t_d = n\alpha\tau_0 = \ln\!\left(\frac{C_L}{C_{in}}\right)\frac{\alpha}{\ln\alpha}\tau_0$$
+            $$\alpha_{\text{opt}} = e \approx 2.7,\qquad n_{\text{opt}} = \ln\!\left(\frac{C_L}{C_{in}}\right)$$
+            $$I_{\text{mean}} = \frac{1}{T}\int_0^T i_{sc}(t)\,dt,\qquad P_{sc} = V_{DD} I_{\text{mean}}$$
+          </div>
+          <p><strong>P90 矩形脉冲秒杀法（自测 5-17）</strong>：若题图给每周期 1 个宽 $\tau_{\text{pulse}}$、高 $I_{\text{peak}}$ 的矩形电流脉冲，直接按占空比面积算 $I_{\text{mean}} = I_{\text{peak}} \cdot \dfrac{\tau_{\text{pulse}}}{T}$（$T = 1/f$），别死背带 $\frac{4}{T}$ 的理想对称斜坡积分！</p>
+        </div>
+      </div>
+
+      <!-- SVG comparing RC 50%, 63.2%, 10-90% and Constant-current linear ramp -->
+      <div class="svg-box">
+        <svg viewBox="0 0 740 198" width="740" height="198" role="img" aria-label="一阶RC指数响应三大时间点与P87恒流源线性斜坡对比">
+          <rect x="6" y="6" width="728" height="186" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+          <!-- Left: RC Exponential -->
+          <text x="195" y="26" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">(a) 一阶 RC 指数充电：三个经典时间系数一眼区分</text>
+          <line x1="48" y1="162" x2="364" y2="162" stroke="#1e293b" stroke-width="1.8"/>
+          <line x1="48" y1="162" x2="48" y2="38" stroke="#1e293b" stroke-width="1.8"/>
+          <text x="42" y="47" text-anchor="end" font-size="10.5" font-weight="700" fill="#1e293b">V<tspan dy="2" font-size="8">DD</tspan></text>
+          <line x1="48" y1="46" x2="354" y2="46" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+
+          <!-- 90%, 50%, 10% horizontal lines -->
+          <line x1="48" y1="58" x2="354" y2="58" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+          <text x="42" y="61" text-anchor="end" font-size="9.5" fill="#0f766e" font-weight="700">90%</text>
+          <line x1="48" y1="104" x2="354" y2="104" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+          <text x="42" y="107" text-anchor="end" font-size="9.5" fill="#4338ca" font-weight="700">50%</text>
+          <line x1="48" y1="150" x2="354" y2="150" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+          <text x="42" y="153" text-anchor="end" font-size="9.5" fill="#0f766e" font-weight="700">10%</text>
+
+          <!-- Exponential curve: x(t) = 48 + 90*t, y(t) = 162 - 116*(1 - exp(-t)) -->
+          <path d="M 48,162 C 68,118 112,72 190,56 C 245,48 300,46.8 352,46.3" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
+
+          <!-- t=0.105 (10%): x=58; t=0.693 (50%): x=110; t=1.0 (63.2%): x=138; t=2.303 (90%): x=255 -->
+          <line x1="110" y1="104" x2="110" y2="162" stroke="#4338ca" stroke-width="1.4" stroke-dasharray="3,2"/>
+          <circle cx="110" cy="104" r="3.8" fill="#4338ca"/>
+          <text x="110" y="177" text-anchor="middle" font-size="10.2" font-weight="800" fill="#4338ca">0.693RC (t<tspan dy="2" font-size="7.5">PLH</tspan><tspan dy="-2">)</tspan></text>
+
+          <line x1="58" y1="150" x2="58" y2="162" stroke="#0f766e" stroke-width="1.3"/>
+          <line x1="255" y1="58" x2="255" y2="162" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="3,2"/>
+          <circle cx="58" cy="150" r="3.2" fill="#0f766e"/>
+          <circle cx="255" cy="58" r="3.8" fill="#0f766e"/>
+          <line x1="58" y1="78" x2="255" y2="78" stroke="#0f766e" stroke-width="1.8"/>
+          <rect x="116" y="67" width="96" height="20" rx="4" fill="#f0fdfa" stroke="#99f6e4"/>
+          <text x="164" y="81" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">t<tspan dy="2" font-size="8">r</tspan><tspan dy="-2"> ≈ 2.2 RC</tspan></text>
+
+          <!-- Divider -->
+          <line x1="382" y1="22" x2="382" y2="180" stroke="#e2e8f0" stroke-width="1.5"/>
+
+          <!-- Right: P87 Constant Current Ramp -->
+          <text x="558" y="26" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">(b) 第 5.7 节 P87 恒定电流源模型（直线满摆幅）</text>
+          <line x1="422" y1="162" x2="704" y2="162" stroke="#1e293b" stroke-width="1.8"/>
+          <line x1="422" y1="162" x2="422" y2="38" stroke="#1e293b" stroke-width="1.8"/>
+          <text x="416" y="49" text-anchor="end" font-size="10.5" font-weight="700" fill="#1e293b">V<tspan dy="2" font-size="8">DD</tspan></text>
+          <line x1="422" y1="46" x2="694" y2="46" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+
+          <!-- Linear ramp -->
+          <polyline points="422,162 456,162 572,46 694,46" fill="none" stroke="#d97706" stroke-width="2.8"/>
+          <line x1="456" y1="162" x2="456" y2="136" stroke="#d97706" stroke-dasharray="3,2"/>
+          <line x1="572" y1="46" x2="572" y2="162" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <line x1="456" y1="146" x2="572" y2="146" stroke="#d97706" stroke-width="2"/>
+          <text x="514" y="139" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">τ<tspan dy="2" font-size="8.5">rise</tspan><tspan dy="-2"> = C</tspan><tspan dy="2" font-size="8.5">L</tspan><tspan dy="-2">V</tspan><tspan dy="2" font-size="8.5">DD</tspan><tspan dy="-2"> / I</tspan><tspan dy="2" font-size="8.5">Dp</tspan></text>
+          <text x="634" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">0 → V<tspan dy="2" font-size="8">DD</tspan><tspan dy="-2"> 全摆幅</tspan></text>
+          <text x="634" y="114" text-anchor="middle" font-size="10.5" fill="#64748b">斜率 = I<tspan dy="2" font-size="8">0</tspan><tspan dy="-2"> / C</tspan><tspan dy="2" font-size="8">L</tspan></text>
+          <text x="558" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">考 P87 比例换算：W/L 翻倍 ⇒ τ 减半；C<tspan dy="2" font-size="8">L</tspan><tspan dy="-2"> 翻倍 ⇒ τ 翻倍！</tspan></text>
+        </svg>
+      </div>
+    </article>
+
+    <!-- ==================== SECTION 5: PAST EXAMS, IRON RULES & QUIZ ==================== -->
+    <article class="card" id="sec-exam">
+      <div class="lec-header">
+        <h2 class="lec-title"><span class="lec-num">专题 · 05</span> 期末压轴真题全拆解 + 考前 30 秒铁律 + 6 题自测</h2>
+        <span class="lec-tag">把最容易丢分的三类大题与智慧树易错题一次通关</span>
+      </div>
+
+      <h3>5.1 三道最具代表性的考场压轴题</h3>
+
+      <div class="example-box">
+        <div class="example-head">
+          <span class="example-badge">真题 1</span>
+          <span class="example-title"><span class="exam-chip indigo">23-24 A 卷 第 20 题（10 分）</span> 下降沿触发器 + 负漂移 $\delta$ + 抖动 $t_{jit}$ 流水线计算</span>
+        </div>
+        <p><strong>题干要点</strong>：传输门 $T_1\text{–}T_4 = 150\text{ ps}$，反相器 $I_1\text{–}I_4 = 200\text{ ps}$，$T_1$ 上端接 $\overline{C}$ 下端接 $C$。流水线参数：$\delta = -60\text{ ps}$，$t_{jit} = 40\text{ ps}$，$t_{logic} = 600\text{ ps}$，$t_{logic,cd} = 500\text{ ps}$，$t_{cq,cd} = 300\text{ ps}$。</p>
+        <ol class="step-list">
+          <li><strong>判沿</strong>：$C=1$ 时 $T_1$ 导通采样主锁存器，$C: 1 \to 0$ 时 $T_1$ 关断、$T_3$ 导通送至 $Q$ $\Rightarrow$ <strong>下降沿触发</strong>。</li>
+          <li><strong>单触发器参数</strong>：$t_{su} = T_1 + I_1 + I_2 = 150 + 200 + 200 = \mathbf{550\text{ ps}}$；$t_{hold} = \mathbf{0\text{ ps}}$；$t_{cq} = T_3 + I_3 = 150 + 200 = \mathbf{350\text{ ps}}$。</li>
+          <li><strong>最高频率（注意 $\delta=-60$ 带负号代入！）</strong>：
+            $$T_{\min} = t_{cq} + t_{logic} + t_{su} - \delta + 2t_{jit} = 350 + 600 + 550 - (-60) + 2\times 40 = \mathbf{1640\text{ ps}}$$
+            $$F_{\max} = \frac{1}{1640\times 10^{-12}\text{ s}} \approx \mathbf{609.8\text{ MHz}}$$
+          </li>
+          <li><strong>保持时间约束（全选带 <code class="inline-sym">cd</code> 的最小延时！）</strong>：
+            $$t_{hold} < t_{cq,cd} + t_{logic,cd} - \delta - 2t_{jit} = 300 + 500 - (-60) - 2\times 40 = \mathbf{780\text{ ps}}$$
+            实际 $t_{hold} = 0\text{ ps} < 780\text{ ps}$，留有 780 ps 充裕余量，<strong>满足保持约束！</strong>
+          </li>
+        </ol>
+      </div>
+
+      <div class="example-box">
+        <div class="example-head">
+          <span class="example-badge">真题 2</span>
+          <span class="example-title"><span class="exam-chip teal">25-26 A 卷 第 19 题（10 分 · 例 8-3）</span> 延时表求 $t_{su}, t_{hold}, t_{cq}$ 与最小时钟脉宽</span>
+        </div>
+        <p><strong>题干要点</strong>：下降沿 D 触发器，$T_1=T_3=2\text{ ns}$，$T_2=T_4=0\text{ ns}$，$I_1=I_3=1\text{ ns}$，$I_2=I_4=2\text{ ns}$。</p>
+        <div class="formula-block">
+          $$t_{su} = T_1+I_1+I_2 = 2+1+2 = \mathbf{5\text{ ns}},\qquad t_{hold} = \mathbf{0\text{ ns}},\qquad t_{cq} = T_3+I_3 = 2+1 = \mathbf{3\text{ ns}}$$
+          $$t_{pw}(Clk=1) = T_1+I_1+I_2 = \mathbf{5\text{ ns}},\qquad t_{pw}(Clk=0) = T_3+I_3+I_4 = 2+1+2 = \mathbf{5\text{ ns}}$$
+        </div>
+        <p style="margin-bottom:0;font-size:13.8px;color:var(--ink-muted);"><strong>易错提醒</strong>：算 $t_{cq}$ 只要 $T_3+I_3$（数据到输出 $Q$ 就完成了），但算从锁存器的最小时钟脉宽 $t_{pw}$ 时必须把反馈反相器 $I_4$ 加上（$T_3+I_3+I_4$），因为得等反馈信号转回来候在 $T_4$ 门口，从锁存器下一半周期才锁得住！</p>
+      </div>
+
+      <div class="example-box">
+        <div class="example-head">
+          <span class="example-badge">课件压轴</span>
+          <span class="example-title"><span class="exam-chip amber">Slide 226</span> D 线 70 ps + Clk 线 50 ps + Q 线 80 ps 三端全带延时如何算系统极限？</span>
+        </div>
+        <ol class="step-list">
+          <li><strong>先写出单个复合触发器（外部端口口径）的新参数</strong>：
+            $$t_{su}' = t_{su,0} + 70 - 50 = t_{su,0} + 20\text{ ps},\qquad t_{hold}' = t_{hold,0} - 70 + 50 = t_{hold,0} - 20\text{ ps}$$
+            $$t_{cq}' = t_{cq,0} + 50 + 80 = t_{cq,0} + 130\text{ ps}$$
+          </li>
+          <li><strong>再代入两级相同触发器的流水线（见证 $+50\text{ ps}$ 与 $-50\text{ ps}$ 精确抵消！）</strong>：
+            $$T_{\min} = t_{cq}' + t_{logic} + t_{su}' = (t_{cq,0}+50+80) + t_{logic} + (t_{su,0}+70-50) = t_{cq,0} + t_{su,0} + t_{logic} + \mathbf{150\text{ ps}}$$
+            $$t_{hold,0} < t_{cq,cd,0} + t_{logic,cd} + 80 + 70 = t_{cq,cd,0} + t_{logic,cd} + \mathbf{150\text{ ps}}$$
+          </li>
+        </ol>
+        <p style="margin-bottom:0;font-size:13.8px;color:var(--ink-muted);"><strong>绝妙自洽验证</strong>：站在整个流水线看，前级 <code class="inline-sym">Q</code> 延时 80 ps 和后级 <code class="inline-sym">D</code> 延时 70 ps 都串在数据通路里（总共拖慢 150 ps），所以最小周期加 150 ps、保持上限放宽 150 ps；而每级触发器都有的 50 ps 时钟延时属于共模延时（$\delta = 50 - 50 = 0$），完全抵消！</p>
+      </div>
+
+      <h3>5.2 考前 30 秒 · 八大时序方向铁律</h3>
+      <div class="iron-grid">
+        <div class="iron-card">
+          <div class="iron-title">铁律 1｜D 线加延时 $t_D$：左移窗口</div>
+          <div class="iron-body">$t_{su} \uparrow (+t_D)$，$t_{hold} \downarrow (-t_D$，可负$)$，$t_{cq}$ 不变。<strong>Setup 变紧、Hold 变松</strong>（插 Buffer 修 Hold 的原理！）。</div>
+        </div>
+        <div class="iron-card teal">
+          <div class="iron-title">铁律 2｜Clk 线加延时 $t_C$：右移窗口</div>
+          <div class="iron-body">$t_{su} \downarrow (-t_C$，可负$)$，$t_{hold} \uparrow (+t_C)$。窗口总宽度 $t_{su}+t_{hold}$ 永远守恒。</div>
+        </div>
+        <div class="iron-card amber">
+          <div class="iron-title">铁律 3｜漂移 $\delta = t_{\text{Clk-B}} - t_{\text{Clk-A}}$ 正负别背反</div>
+          <div class="iron-body">延时在 B（$\delta>0$，B 晚到）：公式里两条约束都是 <strong>$-\delta$</strong>——周期里 $-\delta$ 是省时间（利 Setup），保持上限里 $-\delta$ 是扣上限（害 Hold）！</div>
+        </div>
+        <div class="iron-card rose">
+          <div class="iron-title">铁律 4｜抖动 $t_{jit}$ 两头都罚 $2t_{jit}$</div>
+          <div class="iron-body">周期约束右边 <strong>$+2t_{jit}$</strong>（推高 $T_{\min}$），保持约束右边 <strong>$-2t_{jit}$</strong>（压低 $t_{hold}$ 上限），两边都让你更难受。</div>
+        </div>
+        <div class="iron-card">
+          <div class="iron-title">铁律 5｜周期选最慢，保持选最快（<code class="inline-sym">cd</code>）</div>
+          <div class="iron-body">算 $T_{\min}$ 用最大传播延时 $t_{cq}, t_{logic}$；算 $t_{hold}$ 上限用最小污染延时 $t_{cq,cd}, t_{logic,cd}$。</div>
+        </div>
+        <div class="iron-card rose">
+          <div class="iron-title">铁律 6｜降频修 Setup，绝修不了 Hold！</div>
+          <div class="iron-body">保持约束不等式里没有 $T$！芯片一旦流片出现 Hold 违例，调低时钟频率也没用，只能改版加数据延时或调时钟树。</div>
+        </div>
+        <div class="iron-card teal">
+          <div class="iron-title">铁律 7｜主从触发器内部 4 组公式</div>
+          <div class="iron-body">$t_{su}=T_1+I_1+I_2$；$t_{hold}=0$；$t_{cq}=T_3+I_3$；主/从最小脉宽分别把 $I_2$ / $I_4$ 算全，$T_2, T_4$ 不入式。</div>
+        </div>
+        <div class="iron-card amber">
+          <div class="iron-title">铁律 8｜门级三大 RC 常数别串台</div>
+          <div class="iron-body">Elmore 无限细分 $=0.5RC$；50% 传播延时 $t_{PLH}=0.693RC$；10–90% 边沿 $t_r=2.2RC$；P87 恒流 $\tau = C_L V_{DD}/I_0$。</div>
+        </div>
+      </div>
+
+      <h3>5.3 考前 6 题极速自测（含智慧树高频错题）</h3>
+
+      <details class="quiz">
+        <summary>Q1（智慧树错题 #33 判断题）：D 线延时增加会使 hold time violation 更容易发生。对还是错？</summary>
+        <div class="quiz-ans">
+          <strong>答案：错！</strong><br>
+          D 线延时增加会让外部等效 $t_{hold} = t_{hold,0} - t_D$ 变小（或者系统视角看，新数据更晚冲到下一级 D 端），因此<strong>保持时间裕度增大，更不容易发生 Hold Violation</strong>。恰恰相反，D 线延时增加会让 <strong>Setup Violation</strong> 更容易发生。
+        </div>
+      </details>
+
+      <details class="quiz">
+        <summary>Q2（智慧树错题 #40 多选题）：关于 CLK 线延时和 D 线延时对建立/保持时间影响，以下哪些正确？<br>A. CLK线延时增大会减少setup裕度　B. D线延时增大可能导致setup violation　C. CLK线延时增大会增加hold裕度　D. D线延时增大会减少hold裕度</summary>
+        <div class="quiz-ans">
+          <strong>答案：仅 B 正确！</strong><br>
+          逐项拆解（指接收端触发器的 CLK 线 / D 线延时）：
+          <br>• <strong>A 错</strong>：接收端 CLK 线延时增大（即正漂移 $\delta>0$），采样沿晚到，反而<strong>增加</strong> Setup 裕度（等效 $t_{su}$ 减小）；
+          <br>• <strong>B 对</strong>：D 线延时增大，数据到达更晚（等效 $t_{su}$ 增大），容易导致 Setup Violation；
+          <br>• <strong>C 错</strong>：接收端 CLK 线延时增大，新数据更容易提前冲垮旧值，会<strong>减少</strong> Hold 裕度（等效 $t_{hold}$ 增大）；
+          <br>• <strong>D 错</strong>：D 线延时增大会<strong>增加</strong> Hold 裕度（等效 $t_{hold}$ 减小）。
+        </div>
+      </details>
+
+      <details class="quiz">
+        <summary>Q3（Slide 211 课件原例）：原触发器 $t_{su,0}=1.5\text{ ns}$、$t_{hold,0}=0\text{ ns}$、$t_{cq,0}=1\text{ ns}$，若在 Clk 线串入 $1.8\text{ ns}$ 延时元件，新的 $t_{su}$ 和 $t_{hold}$ 是多少？负 $t_{su}$ 怎么画波形？</summary>
+        <div class="quiz-ans">
+          <strong>答案：$t_{su} = 1.5 - 1.8 = -0.3\text{ ns}$，$t_{hold} = 0 + 1.8 = +1.8\text{ ns}$。</strong><br>
+          波形画法：数据 <code class="inline-sym">D</code> 整个窗口相对外部 <code class="inline-sym">Clk</code> 上升沿<strong>向右平移 $1.8\text{ ns}$</strong>——<code class="inline-sym">D</code> 的前沿甚至可以在外部 <code class="inline-sym">Clk</code> 上升沿<strong>之后 $0.3\text{ ns}$ 才跳变</strong>，并保持到外部 <code class="inline-sym">Clk</code> 上升沿之后 $1.8\text{ ns}$ 处结束（总脉冲宽度仍为 $1.8 - 0.3 = 1.5\text{ ns}$）。你可以直接在上面「交互沙盘 1」点 <code class="inline-sym">Slide 211</code> 预设直观核对！
+        </div>
+      </details>
+
+      <details class="quiz">
+        <summary>Q4（系统级易错）：两级流水线出现保持时间违例（Hold Violation），工程师把系统时钟频率从 500 MHz 降到 100 MHz（周期拉大 5 倍），能修好吗？为什么？</summary>
+        <div class="quiz-ans">
+          <strong>答案：不能！</strong><br>
+          保持时间约束 $t_{hold} < t_{cq,cd} + t_{logic,cd} - \delta - 2t_{jit}$ 发生在<strong>同一个时钟沿</strong>引发的“新数据抢跑”竞争中，表达式与时钟周期 $T$ 完全无关。正确修复方法是在最短数据路径中<strong>插入延时缓冲器（增大 $t_{logic,cd}$）</strong>或减小接收端时钟正漂移 $\delta$。
+        </div>
+      </details>
+
+      <details class="quiz">
+        <summary>Q5（23-24A 第 20 题变式）：如果流水线原本是负漂移 $\delta = -60\text{ ps}$，现在通过调整时钟树变为正漂移 $\delta = +60\text{ ps}$（其余不变），最高工作频率 $F_{\max}$ 和保持时间上限各怎么变？</summary>
+        <div class="quiz-ans">
+          <strong>答案：$F_{\max}$ 提高（$T_{\min}$ 减小 120 ps），但保持时间上限收紧 120 ps！</strong><br>
+          • $T_{\min} = 350 + 600 + 550 - (+60) + 80 = 1520\text{ ps}$（比原来 1640 ps 少了 120 ps），$F_{\max}$ 由 609.8 MHz 提升至 <strong>657.9 MHz</strong>；
+          <br>• 保持约束上限 $= 300 + 500 - (+60) - 80 = \mathbf{660\text{ ps}}$（比原来 780 ps 少了 120 ps）。正漂移典型体现“牺牲保持换主频”。
+        </div>
+      </details>
+
+      <details class="quiz">
+        <summary>Q6（门级 RC 辨析）：某 RC 网络时间常数 $\tau = RC = 50\text{ ns}$，求它的 50% 传播延时 $t_{PLH}$ 和 10%–90% 下降时间 $t_f$ 分别是多少？若把它拆成无限段分布式长导线，Elmore 时间常数是多少？</summary>
+        <div class="quiz-ans">
+          <strong>答案</strong>：
+          <br>• 50% 传播延时：$t_{PLH} = 0.693\,RC = 0.693 \times 50 \approx \mathbf{34.65\text{ ns}}$；
+          <br>• 10%–90% 下降时间：$t_f = RC \ln 9 \approx 2.2 \times 50 \approx \mathbf{110\text{ ns}}$（精确 $109.9\text{ ns}$）；
+          <br>• 无限段分布式 Elmore 常数：$\tau_\infty = 0.5\,RC = \mathbf{25\text{ ns}}$。
+        </div>
+      </details>
+
+      <div class="footer-nav">
+        <a href="index.html">← 返回期末复习总览</a>
+        <a href="数字CMOS_零基础期末复习.html">前往《数字 CMOS》完整主讲义 →</a>
+        <a href="数集期末真题/数集期末真题_23-24A卷_详细解答.html">刷 23-24A 真题第 20 题 →</a>
+        <a href="数集智慧树题库/index.html">刷智慧树阶段性测试 →</a>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      /* ==================== 1. SYMBOL TABLE FILTER ==================== */
+      const filterBtns = document.querySelectorAll('.filter-bar .seg-btn');
+      const tableRows = document.querySelectorAll('#symbolTable tbody tr');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const tier = btn.dataset.tier;
+          tableRows.forEach(tr => {
+            tr.style.display = (tier === 'all' || tr.dataset.tier === tier) ? '' : 'none';
+          });
+        });
+      });
+
+      /* ==================== 2. LAB 1: FF WITH DELAY ELEMENTS ==================== */
+      const ffTd = document.getElementById('ff-td');
+      const ffTc = document.getElementById('ff-tc');
+      const ffTq = document.getElementById('ff-tq');
+      const ffTsu0 = document.getElementById('ff-tsu0');
+      const ffSvg = document.getElementById('ff-svg');
+
+      let ffState = { unit: 'ns', thold0: 0, tcq0: 1.0, scale: 82 }; // px per unit
+
+      const FF_PRESETS = {
+        s209: { unit: 'ns', maxD: 3, maxC: 3, maxQ: 2, minS: 0.5, maxS: 2.5, step: 0.1, td: 1.8, tc: 0.0, tq: 0.0, tsu0: 1.5, thold0: 0, tcq0: 1.0, scale: 82 },
+        s211: { unit: 'ns', maxD: 3, maxC: 3, maxQ: 2, minS: 0.5, maxS: 2.5, step: 0.1, td: 0.0, tc: 1.8, tq: 0.0, tsu0: 1.5, thold0: 0, tcq0: 1.0, scale: 82 },
+        s212: { unit: 'ns', maxD: 3, maxC: 3, maxQ: 2, minS: 0.5, maxS: 2.5, step: 0.1, td: 2.0, tc: 1.0, tq: 0.0, tsu0: 1.5, thold0: 0, tcq0: 1.0, scale: 76 },
+        s226: { unit: 'ps', maxD: 150, maxC: 150, maxQ: 150, minS: 50, maxS: 250, step: 5, td: 70, tc: 50, tq: 80, tsu0: 150, thold0: 0, tcq0: 100, scale: 1.05 },
+        zero: { unit: 'ns', maxD: 3, maxC: 3, maxQ: 2, minS: 0.5, maxS: 2.5, step: 0.1, td: 0.0, tc: 0.0, tq: 0.0, tsu0: 1.5, thold0: 0, tcq0: 1.0, scale: 82 }
+      };
+
+      function fmtFF(v) {
+        const dec = ffState.unit === 'ps' ? 0 : 1;
+        const s = Number(v).toFixed(dec);
+        return (s === '-0.0' || s === '-0') ? (dec ? '0.0' : '0') : s;
+      }
+
+      function applyFFPreset(key) {
+        const p = FF_PRESETS[key];
+        ffState = { unit: p.unit, thold0: p.thold0, tcq0: p.tcq0, scale: p.scale };
+        ffTd.max = p.maxD; ffTd.step = p.step; ffTd.value = p.td;
+        ffTc.max = p.maxC; ffTc.step = p.step; ffTc.value = p.tc;
+        ffTq.max = p.maxQ; ffTq.step = p.step; ffTq.value = p.tq;
+        ffTsu0.min = p.minS; ffTsu0.max = p.maxS; ffTsu0.step = p.step; ffTsu0.value = p.tsu0;
+        renderFF();
+      }
+
+      function renderFF() {
+        const td = parseFloat(ffTd.value);
+        const tc = parseFloat(ffTc.value);
+        const tq = parseFloat(ffTq.value);
+        const tsu0 = parseFloat(ffTsu0.value);
+        const thold0 = ffState.thold0;
+        const tcq0 = ffState.tcq0;
+        const u = ffState.unit;
+        const sc = ffState.scale;
+
+        document.getElementById('ff-td-val').textContent = `${fmtFF(td)} ${u}`;
+        document.getElementById('ff-tc-val').textContent = `${fmtFF(tc)} ${u}`;
+        document.getElementById('ff-tq-val').textContent = `${fmtFF(tq)} ${u}`;
+        document.getElementById('ff-tsu0-val').textContent = `${fmtFF(tsu0)} ${u}`;
+
+        const tsu = tsu0 + td - tc;
+        const thold = thold0 - td + tc;
+        const tcqExt = tcq0 + tc + tq;
+        const tcqInt = tcq0 + tq;
+        const win = tsu + thold;
+
+        document.getElementById('ff-out-tsu').textContent = `${fmtFF(tsu)} ${u}`;
+        document.getElementById('ff-out-thold').textContent = `${fmtFF(thold)} ${u}`;
+        document.getElementById('ff-out-win').textContent = `${fmtFF(win)} ${u}（恒定）`;
+        document.getElementById('ff-out-tcq').textContent = `${fmtFF(tcqExt)} / ${fmtFF(tcqInt)} ${u}`;
+
+        const pTsu = document.getElementById('ff-pill-tsu');
+        const pTh = document.getElementById('ff-pill-thold');
+        pTsu.className = 'stat-pill ' + (tsu < 0 ? 'state-sat' : (td > tc ? 'state-tri' : ''));
+        pTh.className = 'stat-pill ' + (thold < 0 ? 'state-sat' : (thold > 0 ? 'state-off' : ''));
+
+        // Build SVG waveforms anchored at external Clk rising edge xClk = 390
+        const xClk = 390;
+        const xL = 92, xR = 716;
+        const clamp = x => Math.max(xL + 8, Math.min(xR - 8, x));
+
+        // Original D window (no delay)
+        const d0Start = clamp(xClk - tsu0 * sc);
+        const d0End = clamp(xClk + thold0 * sc);
+
+        // New D window
+        const dStart = clamp(xClk - tsu * sc);
+        const dEnd = clamp(xClk + thold * sc);
+
+        // Internal Clk at T1/T3
+        const xClkInt = clamp(xClk + tc * sc);
+
+        // Q transition
+        const xQ = clamp(xClk + tcqExt * sc);
+
+        // Row y coordinates
+        const yD_hi = 60, yD_lo = 96;
+        const yC_hi = 136, yC_lo = 172;
+        const yCi_hi = 204, yCi_lo = 238;
+        const yQ_hi = 272, yQ_lo = 306;
+
+        const clkPulse = Math.min(180, Math.max(90, 1.8 * (u === 'ps' ? 100 : 1) * sc));
+
+        let svg = `
+          <rect x="4" y="4" width="732" height="324" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+          <!-- External Clk reference line -->
+          <line x1="${xClk}" y1="24" x2="${xClk}" y2="316" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <text x="${xClk}" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">外部 Clk 上升沿 (t = 0)</text>
+
+          <!-- Internal Clk reference line if tc > 0 -->
+          ${tc > 0 ? `
+            <line x1="${xClkInt}" y1="128" x2="${xClkInt}" y2="316" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="3,3"/>
+          ` : ''}
+
+          <!-- Labels -->
+          <text x="82" y="83" text-anchor="end" font-size="12.5" font-weight="800" fill="#4338ca">D (外部)</text>
+          <text x="82" y="159" text-anchor="end" font-size="12.5" font-weight="800" fill="#0f172a">Clk (外部)</text>
+          <text x="82" y="226" text-anchor="end" font-size="12" font-weight="800" fill="#0f766e">T₁处 Clk</text>
+          <text x="82" y="294" text-anchor="end" font-size="12.5" font-weight="800" fill="#be123c">Q (外部)</text>
+
+          <!-- Original D ghost waveform -->
+          <polyline points="${xL},${yD_lo} ${d0Start},${yD_lo} ${d0Start + 8},${yD_hi} ${d0End - 4},${yD_hi} ${d0End + 4},${yD_lo} ${xR},${yD_lo}"
+            fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <text x="${(d0Start + d0End) / 2}" y="${(yD_hi + yD_lo) / 2 + 4}" text-anchor="middle" font-size="10.2" font-weight="600" fill="#64748b">原 D 窗口</text>
+
+          <!-- Shaded new D window -->
+          <rect x="${dStart}" y="${yD_hi}" width="${Math.max(4, dEnd - dStart)}" height="${yD_lo - yD_hi}" fill="rgba(67,56,202,0.12)"/>
+          <!-- New D waveform -->
+          <polyline points="${xL},${yD_lo} ${dStart},${yD_lo} ${dStart + 6},${yD_hi} ${Math.max(dStart + 8, dEnd - 6)},${yD_hi} ${dEnd},${yD_lo} ${xR},${yD_lo}"
+            fill="none" stroke="#4338ca" stroke-width="2.6" stroke-linejoin="round"/>
+
+          <!-- Dimension annotations for tsu and thold -->
+          <line x1="${dStart}" y1="110" x2="${xClk}" y2="110" stroke="${tsu >= 0 ? '#4338ca' : '#0f766e'}" stroke-width="1.8"/>
+          <line x1="${dStart}" y1="103" x2="${dStart}" y2="116" stroke="${tsu >= 0 ? '#4338ca' : '#0f766e'}" stroke-width="1.6"/>
+          <text x="${(dStart + xClk) / 2}" y="124" text-anchor="middle" font-size="10.8" font-weight="800" fill="${tsu >= 0 ? '#4338ca' : '#0f766e'}">t<tspan dy="2" font-size="8">su</tspan><tspan dy="-2"> = ${fmtFF(tsu)} ${u}</tspan></text>
+
+          ${Math.abs(dEnd - xClk) > 4 ? `
+            <line x1="${xClk}" y1="45" x2="${dEnd}" y2="45" stroke="${thold >= 0 ? '#be123c' : '#0f766e'}" stroke-width="1.8"/>
+            <line x1="${dEnd}" y1="39" x2="${dEnd}" y2="52" stroke="${thold >= 0 ? '#be123c' : '#0f766e'}" stroke-width="1.6"/>
+            <text x="${(xClk + dEnd) / 2}" y="38" text-anchor="middle" font-size="10.8" font-weight="800" fill="${thold >= 0 ? '#be123c' : '#0f766e'}">t<tspan dy="2" font-size="8">hold</tspan><tspan dy="-2"> = ${fmtFF(thold)} ${u}</tspan></text>
+          ` : `
+            <text x="${xClk + 14}" y="46" text-anchor="start" font-size="10.5" font-weight="700" fill="#64748b">t<tspan dy="2" font-size="8">hold</tspan><tspan dy="-2"> = 0</tspan></text>
+          `}
+
+          <!-- External Clk -->
+          <polyline points="${xL},${yC_lo} ${xClk - 4},${yC_lo} ${xClk + 4},${yC_hi} ${clamp(xClk + clkPulse)},${yC_hi} ${clamp(xClk + clkPulse + 8)},${yC_lo} ${xR},${yC_lo}"
+            fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+
+          <!-- Internal Clk at T1 -->
+          <polyline points="${xL},${yCi_lo} ${xClkInt - 4},${yCi_lo} ${xClkInt + 4},${yCi_hi} ${clamp(xClkInt + clkPulse)},${yCi_hi} ${clamp(xClkInt + clkPulse + 8)},${yCi_lo} ${xR},${yCi_lo}"
+            fill="none" stroke="#0f766e" stroke-width="2.3" stroke-linejoin="round"/>
+          ${tc > 0 ? `
+            <line x1="${xClk}" y1="189" x2="${xClkInt}" y2="189" stroke="#0f766e" stroke-width="1.8"/>
+            <text x="${(xClk + xClkInt) / 2}" y="184" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">+t<tspan dy="2" font-size="8">C</tspan><tspan dy="-2"> (${fmtFF(tc)} ${u})</tspan></text>
+          ` : `<text x="${xClk + 12}" y="197" font-size="10" fill="#64748b">与外部 Clk 同步（t<tspan dy="2" font-size="7.5">C</tspan><tspan dy="-2">=0）</tspan></text>`}
+
+          <!-- Output Q -->
+          <polyline points="${xL},${yQ_lo} ${xQ - 4},${yQ_lo} ${xQ + 4},${yQ_hi} ${xR},${yQ_hi}"
+            fill="none" stroke="#be123c" stroke-width="2.5" stroke-linejoin="round"/>
+          <line x1="${xClk}" y1="259" x2="${xQ}" y2="259" stroke="#be123c" stroke-width="1.8"/>
+          <line x1="${xQ}" y1="253" x2="${xQ}" y2="265" stroke="#be123c" stroke-width="1.6"/>
+          <text x="${(xClk + xQ) / 2}" y="254" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">t<tspan dy="2" font-size="8">cq</tspan><tspan dy="-2">(外) = ${fmtFF(tcqExt)} ${u}</tspan></text>
+        `;
+        ffSvg.innerHTML = svg;
+
+        // Diagnostic message
+        let msg = '';
+        const net = td - tc;
+        if (Math.abs(net) < 1e-6) {
+          msg = `当前净偏移 <strong>t<sub>D</sub> − t<sub>C</sub> = 0</strong>：D 线与 Clk 线延时正好相互抵消，采样窗口位置相对外部 Clk 未移动（t<sub>su</sub>=${fmtFF(tsu)} ${u}，t<sub>hold</sub>=${fmtFF(thold)} ${u}）。`;
+        } else if (net > 0) {
+          msg = `当前 <strong>D 线延时占主导（净左移 ${fmtFF(net)} ${u}）</strong>：数据多走了一段路，必须提前出发 ⇒ 建立时间增大至 <strong>${fmtFF(tsu)} ${u}</strong>；同时延时线替你“兜住”了旧数据，外部 D 最早可在 Clk 上升沿到来前 <strong>${fmtFF(-thold)} ${u}</strong> 提前撤离（负保持时间 t<sub>hold</sub> = ${fmtFF(thold)} ${u}）！`;
+        } else {
+          msg = `当前 <strong>Clk 线延时占主导（净右移 ${fmtFF(-net)} ${u}）</strong>：内部时钟沿晚到 ${fmtFF(tc)} ${u} ⇒ 建立时间放宽至 <strong>${fmtFF(tsu)} ${u}</strong>${tsu < 0 ? '（负建立时间：外部 D 甚至可在外部 Clk 沿后 ' + fmtFF(-tsu) + ' ' + u + ' 才到！）' : ''}，但保持时间被拉长至 <strong>+${fmtFF(thold)} ${u}</strong>。`;
+        }
+        if (tq > 0) {
+          msg += ` 另外，Q 端附加延时 t<sub>Q</sub> = ${fmtFF(tq)} ${u} 不影响建立/保持，只把时钟到输出延时额外拉长 ${fmtFF(tq)} ${u}。`;
+        }
+        document.getElementById('ff-comment').innerHTML = msg;
+      }
+
+      document.querySelectorAll('[data-ff-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-ff-preset]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          applyFFPreset(btn.dataset.ffPreset);
+        });
+      });
+      [ffTd, ffTc, ffTq, ffTsu0].forEach(el => el.addEventListener('input', renderFF));
+      applyFFPreset('s209');
+
+      /* ==================== 3. LAB 2: PIPELINE SYSTEM TIMING ==================== */
+      const sysT = document.getElementById('sys-T');
+      const sysDelta = document.getElementById('sys-delta');
+      const sysTjit = document.getElementById('sys-tjit');
+      const sysTlogic = document.getElementById('sys-tlogic');
+      const sysTlogicCd = document.getElementById('sys-tlogic-cd');
+      const sysThold = document.getElementById('sys-thold');
+      const sysSvg = document.getElementById('sys-svg');
+
+      let sysFixed = { tcq: 350, tcqCd: 300, tsu: 550 };
+
+      const SYS_PRESETS = {
+        exam23:   { tcq: 350, tcqCd: 300, tsu: 550, T: 1800, delta: -60, tjit: 40, tlogic: 600, tlogicCd: 500, thold: 0 },
+        holdbad:  { tcq: 300, tcqCd: 150, tsu: 250, T: 2000, delta: 160, tjit: 40, tlogic: 600, tlogicCd: 120, thold: 180 },
+        setupbad: { tcq: 350, tcqCd: 300, tsu: 450, T: 1400, delta: -80, tjit: 50, tlogic: 700, tlogicCd: 500, thold: 50 },
+        fixhold:  { tcq: 300, tcqCd: 150, tsu: 250, T: 2000, delta: 160, tjit: 40, tlogic: 860, tlogicCd: 380, thold: 180 }
+      };
+
+      function applySysPreset(key) {
+        const p = SYS_PRESETS[key];
+        sysFixed = { tcq: p.tcq, tcqCd: p.tcqCd, tsu: p.tsu };
+        sysT.value = p.T;
+        sysDelta.value = p.delta;
+        sysTjit.value = p.tjit;
+        sysTlogic.value = p.tlogic;
+        sysTlogicCd.value = p.tlogicCd;
+        sysThold.value = p.thold;
+        renderSys();
+      }
+
+      function renderSys() {
+        const T = parseFloat(sysT.value);
+        const delta = parseFloat(sysDelta.value);
+        const tjit = parseFloat(sysTjit.value);
+        let tlogic = parseFloat(sysTlogic.value);
+        let tlogicCd = parseFloat(sysTlogicCd.value);
+        if (tlogicCd > tlogic) {
+          tlogicCd = tlogic;
+          sysTlogicCd.value = tlogicCd;
+        }
+        const thold = parseFloat(sysThold.value);
+        const { tcq, tcqCd, tsu } = sysFixed;
+
+        document.getElementById('sys-T-val').textContent = `${T} ps`;
+        document.getElementById('sys-delta-val').textContent = `${delta >= 0 ? '+' : ''}${delta} ps`;
+        document.getElementById('sys-tjit-val').textContent = `${tjit} ps`;
+        document.getElementById('sys-tlogic-val').textContent = `${tlogic} ps`;
+        document.getElementById('sys-tlogic-cd-val').textContent = `${tlogicCd} ps`;
+        document.getElementById('sys-thold-val').textContent = `${thold} ps`;
+
+        const tMin = tcq + tlogic + tsu - delta + 2 * tjit;
+        const fMax = 1e6 / tMin; // MHz when ps
+        const setupSlack = T - tMin;
+        const holdLimit = tcqCd + tlogicCd - delta - 2 * tjit;
+        const holdSlack = holdLimit - thold;
+
+        document.getElementById('sys-out-tmin').textContent = `${tMin} ps`;
+        document.getElementById('sys-out-fmax').textContent = `${fMax.toFixed(1)} MHz`;
+
+        const elSetup = document.getElementById('sys-out-setup');
+        const pillSetup = document.getElementById('sys-pill-setup');
+        elSetup.textContent = `${setupSlack >= 0 ? '+' : ''}${setupSlack} ps ${setupSlack >= 0 ? '✓' : '✗ 违例'}`;
+        pillSetup.className = 'stat-pill ' + (setupSlack >= 0 ? 'state-sat' : 'state-off');
+
+        const elHold = document.getElementById('sys-out-hold');
+        const pillHold = document.getElementById('sys-pill-hold');
+        elHold.textContent = `${holdSlack >= 0 ? '+' : ''}${holdSlack} ps ${holdSlack >= 0 ? '✓' : '✗ 违例'}`;
+        pillHold.className = 'stat-pill ' + (holdSlack >= 0 ? 'state-sat' : 'state-off');
+
+        // Draw two horizontal budget bars inside SVG
+        const x0 = 112, barW = 580;
+        const maxScaleSetup = Math.max(2400, T + Math.max(0, delta) + 120, tMin + 150);
+        const pxS = v => Math.max(0, (v / maxScaleSetup) * barW);
+
+        // Setup path stacked bar: tcq + tlogic + tsu + 2*tjit (and compare with available T + delta)
+        const wTcq = pxS(tcq);
+        const wLogic = pxS(tlogic);
+        const wTsu = pxS(tsu);
+        const wJit = pxS(2 * tjit);
+        const xAvail = x0 + pxS(Math.max(0, T + delta));
+
+        // Hold race scale
+        const maxScaleHold = Math.max(1100, tcqCd + tlogicCd + 160, thold + Math.max(0, delta) + 2 * tjit + 160);
+        const pxH = v => Math.max(0, (v / maxScaleHold) * barW);
+
+        const wFastTcq = pxH(tcqCd);
+        const wFastLogic = pxH(tlogicCd);
+        const xFastEnd = x0 + wFastTcq + wFastLogic;
+        const reqHold = thold + delta + 2 * tjit;
+        const xReqEnd = x0 + pxH(Math.max(0, reqHold));
+
+        const lbl = (w, txt) => w >= 56 ? txt : '';
+
+        sysSvg.innerHTML = `
+          <rect x="4" y="4" width="732" height="240" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+
+          <!-- Track 1: Setup / Period Budget -->
+          <text x="16" y="26" font-size="12" font-weight="800" fill="#1e3a8a">① 周期 / 建立预算（最慢路径须跑赢可用窗口 T + δ = ${T + delta} ps）</text>
+          <text x="104" y="61" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">最慢需求</text>
+          <rect x="${x0}" y="42" width="${wTcq}" height="28" rx="4" fill="#6366f1"/>
+          <text x="${x0 + wTcq / 2}" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${lbl(wTcq, 't_cq ' + tcq)}</text>
+
+          <rect x="${x0 + wTcq}" y="42" width="${wLogic}" height="28" rx="4" fill="#f59e0b"/>
+          <text x="${x0 + wTcq + wLogic / 2}" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${lbl(wLogic, 't_logic ' + tlogic)}</text>
+
+          <rect x="${x0 + wTcq + wLogic}" y="42" width="${wTsu}" height="28" rx="4" fill="#0f766e"/>
+          <text x="${x0 + wTcq + wLogic + wTsu / 2}" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${lbl(wTsu, 't_su ' + tsu)}</text>
+
+          <rect x="${x0 + wTcq + wLogic + wTsu}" y="42" width="${wJit}" height="28" rx="4" fill="#e11d48"/>
+          <text x="${x0 + wTcq + wLogic + wTsu + wJit / 2}" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${lbl(wJit, '2t_jit')}</text>
+
+          <!-- Available capture deadline line -->
+          <line x1="${xAvail}" y1="34" x2="${xAvail}" y2="96" stroke="${setupSlack >= 0 ? '#0f766e' : '#be123c'}" stroke-width="2.4" stroke-dasharray="5,3"/>
+          <text x="${Math.min(xAvail, 650)}" y="108" text-anchor="middle" font-size="11" font-weight="800" fill="${setupSlack >= 0 ? '#0f766e' : '#be123c'}">
+            可用窗口 T+δ = ${T + delta} ps（${setupSlack >= 0 ? '余量 +' + setupSlack + ' ps ✓' : '超时 ' + Math.abs(setupSlack) + ' ps ✗'}）
+          </text>
+          <text x="104" y="88" text-anchor="end" font-size="10.5" fill="#64748b">总需 ${tcq + tlogic + tsu + 2 * tjit} ps</text>
+
+          <!-- Divider -->
+          <line x1="16" y1="124" x2="724" y2="124" stroke="#e2e8f0" stroke-width="1.2"/>
+
+          <!-- Track 2: Hold Race -->
+          <text x="16" y="146" font-size="12" font-weight="800" fill="#9f1239">② 保持竞速（最快新数据到达 t_cq,cd + t_logic,cd = ${tcqCd + tlogicCd} ps 须晚于 B 关门门限 t_hold + δ + 2t_jit = ${reqHold} ps）</text>
+          <text x="104" y="180" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">最快新数据</text>
+          <rect x="${x0}" y="162" width="${wFastTcq}" height="26" rx="4" fill="#818cf8"/>
+          <text x="${x0 + wFastTcq / 2}" y="179" text-anchor="middle" font-size="10.2" font-weight="700" fill="#fff">${lbl(wFastTcq, 't_cq,cd ' + tcqCd)}</text>
+
+          <rect x="${x0 + wFastTcq}" y="162" width="${wFastLogic}" height="26" rx="4" fill="#fbbf24"/>
+          <text x="${x0 + wFastTcq + wFastLogic / 2}" y="179" text-anchor="middle" font-size="10.2" font-weight="700" fill="#78350f">${lbl(wFastLogic, 't_logic,cd ' + tlogicCd)}</text>
+
+          <!-- Hold requirement deadline -->
+          <line x1="${xReqEnd}" y1="154" x2="${xReqEnd}" y2="212" stroke="${holdSlack >= 0 ? '#0f766e' : '#be123c'}" stroke-width="2.4" stroke-dasharray="5,3"/>
+          <text x="${Math.max(x0 + 95, Math.min(xReqEnd, 620))}" y="226" text-anchor="middle" font-size="11" font-weight="800" fill="${holdSlack >= 0 ? '#0f766e' : '#be123c'}">
+            B 保持门限 = ${reqHold} ps（${holdSlack >= 0 ? '安全晚到 +' + holdSlack + ' ps ✓' : '抢跑冲毁 ' + Math.abs(holdSlack) + ' ps ✗'}）
+          </text>
+          <text x="104" y="206" text-anchor="end" font-size="10.5" fill="#64748b">当前 t_hold=${thold}</text>
+        `;
+
+        // Diagnostic guidance
+        let notes = [];
+        notes.push(`当前寄存器固定参数：t<sub>cq</sub>=${tcq} ps，t<sub>cq,cd</sub>=${tcqCd} ps，t<sub>su</sub>=${tsu} ps。`);
+        if (setupSlack < 0 && holdSlack < 0) {
+          notes.push(`<strong style="color:#be123c;">Setup 与 Hold 双违例！</strong>先修 Hold（增大 t<sub>logic,cd</sub> 或降低过大的正漂移 δ），再调大周期 T 或减小 t<sub>logic</sub>。`);
+        } else if (setupSlack < 0) {
+          notes.push(`<strong style="color:#be123c;">发生 Setup Violation（建立违例，差 ${-setupSlack} ps）！</strong>把周期 T 调大至 ${tMin} ps 以上、或减小组合最大延时 t<sub>logic</sub>、或把 δ 向正方向调即可消除。`);
+        } else if (holdSlack < 0) {
+          notes.push(`<strong style="color:#be123c;">发生 Hold Violation（保持违例，抢跑 ${-holdSlack} ps）！</strong>你可以试着把周期 T 拖到最大 2600 ps——会发现 <strong>Hold 违例纹丝不动</strong>！正确解法：拉大组合最小延时 t<sub>logic,cd</sub>（即在数据线插 Buffer）或减小正漂移 δ。`);
+        } else {
+          notes.push(`<strong style="color:#0f766e;">时序全部收敛通过 ✓</strong>：系统最高可运行至 <strong>${fMax.toFixed(1)} MHz</strong>（T<sub>min</sub> = ${tMin} ps），允许的最大寄存器保持时间上限为 <strong>${holdLimit} ps</strong>。`);
+        }
+        document.getElementById('sys-comment').innerHTML = notes.join(' ');
+      }
+
+      document.querySelectorAll('[data-sys-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-sys-preset]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          applySysPreset(btn.dataset.sysPreset);
+        });
+      });
+      [sysT, sysDelta, sysTjit, sysTlogic, sysTlogicCd, sysThold].forEach(el => el.addEventListener('input', renderSys));
+      applySysPreset('exam23');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>速记小专题：方块电阻 R□ 与金属互连线电阻（含 25-26 真题与温度修正）</title>
+  <link rel="stylesheet" href="assets/katex/katex.min.css" />
+  <script defer src="assets/katex/katex.min.js"></script>
+  <script defer src="assets/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+  <link rel="stylesheet" href="assets/lecture.css" />
+  <style>
+    .hero.sheet-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 54%, #0f766e 100%);
+      box-shadow: 0 12px 32px rgba(15, 118, 110, 0.20);
+      padding: 28px 32px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .formula-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 17px;
+      min-width: 0;
+    }
+    .formula-card.indigo-accent { border-top: 3px solid var(--primary); }
+    .formula-card.teal-accent   { border-top: 3px solid var(--teal); }
+    .formula-card.amber-accent  { border-top: 3px solid #d97706; }
+    .formula-card.rose-accent   { border-top: 3px solid var(--rose); }
+    .formula-card h4 { margin: 0 0 8px; font-size: 15px; }
+    .formula-card p  { margin: 6px 0; font-size: 14px; color: var(--ink-muted); }
+
+    .iron-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .iron-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 14px;
+    }
+    .iron-card.teal  { border-left-color: var(--teal); }
+    .iron-card.amber { border-left-color: #d97706; }
+    .iron-card.rose  { border-left-color: var(--rose); }
+    .iron-title { font-weight: 700; font-size: 14.2px; color: var(--ink); margin-bottom: 4px; }
+    .iron-body  { font-size: 13.4px; color: var(--ink-muted); line-height: 1.56; }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .preset-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+    .seg-btn {
+      font: inherit;
+      font-size: 12.8px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn:hover { border-color: var(--primary); color: var(--primary); background: #f8faff; }
+    .seg-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .seg-btn.teal-active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .slider-grid .slider-row {
+      margin-bottom: 0;
+      padding: 9px 12px;
+      gap: 10px;
+    }
+    .slider-grid .slider-row label {
+      min-width: 112px;
+      font-size: 13.5px;
+    }
+    .slider-grid .val-readout {
+      min-width: 78px;
+      font-size: 13.2px;
+      padding: 2px 8px;
+    }
+    .calc-select {
+      font: inherit;
+      font-size: 13.2px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink);
+    }
+
+    details.orig-slide {
+      margin: 12px 0 0;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    details.orig-slide summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13.8px;
+      color: var(--primary-dark);
+    }
+    .slide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .slide-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .slide-grid .fig-wrap, .slide-grid-3 .fig-wrap { margin: 0; padding: 10px; }
+
+    .dual-svg {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .dual-svg .svg-box {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .svg-cap {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--ink-light);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .quiz-item {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 16px;
+      margin: 10px 0;
+      background: #fff;
+    }
+    .quiz-q {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .quiz-opts {
+      font-size: 13.8px;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+    .quiz-toggle {
+      font: inherit;
+      font-size: 12.6px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      cursor: pointer;
+    }
+    .quiz-toggle:hover { background: #e0e7ff; }
+    .quiz-reveal {
+      display: none;
+      margin-top: 9px;
+      padding: 9px 12px;
+      background: #f0fdfa;
+      border-left: 3px solid var(--teal);
+      border-radius: 0 8px 8px 0;
+      font-size: 13.6px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .quiz-reveal.open { display: block; }
+
+    .exam-chip {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #0f172a;
+      color: #fff;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .exam-chip.indigo { background: var(--primary); }
+    .exam-chip.teal   { background: var(--teal); }
+    .exam-chip.amber  { background: #b45309; }
+
+    .metal-row-cu { background: #f0fdfa; }
+    .metal-row-w  { background: #fff1f2; }
+    .badge-inline {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 5px;
+    }
+    .badge-cu { background: #ccfbf1; color: #0f766e; }
+    .badge-w  { background: #ffe4e6; color: #be123c; }
+    .badge-al { background: #dbeafe; color: #1d4ed8; }
+
+    .svg-text-fix {
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (max-width: 840px) {
+      .formula-grid, .iron-grid, .slider-grid, .dual-svg, .slide-grid, .slide-grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media print {
+      .formula-grid, .dual-svg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .iron-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .preset-bar, .slider-grid, .quiz-toggle { display: none !important; }
+      .quiz-reveal { display: block !important; }
+    }
+  </style>
+</head>
+<body class="lecture">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>← 复习总览</span>
+        <span class="brand-badge">速记小专题</span>
+        <span>方块电阻 $R_\square$ 与金属互连电阻</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#sec-square">① 哪一个方块</a>
+        <a href="#sec-formula">② 公式与表 4-1</a>
+        <a href="#sec-link">③ 设计与制造联动</a>
+        <a href="#sec-exam">④ 真题与 5 题速测</a>
+        <a href="数字CMOS_零基础期末复习.html" class="hw-link">数电主讲义</a>
+        <button class="print-btn" onclick="window.print()">打印 / PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero sheet-hero">
+      <h1>方块电阻 $R_\square$ 与金属互连电阻 · 速记小专题</h1>
+      <p>一张图分清“方块”到底是哪个面，一条口诀防错 $10^{-2}$ 单位换算，一个沙盘通算表 4-1 与 $50\,^\circ\mathrm{C}$ 升温题——把《数字 CMOS》第 4 章必考 10 分大题和《集成电路制造技术》第 5 章四探针监控 $R_S$ 一次打通。</p>
+      <div class="hero-meta">
+        <span class="hero-pill">25-26 A 卷单选 #3</span>
+        <span class="hero-pill">25-26 A 卷大题 #17（10 分）</span>
+        <span class="hero-pill">教材例 4-1 &amp; 4-3 + 表 4-1</span>
+        <span class="hero-pill">制造第 5 章四探针测 $R_S$</span>
+        <span class="hero-pill">考前 5 分钟速背</span>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <div class="roadmap">
+      <a class="road-step" href="#sec-square" style="text-decoration:none;color:inherit;">
+        <div class="road-num">01</div>
+        <div class="road-title">看图认准方块</div>
+        <div class="road-desc">俯视 $W\times W$ × 膜厚 $H$（左进右出），不是截面 $W\times H$</div>
+      </a>
+      <a class="road-step" href="#sec-formula" style="text-decoration:none;color:inherit;">
+        <div class="road-num">02</div>
+        <div class="road-title">公式 + 表 4-1 + 升温</div>
+        <div class="road-desc">死磕 $1\,\mu\Omega\cdot\mathrm{cm}=10^{-2}\,\Omega\cdot\mu\mathrm{m}$ 与 TCR 修正</div>
+      </a>
+      <a class="road-step" href="#sec-link" style="text-decoration:none;color:inherit;">
+        <div class="road-num">03</div>
+        <div class="road-title">打通两门课</div>
+        <div class="road-desc">设计端 IR 压降/阻挡层 ↔ 制造端四探针法测 $R_S$</div>
+      </a>
+      <a class="road-step" href="#sec-exam" style="text-decoration:none;color:inherit;">
+        <div class="road-num">04</div>
+        <div class="road-title">真题演练与速测</div>
+        <div class="road-desc">25-26 A 卷原题 + 50 ℃ 追问 + 5 题隐藏答案自测</div>
+      </a>
+    </div>
+
+    <!-- SECTION 1: WHICH SQUARE -->
+    <section class="card" id="sec-square">
+      <div class="lec-header">
+        <span class="lec-num">①</span>
+        <h2 class="lec-title">“方块”到底是哪个方块？（3D + 俯视双图一眼看懂）</h2>
+        <span class="lec-tag">数字 CMOS 第 4 章 Slide 81</span>
+      </div>
+
+      <div class="intuition">
+        <b>一句话直觉：</b>方块电阻里的“方块”，指的是<strong>从芯片版图俯视看下去，长和宽相等（$W \times W$）、厚度等于膜厚 $H$ 的那一片正方形薄膜</strong>，电流从它的一条对边流入、另一条对边流出。<strong>千万不要</strong>把它误认成横截面 $W \times H$，也不要误认成侧面 $L \times H$！
+      </div>
+
+      <div class="lab-box">
+        <div class="lab-head">
+          <span class="lab-badge">交互 SVG 沙盘 1</span>
+          <span class="lab-title">拖动滑块：看整根导线怎么切成方块，以及为什么大小不影响 $R_\square$</span>
+        </div>
+
+        <div class="preset-bar" style="justify-content:space-between;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" id="btn-mode-slice" class="seg-btn active">哪一个方块（拆成串联）</button>
+            <button type="button" id="btn-mode-scale" class="seg-btn">为什么大小无关（串并抵消）</button>
+          </div>
+          <div id="ctrl-slice-wrap" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <label for="n-slider" style="font-size:13px;font-weight:600;color:var(--ink-muted);">方块数 $L/W$</label>
+            <input id="n-slider" type="range" min="1" max="5" step="1" value="4" style="width:120px;accent-color:var(--primary);" />
+            <span id="n-readout" class="val-readout">R = 4 R□</span>
+          </div>
+          <div id="ctrl-scale-wrap" style="display:none;gap:10px;align-items:center;flex-wrap:wrap;">
+            <label for="k-slider" style="font-size:13px;font-weight:600;color:var(--ink-muted);">边长放大倍数 $k$</label>
+            <input id="k-slider" type="range" min="2" max="4" step="1" value="2" style="width:120px;accent-color:var(--teal);" />
+            <span id="k-readout" class="val-readout">2×2 → R□</span>
+          </div>
+        </div>
+
+        <div class="svg-box" style="padding:10px 8px;">
+          <svg id="square-svg" viewBox="0 0 680 338" style="width:100%;max-width:720px;margin:0 auto;display:block;" class="svg-text-fix" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="方块电阻示意图"></svg>
+        </div>
+        <div class="lab-comment" id="square-comment"></div>
+      </div>
+
+      <div class="iron-grid">
+        <div class="iron-card">
+          <div class="iron-title">铁律 1：$R_\square$ 与 $L、W$ 无关</div>
+          <div class="iron-body">只要是同一层薄膜（$\rho、H$ 固定），$1\,\mu\mathrm{m}\times 1\,\mu\mathrm{m}$ 和 $1\,\mathrm{cm}\times 1\,\mathrm{cm}$ 的正方形阻值<strong>完全一样</strong>。真正跟 $L/W$ 成正比的是总电阻 $R$。</div>
+        </div>
+        <div class="iron-card rose">
+          <div class="iron-title">铁律 2：$R_\square$ 与膜厚 $H$ 成反比</div>
+          <div class="iron-body">$R_\square = \rho/H$，膜越厚导电截面越大、方块电阻越小。这也是为什么多层金属中<strong>越往上层的金属越厚、电阻越小</strong>（适合走电源线/全局长线）。</div>
+        </div>
+        <div class="iron-card teal">
+          <div class="iron-title">铁律 3：单位 $\Omega/\square$ 的“$\square$”无量纲</div>
+          <div class="iron-body">读作“欧姆每方块”，量纲其实就是 $\Omega$。加上 $\square$ 只是工程习惯，提醒你这是“单个正方形薄膜的电阻”，避免和普通电阻混看。</div>
+        </div>
+      </div>
+
+      <div class="pitfall">
+        <b>符号别慌：</b>课件 Slide 81 用 <strong>$H$</strong> 表示金属层厚度（$R=\frac{\rho L}{WH}$），而教材例 4-1 / 例 4-3 和 25-26 A 卷真题里用 <strong>$t$</strong>（厚度）、<strong>$w$</strong>（宽度）、<strong>$l$</strong>（长度），两者完全是同一个物理量！考场按题干符号抄写即可。
+      </div>
+
+      <details class="orig-slide">
+        <summary>点击展开对照：数字 CMOS 课件原图（第 4 章 Slide 81）</summary>
+        <div class="fig-wrap" style="margin-top:10px;padding:10px;">
+          <img src="assets/slides/cmos_slide_081.jpg" alt="数字CMOS课件第4章Slide 81 金属互联线电阻的计算" style="width:100%;max-width:660px;display:block;margin:0 auto;border-radius:8px;border:1px solid var(--border);" />
+          <div class="fig-caption">来源：数字 CMOS 课件 第 4 章 Slide 81 · 金属互联线电阻的计算（明确标出 $R_\square = \rho/H$ 为 Sheet Resistance）</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 2: FORMULAS, TABLE 4-1, TEMPERATURE & CALCULATOR -->
+    <section class="card" id="sec-formula">
+      <div class="lec-header">
+        <span class="lec-num">②</span>
+        <h2 class="lec-title">核心公式、表 4-1 金属对比与升温修正 $R(T)$</h2>
+        <span class="lec-tag">例 4-1 / 4-3 + 50 ℃ 追问</span>
+      </div>
+
+      <div class="formula-grid">
+        <div class="formula-card indigo-accent">
+          <h4>1. 定义式 &amp; 方块电阻式（核心必背）</h4>
+          $$R = \frac{\rho L}{W H} = \underbrace{\left(\frac{\rho}{H}\right)}_{R_\square} \cdot \frac{L}{W} = R_\square \cdot N$$
+          <p>$N = L/W$ 是沿电流方向排成的正方形个数（方块数）。在芯片版图里，同一层薄膜 $R_\square$ 已知，只量 $L$ 和 $W$ 就能秒算电阻。</p>
+        </div>
+        <div class="formula-card amber-accent">
+          <h4>2. 万能单位换算口诀（防错 $10$ 的幂次！）</h4>
+          $$1\,\mu\Omega\cdot\mathrm{cm} = 10^{-6}\,\Omega \times 10^{4}\,\mu\mathrm{m} = \mathbf{10^{-2}\,\Omega\cdot\mu\mathrm{m}}$$
+          <p>考场速记：题干给 $\rho$ 的单位是 $\mu\Omega\cdot\mathrm{cm}$、尺寸 $l,w,t$ 是 $\mu\mathrm{m}$ 时，<strong>直接把 $\rho$ 乘 $10^{-2}$</strong>（小数点左移两位），其余 $\mu\mathrm{m}$ 直接带数算，结果一定是 $\Omega$！</p>
+        </div>
+        <div class="formula-card rose-accent">
+          <h4>3. 温度修正公式（课件 Slide 82 红字“50 ℃呢？”）</h4>
+          $$R(T) = R_0 \bigl[1 + \alpha\,(T - T_0)\bigr]$$
+          <p>金属的电阻率温度系数（TCR）$\alpha &gt; 0$。芯片工作发热时，<strong>金属互连线电阻随温度升高而增大</strong>（和半导体本征电阻率趋势相反，判断题高频坑！）。</p>
+        </div>
+        <div class="formula-card teal-accent">
+          <h4>4. 记牢一个速查锚点</h4>
+          $$R_{\mathrm{W}} \approx 2\,R_{\mathrm{Al}} \approx 3.26\,R_{\mathrm{Cu}}$$
+          <p>同尺寸下：$R_{\mathrm{Cu}} / R_{\mathrm{Al}} = 1.72/2.82 \approx 61\%$，$R_{\mathrm{Cu}} / R_{\mathrm{W}} = 1.72/5.60 \approx 31\%$。因此<strong>铜</strong>做主互连线，<strong>钨</strong>只做短距接触孔/通孔。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>金属元素</th>
+              <th>电阻率 $\rho$（$20\,^\circ\mathrm{C}$）</th>
+              <th>换算后 $\rho$（$\Omega\cdot\mu\mathrm{m}$）</th>
+              <th>TCR $\alpha$（$^\circ\mathrm{C}^{-1}$）</th>
+              <th>每升 $30\,^\circ\mathrm{C}$（$20\to 50\,^\circ\mathrm{C}$）增幅</th>
+              <th>典型芯片定位</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="metal-row-w">
+              <td><strong>钨 W</strong><span class="badge-inline badge-w">通孔</span></td>
+              <td>$5.60\,\mu\Omega\cdot\mathrm{cm}$</td>
+              <td>$0.0560$</td>
+              <td>$4.50\times 10^{-3}$</td>
+              <td>$+13.50\%$</td>
+              <td>抵抗电迁移好、填充通孔稳，但电阻最大，不宜长线</td>
+            </tr>
+            <tr>
+              <td><strong>铝 Al</strong><span class="badge-inline badge-al">传统</span></td>
+              <td>$2.82\,\mu\Omega\cdot\mathrm{cm}$</td>
+              <td>$0.0282$</td>
+              <td>$3.90\times 10^{-3}$</td>
+              <td>$+11.70\%$</td>
+              <td>早期工艺主互连线，易刻蚀，比铜电阻高约 $64\%$</td>
+            </tr>
+            <tr>
+              <td><strong>金 Au</strong></td>
+              <td>$2.44\,\mu\Omega\cdot\mathrm{cm}$</td>
+              <td>$0.0244$</td>
+              <td>$3.40\times 10^{-3}$</td>
+              <td>$+10.20\%$</td>
+              <td>键合引线/封装焊盘常用，贵且 CMOS 兼容性受限</td>
+            </tr>
+            <tr class="metal-row-cu">
+              <td><strong>铜 Cu</strong><span class="badge-inline badge-cu">主力</span></td>
+              <td>$1.72\,\mu\Omega\cdot\mathrm{cm}$</td>
+              <td>$0.0172$</td>
+              <td>$3.93\times 10^{-3}$</td>
+              <td>$+11.79\%$</td>
+              <td>现代深亚微米主互连线，需配合大马士革工艺与阻挡层</td>
+            </tr>
+            <tr>
+              <td><strong>银 Ag</strong></td>
+              <td>$1.59\,\mu\Omega\cdot\mathrm{cm}$</td>
+              <td>$0.0159$</td>
+              <td>$3.80\times 10^{-3}$</td>
+              <td>$+11.40\%$</td>
+              <td>电阻率最低，但成本与扩散/可靠性限制，少做片上互连</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-size:12.6px;color:var(--ink-light);margin-top:-6px;margin-bottom:14px;">数据来源：教材表 4-1《$20\,^\circ\mathrm{C}$ 下的金属电阻率以及电阻率热系数（TCR）》（数字 CMOS 课件第 4 章 Slide 82）。</div>
+
+      <!-- INTERACTIVE CALCULATOR -->
+      <div class="lab-box">
+        <div class="lab-head">
+          <span class="lab-badge">交互计算器 2</span>
+          <span class="lab-title">互连线方块电阻 &amp; 温度修正速算器（带真题一键预设）</span>
+        </div>
+
+        <div class="preset-bar">
+          <span class="preset-label">一键代入：</span>
+          <button type="button" class="seg-btn active" data-preset="exam25">25-26 A 卷 #17（Cu, 50μm, 20℃）</button>
+          <button type="button" class="seg-btn" data-preset="exam25-50">老师追问（Cu, 50μm, 50℃）</button>
+          <button type="button" class="seg-btn" data-preset="ex43">教材例 4-3（Cu, 10μm, 20℃）</button>
+          <button type="button" class="seg-btn" data-preset="ex43-50">教材例 4-3 升温（Cu, 10μm, 50℃）</button>
+        </div>
+
+        <div class="slider-grid">
+          <div class="slider-row" style="justify-content:space-between;">
+            <label for="calc-metal">金属材料</label>
+            <select id="calc-metal" class="calc-select">
+              <option value="Cu" selected>铜 Cu（ρ=1.72 μΩ·cm）</option>
+              <option value="Al">铝 Al（ρ=2.82 μΩ·cm）</option>
+              <option value="W">钨 W（ρ=5.60 μΩ·cm）</option>
+              <option value="Au">金 Au（ρ=2.44 μΩ·cm）</option>
+              <option value="Ag">银 Ag（ρ=1.59 μΩ·cm）</option>
+            </select>
+          </div>
+          <div class="slider-row">
+            <label for="calc-T">工作温度 $T$</label>
+            <input id="calc-T" type="range" min="20" max="120" step="5" value="20" />
+            <span id="calc-T-val" class="val-readout">20 ℃</span>
+          </div>
+          <div class="slider-row">
+            <label for="calc-L">导线长度 $L/l$</label>
+            <input id="calc-L" type="range" min="5" max="100" step="5" value="50" />
+            <span id="calc-L-val" class="val-readout">50 μm</span>
+          </div>
+          <div class="slider-row">
+            <label for="calc-W">导线宽度 $W/w$</label>
+            <input id="calc-W" type="range" min="0.1" max="1.0" step="0.05" value="0.25" />
+            <span id="calc-W-val" class="val-readout">0.25 μm</span>
+          </div>
+          <div class="slider-row" style="grid-column: 1 / -1;">
+            <label for="calc-H">薄膜厚度 $H/t$</label>
+            <input id="calc-H" type="range" min="0.1" max="1.0" step="0.05" value="0.5" />
+            <span id="calc-H-val" class="val-readout">0.50 μm</span>
+          </div>
+        </div>
+
+        <div class="status-grid">
+          <div class="stat-pill">
+            <div class="stat-name">方块电阻 $R_\square$（20 ℃）</div>
+            <div class="stat-val" id="out-rsq">34.4 mΩ/□</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-name">方块数 $N = L / W$</div>
+            <div class="stat-val" id="out-n">200 □</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-name">常温总电阻 $R_0$（20 ℃）</div>
+            <div class="stat-val" id="out-r0">6.88 Ω</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-name">温度修正后 $R(T)$</div>
+            <div class="stat-val" id="out-rt">6.88 Ω</div>
+          </div>
+        </div>
+        <div class="lab-comment" id="calc-note"></div>
+      </div>
+
+      <details class="orig-slide">
+        <summary>点击展开对照：数字 CMOS 课件原图（第 4 章 Slide 82 · 例 4-3 + 表 4-1）</summary>
+        <div class="fig-wrap" style="margin-top:10px;padding:10px;">
+          <img src="assets/slides/cmos_slide_082.jpg" alt="数字CMOS课件第4章Slide 82 例4-3与表4-1" style="width:100%;max-width:660px;display:block;margin:0 auto;border-radius:8px;border:1px solid var(--border);" />
+          <div class="fig-caption">来源：数字 CMOS 课件 第 4 章 Slide 82（红字“50 ℃呢？”常用来提醒考查温度修正公式 $R(T)=R_0[1+\alpha(T-T_0)]$）</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 3: DESIGN & MFG LINKAGE -->
+    <section class="card" id="sec-link">
+      <div class="lec-header">
+        <span class="lec-num">③</span>
+        <h2 class="lec-title">打通两门课：设计端 IR 压降/阻挡层 ↔ 制造端四探针测 $R_S$</h2>
+        <span class="lec-tag">跨课程速记</span>
+      </div>
+
+      <div class="dual-svg">
+        <!-- SVG 1: IR drop -->
+        <div class="svg-box">
+          <svg viewBox="0 0 340 165" class="svg-text-fix" style="width:100%;display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="电源线寄生电阻导致欠压掉电">
+            <rect x="6" y="6" width="328" height="153" rx="8" fill="#f8fafc" stroke="#e2e8f0" />
+            <text x="170" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">设计端：寄生电阻 → 欠压（掉电）</text>
+            <!-- VDD rail -->
+            <line x1="28" y1="54" x2="72" y2="54" stroke="#dc2626" stroke-width="2.2" />
+            <rect x="72" y="47" width="32" height="14" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+            <line x1="104" y1="54" x2="188" y2="54" stroke="#dc2626" stroke-width="2.2" />
+            <rect x="188" y="47" width="32" height="14" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+            <line x1="220" y1="54" x2="278" y2="54" stroke="#dc2626" stroke-width="2.2" />
+            <text x="24" y="44" font-size="12" font-weight="700" fill="#dc2626">V<tspan dy="3" font-size="9">DD</tspan></text>
+            <text x="132" y="44" font-size="12" font-weight="700" fill="#991b1b" text-anchor="middle">V<tspan dy="3" font-size="9">1</tspan></text>
+            <text x="262" y="44" font-size="12" font-weight="700" fill="#991b1b" text-anchor="middle">V<tspan dy="3" font-size="9">3</tspan></text>
+            <!-- GND rail -->
+            <line x1="28" y1="118" x2="72" y2="118" stroke="#1d4ed8" stroke-width="2.2" />
+            <rect x="72" y="111" width="32" height="14" rx="2" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6" />
+            <line x1="104" y1="118" x2="188" y2="118" stroke="#1d4ed8" stroke-width="2.2" />
+            <rect x="188" y="111" width="32" height="14" rx="2" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6" />
+            <line x1="220" y1="118" x2="278" y2="118" stroke="#1d4ed8" stroke-width="2.2" />
+            <text x="20" y="136" font-size="12" font-weight="700" fill="#1d4ed8">GND</text>
+            <text x="132" y="136" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">V<tspan dy="3" font-size="9">2</tspan></text>
+            <text x="262" y="136" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">V<tspan dy="3" font-size="9">4</tspan></text>
+            <!-- Inverters -->
+            <line x1="132" y1="54" x2="132" y2="75" stroke="#475569" stroke-width="1.6" />
+            <line x1="132" y1="97" x2="132" y2="118" stroke="#475569" stroke-width="1.6" />
+            <polygon points="118,72 118,100 144,86" fill="#fff" stroke="#0f172a" stroke-width="1.6" />
+            <circle cx="148" cy="86" r="3.2" fill="#fff" stroke="#0f172a" stroke-width="1.5" />
+
+            <line x1="152" y1="86" x2="246" y2="86" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,3" />
+
+            <line x1="262" y1="54" x2="262" y2="75" stroke="#475569" stroke-width="1.6" />
+            <line x1="262" y1="97" x2="262" y2="118" stroke="#475569" stroke-width="1.6" />
+            <polygon points="248,72 248,100 274,86" fill="#fff" stroke="#0f172a" stroke-width="1.6" />
+            <circle cx="278" cy="86" r="3.2" fill="#fff" stroke="#0f172a" stroke-width="1.5" />
+
+            <text x="170" y="152" text-anchor="middle" font-size="12" font-weight="600" fill="#b45309">V<tspan dy="2" font-size="9">DD</tspan><tspan dy="-2"> &gt; V</tspan><tspan dy="2" font-size="9">1</tspan><tspan dy="-2"> &gt; V</tspan><tspan dy="2" font-size="9">3</tspan><tspan dy="-2"> ，V</tspan><tspan dy="2" font-size="9">4</tspan><tspan dy="-2"> &gt; V</tspan><tspan dy="2" font-size="9">2</tspan><tspan dy="-2"> &gt; GND</tspan></text>
+          </svg>
+          <div class="svg-cap">电源/地线电阻产生 IR 压降，越往后端摆幅越小 → 逻辑变慢甚至失效</div>
+        </div>
+
+        <!-- SVG 2: Four-point probe -->
+        <div class="svg-box">
+          <svg viewBox="0 0 340 165" class="svg-text-fix" style="width:100%;display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四探针法测量方块电阻Rs">
+            <rect x="6" y="6" width="328" height="153" rx="8" fill="#f8fafc" stroke="#e2e8f0" />
+            <text x="170" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">制造端：四探针法测注入层 R<tspan dy="2" font-size="9">S</tspan></text>
+            <!-- Wafer doped layer -->
+            <rect x="38" y="108" width="264" height="22" rx="3" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" />
+            <text x="170" y="124" text-anchor="middle" font-size="12" font-weight="600" fill="#0f766e">离子注入 + 退火激活后的薄掺杂层</text>
+            <!-- Substrate -->
+            <rect x="38" y="130" width="264" height="18" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
+            <!-- 4 probes -->
+            <line x1="78" y1="62" x2="78" y2="108" stroke="#dc2626" stroke-width="2" />
+            <line x1="138" y1="80" x2="138" y2="108" stroke="#4338ca" stroke-width="2" />
+            <line x1="202" y1="80" x2="202" y2="108" stroke="#4338ca" stroke-width="2" />
+            <line x1="262" y1="62" x2="262" y2="108" stroke="#dc2626" stroke-width="2" />
+            <!-- Current source loop -->
+            <polyline points="78,62 78,48 148,48" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <polyline points="192,48 262,48 262,62" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <rect x="148" y="38" width="44" height="20" rx="10" fill="#fff" stroke="#dc2626" stroke-width="1.6" />
+            <text x="170" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">恒流 I</text>
+            <!-- Voltmeter loop -->
+            <polyline points="138,80 138,76 148,76" fill="none" stroke="#4338ca" stroke-width="1.8" />
+            <polyline points="192,76 202,76 202,80" fill="none" stroke="#4338ca" stroke-width="1.8" />
+            <rect x="148" y="66" width="44" height="20" rx="10" fill="#fff" stroke="#4338ca" stroke-width="1.6" />
+            <text x="170" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#4338ca">电压 V</text>
+            <!-- Probe tips -->
+            <circle cx="78" cy="108" r="2.6" fill="#dc2626" />
+            <circle cx="138" cy="108" r="2.6" fill="#4338ca" />
+            <circle cx="202" cy="108" r="2.6" fill="#4338ca" />
+            <circle cx="262" cy="108" r="2.6" fill="#dc2626" />
+          </svg>
+          <div class="svg-cap">外两针加电流、内两针测电压 → 避开探针接触电阻，无损监控剂量/RTA</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th>数字 CMOS 设计端（第 4 章 Slide 80–83）</th>
+              <th>集成电路制造端（第 5 章 Slide 61）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>核心符号</strong></td>
+              <td>$R_\square = \rho/H$（又称薄膜电阻）</td>
+              <td>$R_S$（四探针测试机台直接测晶圆表面）</td>
+            </tr>
+            <tr>
+              <td><strong>关心什么</strong></td>
+              <td>① 电阻造成 <strong>IR 压降（欠压/掉电）</strong>，降低逻辑电平强度与速度；<br/>② <strong>RC 延时</strong> 变大；<br/>③ <strong>阻挡层（衬层）两大作用</strong>：保护晶体管区不受 Cu 原子扩散污染 + 金属层缺陷时充当备用电流通路减少断路。</td>
+              <td><strong>离子注入 + 快速热退火（RTA）监控</strong>：$R_S$ 与注入剂量、注入角度及 RTA 稳定性强相关；如果 RTA 激活不足，常导致 $R_S$ <strong>偏高</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="orig-slide">
+        <summary>点击展开对照：设计端 Slide 80、Slide 83 与制造端第 5 章 Slide 61</summary>
+        <div class="slide-grid-3">
+          <div class="fig-wrap">
+            <img src="assets/slides/cmos_slide_080.jpg" alt="数字CMOS第4章Slide 80 金属电阻对电路速度的影响" style="width:100%;border-radius:6px;border:1px solid var(--border);" />
+            <div class="fig-caption">数电第 4 章 · Slide 80：欠压（掉电）</div>
+          </div>
+          <div class="fig-wrap">
+            <img src="assets/slides/cmos_slide_083.jpg" alt="数字CMOS第4章Slide 83 阻挡层的作用" style="width:100%;border-radius:6px;border:1px solid var(--border);" />
+            <div class="fig-caption">数电第 4 章 · Slide 83：阻挡层两大作用</div>
+          </div>
+          <div class="fig-wrap">
+            <img src="assets/slides/mfg_ch5_slide_061.jpg" alt="制造第5章Slide 61 离子注入方块电阻测量" style="width:100%;border-radius:6px;border:1px solid var(--border);" />
+            <div class="fig-caption">制造第 5 章 · Slide 61：四探针法测 $R_S$</div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 4: EXAM & QUIZ -->
+    <section class="card" id="sec-exam">
+      <div class="lec-header">
+        <span class="lec-num">④</span>
+        <h2 class="lec-title">真题精解 + 5 题考前速测（默认隐藏答案）</h2>
+        <span class="lec-tag">25-26 A 卷真题直击</span>
+      </div>
+
+      <!-- Real exam example -->
+      <div class="example-box">
+        <div class="example-head">
+          <span class="example-badge">25-26 A 卷第 17 题（10 分）</span>
+          <span class="example-title">教材例 4-1 &amp; 例 4-3 改编 + 50 ℃ 拓展</span>
+        </div>
+        <p style="margin:6px 0 8px;">一根金属线厚 $t = 0.5\,\mu\mathrm{m}$，宽 $w = 0.25\,\mu\mathrm{m}$，长 $l = 50\,\mu\mathrm{m}$（$20\,^\circ\mathrm{C}$ 时 $\rho_{\mathrm{Al}}=2.82$、$\rho_{\mathrm{W}}=5.60$、$\rho_{\mathrm{Cu}}=1.72\,\mu\Omega\cdot\mathrm{cm}$，$\alpha_{\mathrm{Cu}}=3.93\times 10^{-3}\,^\circ\mathrm{C}^{-1}$）：</p>
+        <ol class="step-list">
+          <li><strong>求铝/钨电阻并比较（6 分）</strong>：先换算 $1\,\mu\Omega\cdot\mathrm{cm} = 10^{-2}\,\Omega\cdot\mu\mathrm{m}$。横截面积 $A = wt = 0.25\times 0.5 = 0.125\,\mu\mathrm{m}^2$，$l/A = 50/0.125 = 400\,\mu\mathrm{m}^{-1}$。<br/>
+            $R_{\mathrm{Al}} = 2.82\times 10^{-2}\times 400 = \mathbf{11.28\,\Omega}$；$R_{\mathrm{W}} = 5.60\times 10^{-2}\times 400 = \mathbf{22.40\,\Omega}$。<br/>
+            结论：<strong>$R_{\mathrm{W}} / R_{\mathrm{Al}} \approx 1.99$ 倍</strong>（钨比铝电阻高近一倍，故钨只宜作通孔/短距互连）。</li>
+          <li><strong>用方块电阻求铜导线电阻（4 分）</strong>：<br/>
+            ① $R_{\square,\mathrm{Cu}} = \frac{\rho_{\mathrm{Cu}}}{t} = \frac{1.72\times 10^{-2}\,\Omega\cdot\mu\mathrm{m}}{0.5\,\mu\mathrm{m}} = 0.0344\,\Omega/\square = \mathbf{34.4\,\mathrm{m\Omega/\square}}$；<br/>
+            ② 方块数 $N = \frac{l}{w} = \frac{50}{0.25} = \mathbf{200}$；<br/>
+            ③ $R_{\mathrm{Cu}} = R_{\square,\mathrm{Cu}} \times N = 34.4\,\mathrm{m\Omega/\square} \times 200 = \mathbf{6.88\,\Omega}$。</li>
+          <li><strong>顺手补上课件 Slide 82 的“50 ℃ 呢？”</strong>：<br/>
+            $R_{\mathrm{Cu}}(50\,^\circ\mathrm{C}) = 6.88 \times [1 + 3.93\times 10^{-3}\times (50-20)] = 6.88 \times 1.1179 \approx \mathbf{7.69\,\Omega}$。</li>
+        </ol>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;font-size:16.5px;">考前 5 题自测（点按钮展开答案）</h3>
+        <button type="button" id="toggle-all-quiz" class="seg-btn">全部展开 / 收起</button>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q"><span class="exam-chip indigo">25-26 A卷 #3</span>1. 关于金属互连线电阻 $R$ 和方块电阻 $R_\square$，以下说法正确的是（　）</div>
+        <div class="quiz-opts">A. $R_\square$ 与长度成正比，与宽度成反比　B. $R_\square$ 与金属层厚度无关<br/>C. 总电阻 $R = R_\square \cdot (L/W)$　D. 长度加倍、宽度不变时，总电阻减半</div>
+        <button type="button" class="quiz-toggle">显示答案</button>
+        <div class="quiz-reveal"><strong>选 C。</strong>A 错（那是总电阻 $R$）；B 错（$R_\square=\rho/H$ 与厚度成反比）；D 错（方块数翻倍，$R$ 翻倍）。</div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q"><span class="exam-chip teal">概念辨析</span>2. 一根金属线长 $L$、宽 $W$、厚 $H$（电流沿 $L$ 流）。下面哪个区域的电阻正好等于 $R_\square$？</div>
+        <div class="quiz-opts">A. 截面 $W\times H$　B. 侧面 $L\times H$　C. 俯视正方形 $W\times W$（厚度为 $H$，对边进出）　D. 边长 $H\times H$ 的正方体</div>
+        <button type="button" class="quiz-toggle">显示答案</button>
+        <div class="quiz-reveal"><strong>选 C。</strong>只有沿电流方向取长宽相等（$W\times W$）、厚度保持膜厚 $H$ 时，$L/W=1$，阻值才恰好等于 $R_\square = \rho/H$。</div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q"><span class="exam-chip amber">几何缩放</span>3. 同一工艺层（$\rho$ 不变）如果把薄膜厚度 $H$ 减半，同时把俯视正方形边长从 $1\,\mu\mathrm{m}$ 放大到 $10\,\mu\mathrm{m}$，则新方块电阻 $R_\square'$ 是原来的几倍？</div>
+        <div class="quiz-opts">A. 0.5 倍　B. 1 倍　C. 2 倍　D. 20 倍</div>
+        <button type="button" class="quiz-toggle">显示答案</button>
+        <div class="quiz-reveal"><strong>选 C（2 倍）。</strong>边长从 $1\,\mu\mathrm{m}$ 变 $10\,\mu\mathrm{m}$ 对 $R_\square$ 毫无影响（$L/W$ 仍为 $1$）；只有厚度 $H$ 减半，使 $R_\square = \rho/H$ 变成原来的 $2$ 倍。</div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q"><span class="exam-chip">智慧树原题</span>4. 判断：金属互连线的电阻会随着温度的升高而减小。（　）</div>
+        <div class="quiz-opts">A. 对　B. 错</div>
+        <button type="button" class="quiz-toggle">显示答案</button>
+        <div class="quiz-reveal"><strong>选 B（错）。</strong>表 4-1 中常见金属（Cu、Al、W、Au、Ag）的 TCR $\alpha &gt; 0$，由 $R(T)=R_0[1+\alpha(T-T_0)]$ 可知温度越高，晶格热振动散射越强，电阻<strong>增大</strong>。</div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q"><span class="exam-chip teal">制造第 5 章</span>5. 在离子注入产线中，四探针法测晶圆方块电阻 $R_S$ 时，为什么要“两针加电流、另两针测电压”？如果测得 $R_S$ 明显偏高，通常先怀疑什么？</div>
+        <div class="quiz-opts">（简答自查）</div>
+        <button type="button" class="quiz-toggle">显示答案</button>
+        <div class="quiz-reveal"><strong>要点：</strong>电压表输入阻抗极高、几乎无电流，因此能<strong>消除探针与硅片之间的接触电阻压降</strong>，测出真实薄层电阻。若 $R_S$ 偏高，优先排查<strong>注入剂量偏低/角度偏差</strong>或<strong>快速热退火（RTA）激活不足</strong>（杂质未充分进入替位成为有效载流子）。</div>
+      </div>
+
+      <div class="takeaway">
+        <b>考前 10 秒闭眼默背：</b>
+        方块 = 俯视 $W\times W$（厚 $H$）｜$R = R_\square \cdot \frac{L}{W}$，$R_\square = \frac{\rho}{H}$｜$1\,\mu\Omega\cdot\mathrm{cm} = 10^{-2}\,\Omega\cdot\mu\mathrm{m}$｜升温电阻变大 $\alpha&gt;0$｜$\mathrm{W}\approx 2\mathrm{Al}$、$\mathrm{Cu}$ 最小需阻挡层｜制造四探针测 $R_S$ 盯剂量与 RTA。
+      </div>
+    </section>
+
+    <nav class="footer-nav">
+      <a href="index.html">← 返回复习总览</a>
+      <a href="专题_数字CMOS时序与全部时间参数t.html">⏱️ 全部时间参数 t 专题</a>
+      <a href="数集期末真题/数集期末真题_25-26A卷_详细解答.html#q17">📝 查看 25-26 A 卷第 17 题</a>
+    </nav>
+
+  </main>
+
+  <script>
+    // ---------- Interactive SVG Sandbox 1: Which Square & Scale Invariance ----------
+    (function () {
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const svg = document.getElementById('square-svg');
+      const btnSlice = document.getElementById('btn-mode-slice');
+      const btnScale = document.getElementById('btn-mode-scale');
+      const ctrlSlice = document.getElementById('ctrl-slice-wrap');
+      const ctrlScale = document.getElementById('ctrl-scale-wrap');
+      const nSlider = document.getElementById('n-slider');
+      const kSlider = document.getElementById('k-slider');
+      const nReadout = document.getElementById('n-readout');
+      const kReadout = document.getElementById('k-readout');
+      const comment = document.getElementById('square-comment');
+
+      const st = { mode: 'slice', N: 4, k: 2 };
+
+      function el(tag, attrs = {}, text = null) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+        if (text !== null) node.textContent = text;
+        return node;
+      }
+
+      function addDefs(parent) {
+        const defs = el('defs');
+        [
+          ['sq-cur', '#15803d'],
+          ['sq-w',   '#1d4ed8'],
+          ['sq-h',   '#dc2626'],
+          ['sq-l',   '#0f766e'],
+        ].forEach(([id, color]) => {
+          const mk = el('marker', {
+            id, viewBox: '0 0 10 10', refX: '8.5', refY: '5',
+            markerWidth: '6', markerHeight: '6', orient: 'auto-start-reverse',
+          });
+          mk.appendChild(el('path', { d: 'M 1 1.5 L 9 5 L 1 8.5 z', fill: color }));
+          defs.appendChild(mk);
+        });
+        parent.appendChild(defs);
+      }
+
+      function dArrow(parent, x1, y1, x2, y2, color, mk, w = 1.5) {
+        parent.appendChild(el('line', {
+          x1, y1, x2, y2, stroke: color, 'stroke-width': w,
+          'marker-start': `url(#${mk})`, 'marker-end': `url(#${mk})`,
+        }));
+      }
+
+      function renderSlice() {
+        const N = st.N;
+        const g = el('g');
+        const P = (x, y) => `${x},${y}`;
+
+        g.appendChild(el('text', {
+          x: 20, y: 22, fill: '#475569', 'font-size': '12.5', 'font-weight': '700',
+        }, '① 立体薄膜视角（电流 I 从左端面 W×H 流入，右端面流出）'));
+
+        const sqL = 68, H = 40, dx = 44, dy = -34;
+        const totalL = N * sqL;
+        const x0 = Math.round(340 - (totalL + dx) / 2);
+        const y0 = 100;
+
+        // Whole bar top + front
+        g.appendChild(el('polygon', {
+          points: [P(x0, y0), P(x0 + dx, y0 + dy), P(x0 + totalL + dx, y0 + dy), P(x0 + totalL, y0)].join(' '),
+          fill: '#e2e8f0', stroke: '#94a3b8', 'stroke-width': '1.2',
+        }));
+        g.appendChild(el('rect', {
+          x: x0, y: y0, width: totalL, height: H,
+          fill: '#f1f5f9', stroke: '#94a3b8', 'stroke-width': '1.2',
+        }));
+
+        // Highlighted square #1
+        g.appendChild(el('polygon', {
+          points: [P(x0, y0), P(x0 + dx, y0 + dy), P(x0 + sqL + dx, y0 + dy), P(x0 + sqL, y0)].join(' '),
+          fill: '#c7d2fe', stroke: '#4338ca', 'stroke-width': '2',
+        }));
+        g.appendChild(el('rect', {
+          x: x0, y: y0, width: sqL, height: H,
+          fill: '#e0e7ff', stroke: '#4338ca', 'stroke-width': '2',
+        }));
+
+        // Entry face (W x H) highlighted green
+        g.appendChild(el('polygon', {
+          points: [P(x0, y0), P(x0 + dx, y0 + dy), P(x0 + dx, y0 + dy + H), P(x0, y0 + H)].join(' '),
+          fill: '#dcfce7', stroke: '#15803d', 'stroke-width': '1.8',
+        }));
+
+        // Right exit face
+        g.appendChild(el('polygon', {
+          points: [P(x0 + totalL, y0), P(x0 + totalL + dx, y0 + dy), P(x0 + totalL + dx, y0 + dy + H), P(x0 + totalL, y0 + H)].join(' '),
+          fill: '#f0fdf4', stroke: '#475569', 'stroke-width': '1.3',
+        }));
+
+        // Slice cut lines
+        for (let i = 1; i < N; i++) {
+          const xi = x0 + i * sqL;
+          g.appendChild(el('line', {
+            x1: xi, y1: y0, x2: xi + dx, y2: y0 + dy,
+            stroke: i === 1 ? '#4338ca' : '#64748b', 'stroke-width': i === 1 ? '1.8' : '1.1',
+            'stroke-dasharray': '4,3',
+          }));
+          g.appendChild(el('line', {
+            x1: xi, y1: y0, x2: xi, y2: y0 + H,
+            stroke: i === 1 ? '#4338ca' : '#64748b', 'stroke-width': i === 1 ? '1.8' : '1.1',
+            'stroke-dasharray': '4,3',
+          }));
+        }
+
+        g.appendChild(el('text', {
+          x: x0 + sqL / 2 + dx / 2, y: y0 + dy / 2 + 4,
+          fill: '#312e81', 'font-size': '12.5', 'font-weight': '800', 'text-anchor': 'middle',
+        }, '1个方块'));
+
+        // Current arrows (above y0 so no collision with H bracket)
+        const curY = y0 - 10;
+        g.appendChild(el('line', {
+          x1: x0 - 44, y1: curY, x2: x0 + 18, y2: curY,
+          stroke: '#15803d', 'stroke-width': '2.3', 'marker-end': 'url(#sq-cur)',
+        }));
+        g.appendChild(el('text', {
+          x: x0 - 50, y: curY + 4, fill: '#15803d', 'font-size': '13', 'font-weight': '800', 'text-anchor': 'end',
+        }, 'I'));
+
+        const rxStart = x0 + totalL + dx / 2 + 2;
+        g.appendChild(el('line', {
+          x1: rxStart, y1: curY, x2: rxStart + 44, y2: curY,
+          stroke: '#15803d', 'stroke-width': '2.3', 'marker-end': 'url(#sq-cur)',
+        }));
+        g.appendChild(el('text', {
+          x: rxStart + 50, y: curY + 4, fill: '#15803d', 'font-size': '13', 'font-weight': '800', 'text-anchor': 'start',
+        }, 'I'));
+
+        // Thickness H
+        dArrow(g, x0 - 12, y0 + 2, x0 - 12, y0 + H - 2, '#dc2626', 'sq-h', 1.4);
+        g.appendChild(el('text', {
+          x: x0 - 18, y: y0 + H / 2 + 4, fill: '#dc2626', 'font-size': '12.5', 'font-weight': '700', 'text-anchor': 'end',
+        }, 'H'));
+
+        // Width W on bottom-right slanted edge
+        dArrow(g, x0 + totalL + 10, y0 + H + 2, x0 + totalL + dx + 10, y0 + dy + H + 2, '#1d4ed8', 'sq-w', 1.4);
+        g.appendChild(el('text', {
+          x: x0 + totalL + dx / 2 + 24, y: y0 + dy / 2 + H + 12,
+          fill: '#1d4ed8', 'font-size': '12.5', 'font-weight': '700', 'text-anchor': 'start',
+        }, 'W'));
+
+        // Square #1 front length = W
+        dArrow(g, x0 + 2, y0 + H + 16, x0 + sqL - 2, y0 + H + 16, '#4338ca', 'sq-w', 1.4);
+        g.appendChild(el('text', {
+          x: x0 + sqL / 2, y: y0 + H + 32, fill: '#4338ca', 'font-size': '12', 'font-weight': '700', 'text-anchor': 'middle',
+        }, '这段长 = W'));
+
+        // Total L above back edge
+        dArrow(g, x0 + dx + 2, y0 + dy - 10, x0 + totalL + dx - 2, y0 + dy - 10, '#0f766e', 'sq-l', 1.4);
+        g.appendChild(el('text', {
+          x: x0 + dx + totalL / 2, y: y0 + dy - 16, fill: '#0f766e', 'font-size': '12.2', 'font-weight': '700', 'text-anchor': 'middle',
+        }, N === 1 ? '总长 L = W（共 1 个方块）' : `总长 L = ${N}W（共 ${N} 个方块串联）`));
+
+        // Divider
+        g.appendChild(el('line', { x1: 20, y1: 186, x2: 660, y2: 186, stroke: '#e2e8f0', 'stroke-width': '1' }));
+
+        // 2D Top-down layout view
+        g.appendChild(el('text', {
+          x: 20, y: 208, fill: '#475569', 'font-size': '12.5', 'font-weight': '700',
+        }, '② 版图俯视图（真正的“方块”就是长宽相等的 W × W 正方形）'));
+
+        const box = 48;
+        const total2d = N * box;
+        const sx = Math.round(340 - total2d / 2);
+        const sy = 232;
+
+        g.appendChild(el('line', {
+          x1: sx - 64, y1: sy + box / 2, x2: sx - 28, y2: sy + box / 2,
+          stroke: '#15803d', 'stroke-width': '2.3', 'marker-end': 'url(#sq-cur)',
+        }));
+        g.appendChild(el('text', {
+          x: sx - 70, y: sy + box / 2 + 4, fill: '#15803d', 'font-size': '12.5', 'font-weight': '800', 'text-anchor': 'end',
+        }, 'I'));
+        g.appendChild(el('line', {
+          x1: sx + total2d + 6, y1: sy + box / 2, x2: sx + total2d + 44, y2: sy + box / 2,
+          stroke: '#15803d', 'stroke-width': '2.3', 'marker-end': 'url(#sq-cur)',
+        }));
+        g.appendChild(el('text', {
+          x: sx + total2d + 50, y: sy + box / 2 + 4, fill: '#15803d', 'font-size': '12.5', 'font-weight': '800', 'text-anchor': 'start',
+        }, 'I'));
+
+        for (let i = 0; i < N; i++) {
+          const bx = sx + i * box;
+          const first = i === 0;
+          g.appendChild(el('rect', {
+            x: bx, y: sy, width: box, height: box,
+            fill: first ? '#c7d2fe' : '#f8fafc',
+            stroke: first ? '#4338ca' : '#94a3b8',
+            'stroke-width': first ? '2' : '1.3',
+          }));
+          if (i > 0) {
+            g.appendChild(el('line', {
+              x1: bx, y1: sy, x2: bx, y2: sy + box,
+              stroke: '#64748b', 'stroke-width': '1.2', 'stroke-dasharray': '4,3',
+            }));
+          }
+          g.appendChild(el('text', {
+            x: bx + box / 2, y: sy + box / 2 + 5,
+            fill: first ? '#312e81' : '#475569',
+            'font-size': '13.5', 'font-weight': first ? '800' : '600', 'text-anchor': 'middle',
+          }, 'R□'));
+        }
+
+        dArrow(g, sx - 12, sy + 2, sx - 12, sy + box - 2, '#1d4ed8', 'sq-w', 1.4);
+        g.appendChild(el('text', {
+          x: sx - 17, y: sy + box / 2 + 4, fill: '#1d4ed8', 'font-size': '12', 'font-weight': '700', 'text-anchor': 'end',
+        }, 'W'));
+        dArrow(g, sx + 2, sy - 8, sx + box - 2, sy - 8, '#4338ca', 'sq-w', 1.3);
+        g.appendChild(el('text', {
+          x: sx + box / 2, y: sy - 13, fill: '#4338ca', 'font-size': '12', 'font-weight': '700', 'text-anchor': 'middle',
+        }, 'W'));
+        dArrow(g, sx + 2, sy + box + 13, sx + total2d - 2, sy + box + 13, '#0f766e', 'sq-l', 1.4);
+        g.appendChild(el('text', {
+          x: sx + total2d / 2, y: sy + box + 30, fill: '#0f766e', 'font-size': '12.2', 'font-weight': '700', 'text-anchor': 'middle',
+        }, N === 1 ? 'L = W  ⇒  方块数 N = 1，R = R□' : `L = ${N}W  ⇒  ${N} 个 R□ 串联，R = ${N} × R□`));
+
+        g.appendChild(el('text', {
+          x: 340, y: 328, fill: '#64748b', 'font-size': '12', 'text-anchor': 'middle',
+        }, '口诀：不是截面 W×H，也不是侧面 L×H；而是俯视正方形 W×W、厚度为 H 的那一片'));
+
+        svg.appendChild(g);
+        nReadout.textContent = `R = ${N} R□`;
+        comment.innerHTML = `当前导线长 $L = ${N}W$：沿电流方向正好切成 <strong>${N} 个</strong> $W\\times W$ 的正方形薄膜串联，总电阻 $R = ${N}\\times R_\\square$。`;
+        if (window.renderMathInElement) renderMathInElement(comment, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+      }
+
+      function renderScale() {
+        const k = st.k;
+        const g = el('g');
+
+        g.appendChild(el('text', {
+          x: 20, y: 24, fill: '#475569', 'font-size': '12.5', 'font-weight': '700',
+        }, `只要膜厚 H 相同，边长为 W 的小方块与边长为 ${k}W 的大方块阻值完全相等`));
+
+        const sSize = 68, lx = 110, ly = 148, thick = 14;
+        g.appendChild(el('line', { x1: lx - 42, y1: ly + sSize / 2, x2: lx - 6, y2: ly + sSize / 2, stroke: '#15803d', 'stroke-width': '2', 'marker-end': 'url(#sq-cur)' }));
+        g.appendChild(el('line', { x1: lx + sSize + 6, y1: ly + sSize / 2, x2: lx + sSize + 40, y2: ly + sSize / 2, stroke: '#15803d', 'stroke-width': '2', 'marker-end': 'url(#sq-cur)' }));
+        g.appendChild(el('rect', { x: lx, y: ly + sSize, width: sSize, height: thick, fill: '#fee2e2', stroke: '#dc2626', 'stroke-width': '1.2' }));
+        g.appendChild(el('text', { x: lx + sSize / 2, y: ly + sSize + thick + 16, fill: '#dc2626', 'font-size': '12', 'font-weight': '700', 'text-anchor': 'middle' }, '厚度 H'));
+        g.appendChild(el('rect', { x: lx, y: ly, width: sSize, height: sSize, fill: '#c7d2fe', stroke: '#4338ca', 'stroke-width': '2' }));
+        g.appendChild(el('text', { x: lx + sSize / 2, y: ly + sSize / 2 + 5, fill: '#312e81', 'font-size': '15', 'font-weight': '800', 'text-anchor': 'middle' }, 'R□'));
+        dArrow(g, lx + 2, ly - 10, lx + sSize - 2, ly - 10, '#4338ca', 'sq-w', 1.3);
+        g.appendChild(el('text', { x: lx + sSize / 2, y: ly - 16, fill: '#4338ca', 'font-size': '12', 'font-weight': '700', 'text-anchor': 'middle' }, 'W'));
+        g.appendChild(el('text', { x: lx + sSize / 2, y: ly + sSize + thick + 40, fill: '#0f172a', 'font-size': '12.5', 'font-weight': '700', 'text-anchor': 'middle' }, '小方块：R = ρ/H = R□'));
+
+        g.appendChild(el('text', { x: 264, y: 176, fill: '#0f172a', 'font-size': '28', 'font-weight': '800', 'text-anchor': 'middle' }, '='));
+        g.appendChild(el('text', { x: 264, y: 198, fill: '#64748b', 'font-size': '12', 'text-anchor': 'middle' }, '阻值相同'));
+
+        const bSize = 152, cell = bSize / k, rx = 362, ry = 64;
+        g.appendChild(el('line', { x1: rx - 42, y1: ry + bSize / 2, x2: rx - 6, y2: ry + bSize / 2, stroke: '#15803d', 'stroke-width': '2', 'marker-end': 'url(#sq-cur)' }));
+        g.appendChild(el('line', { x1: rx + bSize + 6, y1: ry + bSize / 2, x2: rx + bSize + 40, y2: ry + bSize / 2, stroke: '#15803d', 'stroke-width': '2', 'marker-end': 'url(#sq-cur)' }));
+        g.appendChild(el('rect', { x: rx, y: ry + bSize, width: bSize, height: thick, fill: '#fee2e2', stroke: '#dc2626', 'stroke-width': '1.2' }));
+        g.appendChild(el('text', { x: rx + bSize / 2, y: ry + bSize + thick + 16, fill: '#dc2626', 'font-size': '12', 'font-weight': '700', 'text-anchor': 'middle' }, '同样厚度 H（未变）'));
+        g.appendChild(el('rect', { x: rx, y: ry, width: bSize, height: bSize, fill: '#e0e7ff', stroke: '#4338ca', 'stroke-width': '2' }));
+
+        for (let r = 0; r < k; r++) {
+          for (let c = 0; c < k; c++) {
+            const cx = rx + c * cell, cy = ry + r * cell;
+            if (c > 0) g.appendChild(el('line', { x1: cx, y1: ry, x2: cx, y2: ry + bSize, stroke: '#4338ca', 'stroke-opacity': '0.5', 'stroke-width': '1.2', 'stroke-dasharray': '4,3' }));
+            if (r > 0) g.appendChild(el('line', { x1: rx, y1: cy, x2: rx + bSize, y2: cy, stroke: '#4338ca', 'stroke-opacity': '0.5', 'stroke-width': '1.2', 'stroke-dasharray': '4,3' }));
+            g.appendChild(el('text', { x: cx + cell / 2, y: cy + cell / 2 + 4, fill: '#312e81', 'font-size': k >= 4 ? '12' : '13', 'font-weight': '700', 'text-anchor': 'middle' }, 'R□'));
+          }
+        }
+        dArrow(g, rx + 2, ry - 10, rx + bSize - 2, ry - 10, '#4338ca', 'sq-w', 1.3);
+        g.appendChild(el('text', { x: rx + bSize / 2, y: ry - 16, fill: '#4338ca', 'font-size': '12', 'font-weight': '700', 'text-anchor': 'middle' }, `${k}W（${k} 列串联，×${k}）`));
+        g.appendChild(el('text', { x: rx + bSize + 14, y: ry + 28, fill: '#1d4ed8', 'font-size': '12.2', 'font-weight': '700' }, `${k} 行并联`));
+        g.appendChild(el('text', { x: rx + bSize + 14, y: ry + 46, fill: '#1d4ed8', 'font-size': '12' }, `电阻 ÷ ${k}`));
+        g.appendChild(el('text', { x: rx + bSize / 2, y: ry + bSize + thick + 40, fill: '#0f172a', 'font-size': '12.5', 'font-weight': '700', 'text-anchor': 'middle' }, `大方块：(${k} × R□) ÷ ${k} = R□`));
+
+        g.appendChild(el('line', { x1: 20, y1: 292, x2: 660, y2: 292, stroke: '#e2e8f0', 'stroke-width': '1' }));
+        g.appendChild(el('text', { x: 340, y: 318, fill: '#64748b', 'font-size': '12', 'text-anchor': 'middle' }, `几何上 L 与 W 同乘 ${k} 倍正好约掉 —— 1 μm×1 μm 与 1 cm×1 cm 的同厚正方形阻值完全相等`));
+
+        svg.appendChild(g);
+        kReadout.textContent = `${k}×${k} → R□`;
+        comment.innerHTML = `把正方形边长放大 <strong>${k} 倍</strong>：相当于 <strong>${k} 列串联</strong>（电阻 $\\times ${k}$）再 <strong>${k} 行并联</strong>（电阻 $\\div ${k}$），总电阻依然是 $R_\\square = \\rho/H$！`;
+        if (window.renderMathInElement) renderMathInElement(comment, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+      }
+
+      function render() {
+        svg.innerHTML = '';
+        addDefs(svg);
+        if (st.mode === 'slice') {
+          btnSlice.classList.add('active');
+          btnScale.classList.remove('teal-active');
+          ctrlSlice.style.display = 'flex';
+          ctrlScale.style.display = 'none';
+          renderSlice();
+        } else {
+          btnSlice.classList.remove('active');
+          btnScale.classList.add('teal-active');
+          ctrlSlice.style.display = 'none';
+          ctrlScale.style.display = 'flex';
+          renderScale();
+        }
+      }
+
+      btnSlice.addEventListener('click', () => { st.mode = 'slice'; render(); });
+      btnScale.addEventListener('click', () => { st.mode = 'scale'; render(); });
+      nSlider.addEventListener('input', e => { st.N = Number(e.target.value); render(); });
+      kSlider.addEventListener('input', e => { st.k = Number(e.target.value); render(); });
+      render();
+    })();
+
+    // ---------- Interactive Calculator 2: Table 4-1 & Temperature ----------
+    (function () {
+      const METALS = {
+        Cu: { name: '铜 Cu', rho: 1.72, alpha: 3.93e-3 },
+        Al: { name: '铝 Al', rho: 2.82, alpha: 3.90e-3 },
+        W:  { name: '钨 W',  rho: 5.60, alpha: 4.50e-3 },
+        Au: { name: '金 Au', rho: 2.44, alpha: 3.40e-3 },
+        Ag: { name: '银 Ag', rho: 1.59, alpha: 3.80e-3 },
+      };
+
+      const sel = document.getElementById('calc-metal');
+      const sT = document.getElementById('calc-T');
+      const sL = document.getElementById('calc-L');
+      const sW = document.getElementById('calc-W');
+      const sH = document.getElementById('calc-H');
+      const vT = document.getElementById('calc-T-val');
+      const vL = document.getElementById('calc-L-val');
+      const vW = document.getElementById('calc-W-val');
+      const vH = document.getElementById('calc-H-val');
+      const oRsq = document.getElementById('out-rsq');
+      const oN = document.getElementById('out-n');
+      const oR0 = document.getElementById('out-r0');
+      const oRt = document.getElementById('out-rt');
+      const note = document.getElementById('calc-note');
+      const presetBtns = document.querySelectorAll('[data-preset]');
+
+      function fmtR(val) {
+        if (val < 1) return `${(val * 1000).toFixed(1)} mΩ`;
+        return `${val.toFixed(2)} Ω`;
+      }
+
+      function update() {
+        const m = METALS[sel.value];
+        const T = Number(sT.value);
+        const L = Number(sL.value);
+        const W = Number(sW.value);
+        const H = Number(sH.value);
+
+        vT.textContent = `${T} ℃`;
+        vL.textContent = `${L} μm`;
+        vW.textContent = `${W.toFixed(2)} μm`;
+        vH.textContent = `${H.toFixed(2)} μm`;
+
+        const rhoOhmUm = m.rho * 1e-2;
+        const rsq = rhoOhmUm / H; // ohm/sq
+        const N = L / W;
+        const r0 = rsq * N;
+        const factor = 1 + m.alpha * (T - 20);
+        const rt = r0 * factor;
+        const cuRatio = (m.rho / METALS.Cu.rho).toFixed(2);
+        const pct = ((factor - 1) * 100).toFixed(2);
+
+        oRsq.textContent = rsq < 1 ? `${(rsq * 1000).toFixed(1)} mΩ/□` : `${rsq.toFixed(3)} Ω/□`;
+        oN.textContent = `${N % 1 === 0 ? N.toFixed(0) : N.toFixed(1)} □`;
+        oR0.textContent = fmtR(r0);
+        oRt.textContent = fmtR(rt);
+
+        note.innerHTML =
+          `步骤：${m.name} $\\rho = ${m.rho}\\,\\mu\\Omega\\cdot\\mathrm{cm} = ${rhoOhmUm.toFixed(4)}\\,\\Omega\\cdot\\mu\\mathrm{m}$；` +
+          `$R_\\square = ${rhoOhmUm.toFixed(4)}/${H.toFixed(2)} = ${(rsq * 1000).toFixed(1)}\\,\\mathrm{m\\Omega/\\square}$；` +
+          (T === 20
+            ? `当前为常温 $20\\,^\\circ\\mathrm{C}$（相对同尺寸铜线为 <strong>${cuRatio} 倍</strong>）。`
+            : `升温至 $T=${T}\\,^\\circ\\mathrm{C}$ 时，电阻增大 <strong>+${pct}%</strong>（相对 $20\\,^\\circ\\mathrm{C}$ 铜线为 ${(rt / (METALS.Cu.rho * 1e-2 / H * N)).toFixed(2)} 倍）。`);
+        if (window.renderMathInElement) renderMathInElement(note, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+      }
+
+      const PRESETS = {
+        'exam25':    { m: 'Cu', L: 50, W: 0.25, H: 0.5, T: 20 },
+        'exam25-50': { m: 'Cu', L: 50, W: 0.25, H: 0.5, T: 50 },
+        'ex43':      { m: 'Cu', L: 10, W: 0.25, H: 0.5, T: 20 },
+        'ex43-50':   { m: 'Cu', L: 10, W: 0.25, H: 0.5, T: 50 },
+      };
+
+      presetBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          presetBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const p = PRESETS[btn.dataset.preset];
+          sel.value = p.m; sL.value = p.L; sW.value = p.W; sH.value = p.H; sT.value = p.T;
+          update();
+        });
+      });
+
+      [sel, sT, sL, sW, sH].forEach(el => el.addEventListener('input', () => {
+        presetBtns.forEach(b => b.classList.remove('active'));
+        update();
+      }));
+
+      update();
+    })();
+
+    // ---------- Quiz toggles ----------
+    (function () {
+      const toggles = document.querySelectorAll('.quiz-toggle');
+      toggles.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const box = btn.nextElementSibling;
+          const open = box.classList.toggle('open');
+          btn.textContent = open ? '隐藏答案' : '显示答案';
+        });
+      });
+      const allBtn = document.getElementById('toggle-all-quiz');
+      let allOpen = false;
+      allBtn.addEventListener('click', () => {
+        allOpen = !allOpen;
+        toggles.forEach(btn => {
+          const box = btn.nextElementSibling;
+          box.classList.toggle('open', allOpen);
+          btn.textContent = allOpen ? '隐藏答案' : '显示答案';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
